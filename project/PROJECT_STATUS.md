@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md
 
-**Stand:** 12.12.2026 (abends) · **Phase:** 2/3 (Stabilisierung / Qualitätssicherung)
+**Stand:** 13.12.2026 (nachts) · **Phase:** 2/3 (Stabilisierung / Qualitätssicherung)
 
 ## Referenzversion (Ausgangsbasis)
 | Feld | Wert |
@@ -31,7 +31,8 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [x] BUG-001b (KI ändert Daten beim Speichern) gefunden + korrigiert (`fix/ai-halt-during-save`)
 - [x] BUG-002b (Serien > 8 Folgen, „No free slot“) mit Fabians Spielstand reproduziert + korrigiert (`fix/series-concept-limit`)
 - [x] Fabians Installation v0.8.3.2 geprüft: Datenbank-Änderungen sauber
-- [ ] BUG-001c (seltene Speicherbeschädigung, u. a. nach Laden) eingrenzen
+- [x] BUG-001c: zentrale Spielzustands-Sperre zwischen Hauptthread und KI (`fix/ai-gamestate-lock`)
+- [x] BUG-005: Spielabbruch bei 0:0-Sportspielen (`fix/sports-zero-score`)
 - [ ] Windows-Test der Korrekturen
 - [ ] Ladevorgang auf Thread-Lücke prüfen
 - [ ] BUG-003 Ursache eingrenzen
@@ -39,10 +40,11 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [ ] Problematische Spielstände von Fabian, falls doch vorhanden (`%APPDATA%`/Spielordner → `savegames`)
 
 ## Nächster Schritt
-1. Windows-Einrichtung bei Fabian (BlitzMax NG, Build von `experiment/stresstest`) → Korrekturen unter Windows/DirectX prüfen, Stresstest über Nacht.
-2. Ladevorgang auf Thread-Lücke prüfen, danach BUG-003.
+1. **Windows-Einrichtung bei Fabian** (BlitzMax NG + Build von `experiment/stresstest`), Korrekturen unter Windows/DirectX prüfen: normal spielen, Besetzung im Supermarkt gezielt testen (Debug-Build), Stresstest über Nacht (`TVTower_Stresstest.bat`).
+2. Fabian beurteilt Spielgefühl (mögliches seltenes Ruckeln bis ~60 ms durch die Spielzustands-Sperre).
 3. Nach erfolgreichem Windows-Test: Korrektur-Branches in `master` übernehmen (Freigabe durch Fabian).
+4. Danach: BUG-003 (Speicherleck beim Laden), BUG-004, Upstream-Neuerungen seit 28.10.2026 prüfen.
 
 ## Sitzungsübergabe
-- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus + **alle Korrekturen**, Projektakte aktuell), `fix/series-script-removal-order` (BUG-002a), `fix/gc-finalizers-main-thread` (BUG-001a), `fix/ai-halt-during-save` (BUG-001b), `fix/series-concept-limit` (BUG-002b). `master` enthält noch keine Korrekturen.
+- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus + **alle Korrekturen**, Projektakte aktuell), `fix/series-script-removal-order` (BUG-002a), `fix/gc-finalizers-main-thread` (BUG-001a), `fix/ai-halt-during-save` (BUG-001b), `fix/series-concept-limit` (BUG-002b), `fix/ai-gamestate-lock` (BUG-001c, enthält `fix/ai-halt-during-save`), `fix/sports-zero-score` (BUG-005). `master` enthält noch keine Korrekturen.
 - Linux-Build brauchte zusätzliche Systempakete (Liste in `BUILD_SETUP.md`).

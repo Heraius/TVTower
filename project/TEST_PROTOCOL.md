@@ -65,3 +65,18 @@ In allen Läufen T-01 bis T-06 trat die Meldung „REMOVESCRIPT(): Trying to rem
 |---|---|---|
 | T-15 | Alle bisherigen Korrekturen, Fabians Spielstand, Spieler 1 als KI | Abbruch Tag 25: `No free slot` → BUG-002b |
 | T-16 | + Korrektur BUG-002b, gdb, 100 Tage, alle 10 Tage speichern+laden | kein „No free slot“ mehr. 71 Spieltage, 207 Drehs, 6 Live-Drehs, 8 Ladezyklen. Dann SIGSEGV in `SetRenderImage` (Tag 90, nach dem Laden) → BUG-001c |
+
+## Ergebnisse 12./13.12.2026 (Nacht) – Spielzustands-Sperre und BUG-005
+
+| ID | Lauf | Ergebnis |
+|---|---|---|
+| T-17 | gdb-Haltepunkte auf 17 SDL-Grafikfunktionen (nur außerhalb des Hauptthreads), alle Korrekturen bis BUG-002b, Seed 2, 28 Tage, 5 Ladezyklen | **0 Treffer**. Positivkontrolle mit `-gcfinalizers-anythread`: 10 Treffer → BUG-001a vollständig behoben, keine weiteren Grafikzugriffe aus KI-Threads |
+| T-18 | Fabians Spielstand, Sperre v1, gdb | Abbruch Tag 59: `FillScoresFromString: Invalid serialized string ""` → BUG-005 (auch Ursache des SIGSEGV an Tag 90 in T-16) |
+| T-19 | Sperre v1 ohne Fairness, 6 Tage | KI erhält nur ~2/3 Rechenzeit (4.017 vs. 6.067 Logzeilen) |
+| T-20 | Sperre v2 mit Fairness | **Verklemmung** an Tag 2: KI-Thread wartet in `_GetLicencesGUID` auf den Hauptthread → behoben (Cache-Aufbau unter Sperre erlaubt) |
+| T-21 | Sperre v3, 6 Tage | KI-Arbeit wie ohne Sperre (6.048 vs. 6.067), keine Verklemmung |
+| T-22 | Sperre v4, Seed 2, gdb, 120 Tage, 11 Ladezyklen | **kein Absturz** (gleiche Konfiguration stürzte ohne Sperre an Tag 1, 2, 12, 30 ab) |
+| T-23 | alle Korrekturen inkl. BUG-005, Fabians Spielstand, gdb, 120 Tage (Tag 19 → 139, 08/1986 → 08/1996), 12 Ladezyklen | **kein Absturz**, 345 Drehs, 17 Live-Drehs |
+| T-24 | wie T-23, Seed 3, 120 Tage, 11 Ladezyklen | **kein Absturz**, 293 Drehs, 9 Live-Drehs |
+| T-25 | Sperre v5 (nur bei anstehender Aufgabe, ein Ereignis pro Sperre), 1 Spieltag Tempo 1000 | Wartezeit Hauptthread 13,2 s → **1,5 s** pro Spieltag, längste Einzelwartezeit 110 → **57 ms**, KI-Arbeit unverändert |
+| T-26 | v5, Fabians Spielstand + Seed 2, gdb, je 120 Tage | siehe unten |
