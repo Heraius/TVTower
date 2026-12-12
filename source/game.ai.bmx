@@ -372,7 +372,15 @@ Type TLuaFunctions Extends TLuaFunctionsBase {_exposeToLua}
 
 	'use this to send the threaded AI to sleep for a while
 	Method Sleep:Int(milliseconds:Int)
-		Delay(milliseconds)
+		'Personal Edition (BUG-001c): do not block the main thread while
+		'sleeping in an AI thread (release the game state lock)
+		If TGameStateLock.enabled And CurrentThread() <> MainThread()
+			UnlockMutex(TAiBase._gameStateMutex)
+			Delay(milliseconds)
+			LockMutex(TAiBase._gameStateMutex)
+		Else
+			Delay(milliseconds)
+		EndIf
 	End Method
 
 

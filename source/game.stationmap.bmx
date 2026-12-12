@@ -15,6 +15,7 @@ Import "Dig/base.gfx.sprite.bmx"
 Import "Dig/base.gfx.bitmapfont.bmx"
 Import "Dig/base.framework.entity.bmx"
 Import "game.gamerules.bmx"
+Import "game.gamestatelock.bmx"
 Import "game.player.difficulty.bmx"
 Import "game.player.color.bmx"
 Import "game.player.finance.bmx"
@@ -2762,7 +2763,9 @@ Type TStationMap Extends TOwnedGameObject {_exposeToLua="selected"}
 
 	Method _GetAllAntennasLayer:TStationMapAntennaLayer()
 		If Not _antennasLayer
-			If CurrentThread() <> MainThread()
+			'Personal Edition (BUG-001c): with the game state lock active the
+			'AI thread may build the cache itself (main thread is not running)
+			If CurrentThread() <> MainThread() And Not TGameStateLock.AIThreadMayBuildCaches()
 				throw "TStationMap._GetAllAntennasLayer: cache was not initialized by the main thread"
 			Else
 				Local mapInfo:TStationMapInfo = GetStationMapCollection().mapInfo

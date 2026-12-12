@@ -2,6 +2,7 @@ SuperStrict
 Import Brl.Threads
 Import "Dig/base.util.time.bmx"
 Import "Dig/base.util.luaengine.bmx"
+Import "game.gamestatelock.bmx"
 
 'Personal Edition: Global instead of Const, so it can be switched via
 'command line ("-noaithreads") for crash diagnostics. Default unchanged.
@@ -17,9 +18,12 @@ Type TAiBase
 	'The main thread releases the lock whenever it waits for the AI
 	'(see WaitForAI()). Command line "-noaigamestatelock" disables it.
 	Global _gameStateMutex:TMutex = CreateMutex()
-	Global _gameStateLockEnabled:Int = True
 	Global _mainThreadLockDepth:Int = 0
 	Global _gameStateLockWaitMillis:Long = 0
+	Global _gameStateLockMaxWaitMillis:Long = 0
+	Global _gameStateLockWaits:Int = 0
+	'number of AI threads currently waiting for the lock (fairness)
+	Global _aiThreadsWaitingForLock:Int = 0
 
 	Field playerID:int
 	Field scriptFileName:String
@@ -440,8 +444,10 @@ endrem
 
 			'Personal Edition (BUG-001c): no AI step while the main thread
 			'runs game logic or renders
-			If _gameStateLockEnabled
+			If TGameStateLock.enabled
+				AtomicAdd(_aiThreadsWaitingForLock, 1)
 				LockMutex(_gameStateMutex)
+				AtomicAdd(_aiThreadsWaitingForLock, -1)
 				aiBase.Update()
 				UnlockMutex(_gameStateMutex)
 			Else
@@ -467,11 +473,17 @@ endrem
 	'Personal Edition (BUG-001c): called by the main thread around its
 	'update and render calls
 	Function LockGameState()
-		If THREADED_AI_DISABLED Or Not _gameStateLockEnabled Then Return
+		If THREADED_AI_DISABLED Or Not TGameStateLock.enabled Then Return
+		'fairness: let waiting AI threads do their step first (otherwise
+		'the main thread re-acquires the lock instantly after releasing it)
+		If _mainThreadLockDepth = 0 And _aiThreadsWaitingForLock > 0 Then Delay(1)
 		If _mainThreadLockDepth = 0 And Not TryLockMutex(_gameStateMutex)
 			Local t:Long = Millisecs()
 			LockMutex(_gameStateMutex)
-			_gameStateLockWaitMillis :+ Millisecs() - t
+			Local w:Long = Millisecs() - t
+			_gameStateLockWaitMillis :+ w
+			_gameStateLockWaits :+ 1
+			If w > _gameStateLockMaxWaitMillis Then _gameStateLockMaxWaitMillis = w
 		ElseIf _mainThreadLockDepth > 0
 			LockMutex(_gameStateMutex)
 		EndIf

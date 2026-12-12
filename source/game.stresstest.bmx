@@ -93,8 +93,10 @@ Type TStressTest
 		line :+ note
 		'Personal Edition (BUG-001c): time the main thread waited for the
 		'game state lock since the last log line
-		line :+ " lockWaitMs=" + TAIBase._gameStateLockWaitMillis
+		line :+ " lockWaitMs=" + TAIBase._gameStateLockWaitMillis + " lockWaits=" + TAIBase._gameStateLockWaits + " lockMaxWaitMs=" + TAIBase._gameStateLockMaxWaitMillis
 		TAIBase._gameStateLockWaitMillis = 0
+		TAIBase._gameStateLockWaits = 0
+		TAIBase._gameStateLockMaxWaitMillis = 0
 		logStream.WriteLine(line)
 		logStream.Flush()
 		'also mirror to console so a crash log contains the last state
