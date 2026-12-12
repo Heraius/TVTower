@@ -509,8 +509,9 @@ Type TApp
 			obj.ApplySettings()
 
 			GetDeltatimer().Init(updatesPerSecond, obj.config.GetInt("fps", framesPerSecond))
-			GetDeltaTimer()._funcUpdate = update
-			GetDeltaTimer()._funcRender = render
+			'Personal Edition (BUG-001c): wrap with the game state lock
+			GetDeltaTimer()._funcUpdate = UpdateLocked
+			GetDeltaTimer()._funcRender = RenderLocked
 			
 			Local designedGameW:Int = 800
 			Local designedGameH:Int = 600
@@ -575,6 +576,10 @@ Type TApp
 
 	'check for various arguments to the binary (eg. "TVTower -opengl")
 	Method ApplyAppArguments:Int()
+		'Personal Edition (BUG-001c)
+		For Local arg:String = EachIn AppArgs
+			If arg.ToLower() = "-noaigamestatelock" Then TAIBase._gameStateLockEnabled = False
+		Next
 		Local argNumber:Int = 0
 		For Local arg:String = EachIn AppArgs
 			'only interested in args starting with "-"
@@ -900,6 +905,24 @@ Type TApp
 
 
 	Global keyLS_DevOSD:TLowerString = New TLowerString.Create("DEV_OSD")
+	'Personal Edition (BUG-001c): main thread holds the game state lock
+	'while updating / rendering, AI threads wait for it
+	Function UpdateLocked:Int()
+		TAIBase.LockGameState()
+		Local result:Int = Update()
+		TAIBase.UnlockGameState()
+		Return result
+	End Function
+
+
+	Function RenderLocked:Int()
+		TAIBase.LockGameState()
+		Local result:Int = Render()
+		TAIBase.UnlockGameState()
+		Return result
+	End Function
+
+
 	Function Update:Int()
 		TProfiler.Enter(_profilerKey_Update)
 		'every 3rd update do a low priority update
@@ -5537,7 +5560,8 @@ Type GameEvents
 						exit
 					EndIf
 				Next
-				'if not allReady then Delay(1)
+				'Personal Edition (BUG-001c): release game state lock while waiting
+				If not allReady Then TAIBase.WaitForAI(1)
 			Until allReady
 		EndIf
 
@@ -5587,7 +5611,8 @@ rem
 						EndIf
 					EndIf
 				Next
-				If not allReady Then Delay(1)
+				'Personal Edition (BUG-001c): release game state lock while waiting
+				If not allReady Then TAIBase.WaitForAI(1)
 			Until allReady
 		EndIf
 endrem		
@@ -5629,7 +5654,8 @@ endrem
 						exit
 					EndIf
 				Next
-'				if not allReady then Delay(1)
+				'Personal Edition (BUG-001c): release game state lock while waiting
+				If not allReady Then TAIBase.WaitForAI(1)
 			Until allReady
 		EndIf
 
@@ -5674,7 +5700,8 @@ rem
 						EndIf
 					EndIf
 				Next
-				If not allReady Then Delay(1)
+				'Personal Edition (BUG-001c): release game state lock while waiting
+				If not allReady Then TAIBase.WaitForAI(1)
 			Until allReady
 		EndIf
 endrem
