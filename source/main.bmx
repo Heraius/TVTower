@@ -370,6 +370,7 @@ Include "gamefunctions_sound.bmx"				'TVTower spezifische Sounddefinitionen
 Include "gameDebug/gamefunctions_debug.bmx"
 
 Include "game.menu.escapemenu.bmx"
+Include "game.stresstest.bmx"				'Personal Edition: automated stress test
 
 
 '===== Globals =====
@@ -575,6 +576,7 @@ Type TApp
 
 	'check for various arguments to the binary (eg. "TVTower -opengl")
 	Method ApplyAppArguments:Int()
+		TStressTest.ParseArgs()
 		Local argNumber:Int = 0
 		For Local arg:String = EachIn AppArgs
 			'only interested in args starting with "-"
@@ -933,6 +935,7 @@ Type TApp
 
 
 		UpdateDebugControls()
+		TStressTest.Update()
 
 
 		'=== UPDATE INGAME HELP ===

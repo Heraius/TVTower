@@ -3,7 +3,9 @@ Import Brl.Threads
 Import "Dig/base.util.time.bmx"
 Import "Dig/base.util.luaengine.bmx"
 
-Const THREADED_AI_DISABLED:int = False
+'Personal Edition: Global instead of Const, so it can be switched via
+'command line ("-noaithreads") for crash diagnostics. Default unchanged.
+Global THREADED_AI_DISABLED:int = False
 
 
 Type TAiBase
