@@ -447,11 +447,15 @@ endrem
 			'Personal Edition (BUG-001c): no AI step while the main thread
 			'runs game logic or renders
 			If TGameStateLock.enabled
-				AtomicAdd(_aiThreadsWaitingForLock, 1)
-				LockMutex(_gameStateMutex)
-				AtomicAdd(_aiThreadsWaitingForLock, -1)
-				aiBase.Update()
-				UnlockMutex(_gameStateMutex)
+				'only take the lock if there is something to do - and handle
+				'a single event per lock (keeps main thread waits short)
+				If aiBase.GetNextEventCount() > 0
+					AtomicAdd(_aiThreadsWaitingForLock, 1)
+					LockMutex(_gameStateMutex)
+					AtomicAdd(_aiThreadsWaitingForLock, -1)
+					aiBase.UpdateSingleEvent()
+					UnlockMutex(_gameStateMutex)
+				EndIf
 			Else
 				aiBase.Update()
 			EndIf
@@ -544,6 +548,18 @@ endrem
 
 		'print "updating AI " + playerID
 		CallUpdate()
+	End Method
+
+
+	'Personal Edition (BUG-001c): handle only the next queued event
+	'(used with the game state lock, see UpdateThread())
+	Method UpdateSingleEvent:Int()
+		if not IsActive() then return False
+		if not started then return False
+		Local nextEvent:TAIEvent = PopNextEvent()
+		If Not nextEvent Then Return False
+		HandleAIEvent(nextEvent)
+		Return True
 	End Method
 
 
