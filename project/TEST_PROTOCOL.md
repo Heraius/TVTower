@@ -47,3 +47,14 @@ Claude-Cloud, Linux x64, 2 Kerne, BlitzMax NG 1.03.4.11, virtueller Bildschirm (
 Release-Builds entfernen die Funktionsnamen (`post.bmk` → `strip`). Mit `bmk makeapp -v ...` erscheint im Log der `g++ ... ld.tmp`-Linkbefehl. Wiederholt man ihn mit anderem `-o`, entsteht dieselbe Version **mit** Namen. Testlauf unter gdb: `GDB=1 BIN=<datei> project/scripts/stresstest_linux.sh ...`. Hinweis: Die BlitzMax-Option `-gdb` erzeugte eine Version, die beim Start abstürzt, daher nicht benutzen.
 
 In allen Läufen T-01 bis T-06 trat die Meldung „REMOVESCRIPT(): Trying to remove script not in player possession anymore“ auf, 7–17 Mal je Lauf. Das ist BUG-002a.
+
+## Ergebnisse 12.12.2026 (abends) – Eigenproduktion / Besetzung
+
+| ID | Lauf | Ergebnis |
+|---|---|---|
+| T-13 | **Debug-Build** (prüft jeden Listen- und Objektzugriff), alle Korrekturen, Seed 2, 60 Tage, alle 10 Tage speichern+laden | kein Absturz, **keine einzige Laufzeitfehlermeldung im BlitzMax-Code**. 119 Drehs, 4 Live-Drehs. Nebenbefunde: 1 Lua-Fehler im KI-Skript (`nan` nil, Zeile 2250, abgefangen), 3× „TPLAYERPROGRAMMEPLAN.REMOVEOBJECT: programmedDay/Hour invalid“ |
+| T-14 | wie T-13, Seed 3 | kein Absturz, keine Laufzeitfehler, 95 Drehs |
+
+**Abdeckung [V]:** Die KI-Spieler durchlaufen Produktionskonzept, automatische Besetzung (`TProgrammeProducer.ChooseCast` → `SetCast`), Kostenberechnung, Vorproduktion, Dreh, Live-Dreh (auch mit Unterbrechung laufender Produktionen), Produktionsabschluss, Erfahrungsgewinn und Laien-Aufstieg (`UpgradeInsignificantToCelebrity`).
+
+**Nicht abgedeckt [V]:** die **Besetzungsoberfläche** des menschlichen Spielers (`game.screen.supermarket.production.bmx`: Auswahlliste, Filter, Drag & Drop, Tauschen, Rechtsklick-Entfernen, Datenblatt beim Überfahren, Wechsel zwischen Konzepten mit Übernahme der Besetzung). Die KI benutzt diese Oberfläche nie.

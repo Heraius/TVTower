@@ -72,6 +72,13 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **[V]** „FindEngine(): engine not found“ direkt nach dem Laden, nur mit `-noaithreads`.
 - **[H]** Ein Problem des Diagnosemodus: Ohne Threads werden KI-Ereignisse sofort ausgeführt, und ein Aufruf erreicht danach noch die alte, bereits entfernte Lua-Engine. Im normalen Spiel (Threads an) ist der Fehler bisher nicht aufgetreten. Für Vergleichsläufe ohne Threads vorerst `-stresstest-reload=0` verwenden.
 
+### BUG-002 – Prüfung Eigenproduktion / Besetzung (12.12.2026 abends)
+- **[V]** Debug-Läufe T-13/T-14: Der Produktions- und Besetzungscode der KI läuft über 2×60 Tage ohne einen einzigen ungültigen Zugriff.
+- **[V]** Bekannte Besetzungs-Abstürze im Upstream sind behoben und in unserem Stand enthalten: #153 (Segfault bei Laienauswahl, 2020), #796 (Division durch 0 mit Tab-Taste beim Überfahren einer Person, 2023), #965 (Einfrieren beim Tauschen von Darstellern, 2023), #1449 (Segfault im Supermarkt, behoben 10/2026), #1467 (Grenzprüfung `GetCastGroup`, behoben 10/2026).
+- **[V]** Geprüft, kein Fehler: Laien-Liste mit leeren Plätzen (`EachIn` überspringt `Null`, per Testprogramm bestätigt); Aufstieg Laie → Prominenter behält dasselbe Objekt; Personenlisten und Ereigniswarteschlange sind mit Mutex geschützt; Rollenliste eines Drehbuchs ändert sich nach dem Erstellen nicht mehr.
+- **[H]** Fabians frühe Abstürze beim Besetzen könnten (a) aus einer älteren Spielversion vor diesen Upstream-Korrekturen stammen und/oder (b) Folgen von BUG-001a sein: Die Besetzungsoberfläche erzeugt und verwirft viele Grafikobjekte, deren Freigabe im KI-Thread den Speicher beschädigt, und der Absturz zeigt sich dann im Supermarkt. Nicht belegt.
+- **Offen:** Die Besetzungsoberfläche selbst ist ungetestet → Test mit Debug-Build auf Fabians PC (Besetzung gezielt durchspielen) oder automatischer Oberflächentest.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. Ladevorgang auf dieselbe Thread-Lücke prüfen (BUG-001b, offen).
