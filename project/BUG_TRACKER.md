@@ -69,9 +69,23 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **Korrektur:** Branch `fix/series-concept-limit`: `CanCreateProductionConcept()` verlangt zusätzlich `GetNextStudioSlotByScript() >= 0`. Damit stimmen beide Prüfungen immer überein.
 - Test T-16: Fabians Spielstand läuft danach 71 statt 6 Spieltage, ohne „No free slot“.
 
-### BUG-001c – weitere Speicherbeschädigung (OFFEN)
-- **[V]** T-16, Spieltag 90 (kurz nach dem 8. Laden): SIGSEGV im Hauptthread in `SetRenderImage`. Der Klassenzeiger des globalen Objekts `TMax2DGraphics.currentGraphics` ist überschrieben. Das ist **Speicherbeschädigung aus einer noch unbekannten Quelle**, seltener als BUG-001a.
-- **[H] Kandidaten:** (1) Laden, während alte KI-Threads noch laufen (vgl. BUG-001b „Laden“); (2) Grafikoperationen (Bilder/Texte erzeugen) direkt in KI-Threads; (3) Kompatibilitätsmodus beim Laden eines 0.8.3.2-Spielstands.
+### BUG-001c – gleichzeitige Datenänderung durch KI-Threads → KORRIGIERT (Prüfung läuft)
+- **[V]** Der SIGSEGV an Tag 90 (T-16) war eine **Folge von BUG-005**: Das Spiel brach per `Throw` ab und stürzte beim Herunterfahren noch einmal ab.
+- **[V]** Mit gdb-Haltepunkten auf allen SDL-Grafikfunktionen geprüft: Nach der BUG-001a-Korrektur gibt es **keinen** Grafikaufruf mehr außerhalb des Hauptthreads (0 Treffer in 28 Tagen; Positivkontrolle mit altem Verhalten: 10 Treffer).
+- **[V] Grundproblem:** KI-Threads verändern Spieldaten gleichzeitig mit dem Hauptthread, ohne gemeinsame Absicherung. Die Originalentwickler kannten das und haben Einzel-Notlösungen eingebaut (`_GetLicencesGUID` wartet auf den Hauptthread, `_GetAllAntennasLayer` wirft einen Fehler).
+- **Korrektur:** Branch `fix/ai-gamestate-lock` (baut auf `fix/ai-halt-during-save` auf), neue Datei `source/game.gamestatelock.bmx`:
+  - zentrale Sperre `TAiBase._gameStateMutex`: Der Hauptthread hält sie während Update und Render, ein KI-Thread während jedes Arbeitsschritts. Die KI rechnet weiter in eigenen Threads, ändert aber nie gleichzeitig.
+  - `TAiBase.WaitForAI()`: Wo der Hauptthread auf die KI wartet (Speichern, KI stoppen, `DEV_SYNC_AI_ON_TIME`), gibt er die Sperre frei, sonst gäbe es eine Verklemmung.
+  - Fairness: Wartende KI-Threads bekommen Vortritt. Ohne das bekam die KI nur etwa 2/3 ihrer Rechenzeit.
+  - Mit aktiver Sperre bauen KI-Threads die Zwischenspeicher selbst. Das vorherige Warten auf den Hauptthread verklemmte nachweislich im Test.
+  - `TAiBase.Stop`: 10 s statt 500 ms bis zum Abkoppeln eines Threads, sonst blieben Geister-KIs auf ausgetauschten Daten aktiv.
+  - Vergleichsschalter `-noaigamestatelock`.
+- **[V] Messung:** KI-Arbeit unverändert (6.048 vs. 6.067 Logzeilen in 6 Tagen), Spieltempo unverändert. Der Hauptthread wartet im Schnitt ca. 3 ms je Wartevorgang, **in Einzelfällen bis ~0,7 s** (lange KI-Denkschritte) → mögliches kurzes Ruckeln, im Windows-Test von Fabian beurteilen.
+
+### BUG-005 – Spielabbruch bei Sportspiel ohne Tore (0:0) → KORRIGIERT
+- **[V]** `TNewsEventSportMatch.GetMatchScore()` wirft `"FillScoresFromString: Invalid serialized string"`, wenn der gespeicherte Spielverlauf leer ist. Das ist bei jedem Spiel ohne Tore der Fall (Tore je Team zufällig 0–8, häufig 0). Ausgelöst z. B. beim Bericht mit Halbzeitstand (Fußball, Eishockey).
+- **[V]** Zweimal mit Fabians Spielstand reproduziert (Tag 59 und Tag 90).
+- **Korrektur:** Branch `fix/sports-zero-score`: Ein leerer Spielverlauf ist gültig und bedeutet „keine Tore“.
 
 ### Fabians Spielinstallation v0.8.3.2 (geprüft 12.12.2026)
 - **[V]** Geänderte Datenbank (`database_people.xml`, `database_programmes.xml`, `database_roles.xml`): XML gültig, UTF-8, **alle Kennungen, Verweise und Werte identisch** mit dem Original, nur Namen/Titel getauscht (Originalnamen → Hauptfeld, Fantasienamen → `…_fake`, vom Spiel ignoriert). **Keine Absturzursache.**
@@ -84,6 +98,8 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **[V]** Speichern allein: Spielobjekte stabil, der Prozessspeicher springt einmalig um ca. 0,7 GB (Arbeitspuffer) und bleibt so hoch.
 - **[H]** Wer im Late Game oft lädt (z. B. nach Fehlentscheidungen), sammelt über eine Sitzung Speicher an. Eine **32-Bit-Version** (Win32-Startdateien existieren) wäre auf rund 2 GB begrenzt und würde dadurch deutlich früher abstürzen. → Bei Fabian klären, welche Version er spielt.
 - **[H]** Mögliche Ursache: Alte Spielobjekte bleiben nach dem Laden über Ereignis-Listener oder Registries erreichbar. Noch nicht untersucht.
+- **[V] 12.12. spät:** Die Objektzählung je Typ (`-stresstest-objcount`, BlitzMax `CountObjectInstances`) ist für die Analyse zu langsam: Das Laden dauerte über 7 Minuten statt ca. 6 s. → abgebrochen.
+- **Bewertung:** Kein Absturzgrund in der 64-Bit-Version (ca. +25 MB je Ladevorgang). **Zurückgestellt**, bis die Absturzprüfung abgeschlossen ist.
 
 ### BUG-004 – Absturz beim Laden im Diagnosemodus `-noaithreads` (NEU, niedrige Priorität)
 - **[V]** „FindEngine(): engine not found“ direkt nach dem Laden, nur mit `-noaithreads`.
