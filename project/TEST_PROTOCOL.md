@@ -79,4 +79,9 @@ In allen Läufen T-01 bis T-06 trat die Meldung „REMOVESCRIPT(): Trying to rem
 | T-23 | alle Korrekturen inkl. BUG-005, Fabians Spielstand, gdb, 120 Tage (Tag 19 → 139, 08/1986 → 08/1996), 12 Ladezyklen | **kein Absturz**, 345 Drehs, 17 Live-Drehs |
 | T-24 | wie T-23, Seed 3, 120 Tage, 11 Ladezyklen | **kein Absturz**, 293 Drehs, 9 Live-Drehs |
 | T-25 | Sperre v5 (nur bei anstehender Aufgabe, ein Ereignis pro Sperre), 1 Spieltag Tempo 1000 | Wartezeit Hauptthread 13,2 s → **1,5 s** pro Spieltag, längste Einzelwartezeit 110 → **57 ms**, KI-Arbeit unverändert |
-| T-26 | v5, Fabians Spielstand + Seed 2, gdb, je 120 Tage | siehe unten |
+| T-26 | **Endstand v5** (alle Korrekturen), gdb: Fabians Spielstand 120 Tage (Tag 19 → 139) und Seed 2 120 Tage, je 11–12 Ladezyklen | **beide ohne Absturz** |
+
+## Windows-Build (13.12.2026)
+- `TVTower_Win64.exe` per Cross-Kompilierung unter Linux erzeugt (siehe `BUILD_SETUP.md`). PE32+ x86-64 GUI, braucht nur Windows-System-DLLs.
+- **[V]** Alle Korrekturen enthalten (Textprüfung der .exe: `-stresstest`, `-noaigamestatelock`, `-gcfinalizers-anythread`, „No free slot: “-Diagnose, „Saving: AI threads halted“).
+- **Nicht getestet:** Ausführung unter Windows (Wine stürzt in der Claude-Umgebung beim Start ab). → erster Test durch Fabian.

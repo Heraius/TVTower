@@ -33,14 +33,15 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [x] Fabians Installation v0.8.3.2 geprüft: Datenbank-Änderungen sauber
 - [x] BUG-001c: zentrale Spielzustands-Sperre zwischen Hauptthread und KI (`fix/ai-gamestate-lock`)
 - [x] BUG-005: Spielabbruch bei 0:0-Sportspielen (`fix/sports-zero-score`)
-- [ ] Windows-Test der Korrekturen
+- [x] Windows-Version per Cross-Kompilierung gebaut, Paket `TVTower_PersonalEdition_2026-12-13.zip` an Fabian
+- [ ] Windows-Test der Korrekturen (durch Fabian)
 - [ ] Ladevorgang auf Thread-Lücke prüfen
 - [ ] BUG-003 Ursache eingrenzen
 - [ ] Fabian: welche TVTower-Version / 32- oder 64-Bit spielt er?
 - [ ] Problematische Spielstände von Fabian, falls doch vorhanden (`%APPDATA%`/Spielordner → `savegames`)
 
 ## Nächster Schritt
-1. **Windows-Einrichtung bei Fabian** (BlitzMax NG + Build von `experiment/stresstest`), Korrekturen unter Windows/DirectX prüfen: normal spielen, Besetzung im Supermarkt gezielt testen (Debug-Build), Stresstest über Nacht (`TVTower_Stresstest.bat`).
+1. **Fabian testet das Windows-Paket** (keine Installation nötig): normal spielen, eigenen Spielstand laden, Besetzung im Supermarkt gezielt testen, Stresstest über Nacht (`TVTower_Stresstest.bat`). Logs bei Problemen sichern (siehe LIESMICH).
 2. Fabian beurteilt Spielgefühl (mögliches seltenes Ruckeln bis ~60 ms durch die Spielzustands-Sperre).
 3. Nach erfolgreichem Windows-Test: Korrektur-Branches in `master` übernehmen (Freigabe durch Fabian).
 4. Danach: BUG-003 (Speicherleck beim Laden), BUG-004, Upstream-Neuerungen seit 28.10.2026 prüfen.

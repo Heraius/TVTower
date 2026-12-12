@@ -1,0 +1,12 @@
+#!/bin/bash
+# cross-compile wrapper: translate BlitzMax Windows linker options for mingw-w64
+args=()
+for a in "$@"; do
+  case "$a" in
+    --stack=*) args+=("-Wl,--stack,${a#--stack=}") ;;
+    -mthread) args+=("-mthreads") ;;
+    --subsystem*) args+=("-Wl,${a}") ;;
+    *) args+=("$a") ;;
+  esac
+done
+exec /usr/bin/x86_64-w64-mingw32-gcc-posix "${args[@]}"
