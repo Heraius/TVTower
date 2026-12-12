@@ -1735,7 +1735,8 @@ endrem
 					triggerEvent.GetData().AddString("vetoReason", "AI did not react quick enough.")
 					Return False
 				endif
-				If not allDone then delay(100)
+				'Personal Edition (BUG-001c): release game state lock while waiting
+				If not allDone then TAIBase.WaitForAI(100)
 			Until allDone
 		EndIf
 		
@@ -1764,7 +1765,8 @@ endrem
 					triggerEvent.GetData().AddString("vetoReason", "AI did not pause quick enough.")
 					Return False
 				EndIf
-				Delay(1)
+				'Personal Edition (BUG-001c): release game state lock while waiting
+				TAIBase.WaitForAI(1)
 			EndIf
 		Until allIdle
 		TLogger.Log("TGame", "Saving: AI threads halted after " + (Millisecs() - haltStart) + "ms.", LOG_DEBUG | LOG_SAVELOAD)

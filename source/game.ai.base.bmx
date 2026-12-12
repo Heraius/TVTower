@@ -9,6 +9,18 @@ Global THREADED_AI_DISABLED:int = False
 
 
 Type TAiBase
+	'Personal Edition (BUG-001c): central game state lock.
+	'AI threads may only execute an update step while the main thread is
+	'not running game logic or rendering (and vice versa). Before, AI
+	'threads modified game data (lists, maps, ...) while the main thread
+	'iterated/modified the same data -> random memory corruption.
+	'The main thread releases the lock whenever it waits for the AI
+	'(see WaitForAI()). Command line "-noaigamestatelock" disables it.
+	Global _gameStateMutex:TMutex = CreateMutex()
+	Global _gameStateLockEnabled:Int = True
+	Global _mainThreadLockDepth:Int = 0
+	Global _gameStateLockWaitMillis:Long = 0
+
 	Field playerID:int
 	Field scriptFileName:String
 	'contains the code used to reinitialize the AI
@@ -323,7 +335,8 @@ endrem
 						DetachThread(_updateThreads[playerID-1])
 						_updateThreads[playerID-1] = Null
 					Else
-						Delay(5)
+						'Personal Edition (BUG-001c): release game state lock while waiting
+						WaitForAI(5)
 					EndIf
 				Else
 					exit
@@ -425,7 +438,15 @@ endrem
 			EndIf
 			aiBase._updateThreadHalted = False
 
-			aiBase.Update()
+			'Personal Edition (BUG-001c): no AI step while the main thread
+			'runs game logic or renders
+			If _gameStateLockEnabled
+				LockMutex(_gameStateMutex)
+				aiBase.Update()
+				UnlockMutex(_gameStateMutex)
+			Else
+				aiBase.Update()
+			EndIf
 			'wait up to 5 ms
 			If Not aiBase.IsActive() 
 				Delay(1)
@@ -440,6 +461,43 @@ endrem
 			'received command to exit the thread
 			if aiBase._updateThreadExit then exit
 		Forever
+	End Function
+
+
+	'Personal Edition (BUG-001c): called by the main thread around its
+	'update and render calls
+	Function LockGameState()
+		If THREADED_AI_DISABLED Or Not _gameStateLockEnabled Then Return
+		If _mainThreadLockDepth = 0 And Not TryLockMutex(_gameStateMutex)
+			Local t:Long = Millisecs()
+			LockMutex(_gameStateMutex)
+			_gameStateLockWaitMillis :+ Millisecs() - t
+		ElseIf _mainThreadLockDepth > 0
+			LockMutex(_gameStateMutex)
+		EndIf
+		_mainThreadLockDepth :+ 1
+	End Function
+
+
+	Function UnlockGameState()
+		If _mainThreadLockDepth <= 0 Then Return
+		_mainThreadLockDepth :- 1
+		UnlockMutex(_gameStateMutex)
+	End Function
+
+
+	'Personal Edition (BUG-001c): the main thread has to use this instead
+	'of Delay() whenever it waits for AI threads to do something - else
+	'they could not get the game state lock (deadlock)
+	Function WaitForAI(milliseconds:Int)
+		Local depth:Int = _mainThreadLockDepth
+		For Local i:Int = 0 Until depth
+			UnlockGameState()
+		Next
+		Delay(milliseconds)
+		For Local i:Int = 0 Until depth
+			LockGameState()
+		Next
 	End Function
 
 
