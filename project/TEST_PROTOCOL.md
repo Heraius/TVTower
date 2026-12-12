@@ -35,6 +35,15 @@ Claude-Cloud, Linux x64, 2 Kerne, BlitzMax NG 1.03.4.11, virtueller Bildschirm (
 | T-05 | Seed 1, 20 Tage, alle 2 Tage speichern+laden | GC 216 → 415 MB, RSS 0,57 → 1,66 GB, Zuwachs mit jedem Laden |
 | T-06 | Seed 1, 20 Tage, alle 2 Tage nur speichern | GC stabil (~286 MB); RSS springt beim 1. Speichern um +0,7 GB, danach ca. +5 MB je Speichern |
 | T-07 | Spitze beim Speichern: Tag 2 vs. Tag 110 | 1,25 GB vs. 1,29 GB, wächst kaum mit dem Spielstand |
-| T-08 | Seed 1 + 2, 60 Tage, mit BUG-002-Korrektur | siehe unten |
+| T-08 | Seed 1 + 2, 60 Tage, mit BUG-002a-Korrektur | REMOVESCRIPT-Fehler: **0**. Beide Läufe brachen aber ab (Tag 51/37) mit Heap-Korruption (`corrupted double-linked list`, `malloc_consolidate(): invalid chunk size`) → BUG-001a |
+| T-09 | Gegenprobe: Version von heute Mittag (ohne jede Korrektur), Seed 2, unter gdb | Absturz Tag 2, `double free or corruption` → **Fehler liegt im Originalcode**, nicht an der Korrektur |
+| T-10 | Unter gdb mit Funktionsnamen, Originalcode, Seed 2/3 | Absturz Tag 1 (KI-Thread: GC-Finalizer → `SDL_FreeSurface`) und Tag 55 (Hauptthread: `SDL_FreeSurface` auf beschädigtem Speicher) |
+| T-11 | Nur GC-Korrektur (BUG-001a), gdb, Seed 2 | SDL-Fehler weg; Absturz Tag 30 **beim Speichern** in `TPersist.SerializeObject` → BUG-001b |
+| T-12 | GC-Korrektur + KI-Halt beim Speichern (BUG-001a+b), gdb, Seed 2 und 3, 70 Tage, alle 10 Tage speichern+laden | **beide ohne Absturz**, je 6 Zyklen, 0 REMOVESCRIPT-Fehler. KI-Halt dauert 3–9 ms |
+
+**Bewertung T-09 bis T-12 [V]:** Unter gleichen Bedingungen (gdb, ASLR aus) stürzte der Originalcode 4 von 4 Mal ab (Tag 1, 2, 12, 55), die korrigierte Fassung 0 von 2 Mal in je 70 Tagen. Die Stichprobe ist klein. Das ist eine deutliche Verbesserung, **kein Beweis völliger Absturzfreiheit**. Unter Windows (DirectX) ist noch nichts getestet.
+
+### Werkzeug: Abstürze mit Funktionsnamen
+Release-Builds entfernen die Funktionsnamen (`post.bmk` → `strip`). Mit `bmk makeapp -v ...` erscheint im Log der `g++ ... ld.tmp`-Linkbefehl. Wiederholt man ihn mit anderem `-o`, entsteht dieselbe Version **mit** Namen. Testlauf unter gdb: `GDB=1 BIN=<datei> project/scripts/stresstest_linux.sh ...`. Hinweis: Die BlitzMax-Option `-gdb` erzeugte eine Version, die beim Start abstürzt, daher nicht benutzen.
 
 In allen Läufen T-01 bis T-06 trat die Meldung „REMOVESCRIPT(): Trying to remove script not in player possession anymore“ auf, 7–17 Mal je Lauf. Das ist BUG-002a.

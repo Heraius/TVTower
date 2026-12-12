@@ -15,14 +15,18 @@ cp -r "$SRC/config" "$RUN/config"
 if [ -n "$SYNC_AI" ]; then
   sed -i 's#<DEV_SYNC_AI_ON_TIME value="FALSE" />#<DEV_SYNC_AI_ON_TIME value="TRUE" />#' "$RUN/config/DEV.xml"
 fi
-rm -f "$RUN/TVTower_Linux64"; cp "$SRC/TVTower_Linux64" "$RUN/"
+rm -f "$RUN/TVTower_Linux64"; cp "${BIN:-$SRC/TVTower_Linux64}" "$RUN/TVTower_Linux64"
 mkdir -p "$RUN/logfiles" "$RUN/savegames"
 cd "$RUN"
 DISP=$((100 + RANDOM % 800))
 Xvfb :$DISP -screen 0 1024x768x24 >/dev/null 2>&1 & XPID=$!
 sleep 2
 START=$(date +%s)
-DISPLAY=:$DISP ./TVTower_Linux64 -stresstest "$@" > console.txt 2>&1 & GPID=$!
+if [ -n "$GDB" ]; then
+  DISPLAY=:$DISP gdb -q -batch -ex "set pagination off" -ex "handle SIGPIPE nostop noprint" -ex "handle SIG32 nostop noprint" -ex "handle SIGPWR nostop noprint pass" -ex "handle SIGXCPU nostop noprint pass" -ex run -ex "echo \\n=== BACKTRACE ===\\n" -ex "thread apply all bt 25" --args ./TVTower_Linux64 -stresstest "$@" > console.txt 2>&1 & GPID=$!
+else
+  DISPLAY=:$DISP ./TVTower_Linux64 -stresstest "$@" > console.txt 2>&1 & GPID=$!
+fi
 STATUS=running
 while kill -0 $GPID 2>/dev/null; do
   sleep 5

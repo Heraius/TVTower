@@ -42,8 +42,18 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 
 ## Ergebnisse Stresstest 12.12.2026 (Details: `TEST_PROTOCOL.md`)
 
-### BUG-001 – neuer Stand
-- **[V]** 120 Spieltage (10 Spieljahre) mit KI-Threads und 11 Speicher-/Ladezyklen liefen **ohne Absturz** (Linux, Seed 1). Der Thread-Verdacht ist damit weder bestätigt noch widerlegt; ein Lauf reicht dafür nicht.
+### BUG-001a – Grafik wird im KI-Thread freigegeben (Heap-Korruption) → KORRIGIERT
+- **[V] Ursache (gdb-Backtrace):** Die Speicherbereinigung (Boehm-GC) führt Destruktoren in dem Thread aus, der gerade eine Sammlung auslöst, häufig ein KI-Thread (z. B. aus `lua_tobbstring`). Dabei gibt `TSDLRenderImageFrame.Delete()` SDL-Texturen und -Surfaces frei, während der Hauptthread zeichnet. SDL ist nicht threadsicher → `double free or corruption` → zufällige Abstürze, auch deutlich später an ganz anderer Stelle.
+- **Korrektur:** Branch `fix/gc-finalizers-main-thread`, neue Datei `source/game.gc.mainthreadfinalizers.bmx`. Der GC läuft im Modus „finalize on demand“, der Hauptthread arbeitet die Finalizer einmal pro Update ab. Das ist reiner Spielcode, BlitzMax bleibt unverändert. Vergleichsschalter: `-gcfinalizers-anythread`.
+- **[H]** Unter Windows/DirectX 11 dürfte das genauso oder schlimmer wirken, weil das Freigeben von D3D-Ressourcen außerhalb des Render-Threads ebenfalls unzulässig ist. Sehr wahrscheinlich ein Hauptgrund für „zufällige Late-Game-Abstürze“: Je länger gespielt wird, desto mehr Bilder werden erzeugt und wieder verworfen.
+
+### BUG-001b – KI ändert Daten während des Speicherns → KORRIGIERT
+- **[V] Ursache:** `TGame.onSaveGameBeginSave` wartete nur auf leere KI-Warteschlangen. Die KI entnimmt ein Ereignis aber zuerst und bearbeitet es danach, ist also weiter aktiv. Absturz in `TPersist.SerializeObject` per gdb belegt. Passt zu den offenen Upstream-Issues #1320 und vermutlich #1311.
+- **Korrektur:** Branch `fix/ai-halt-during-save`: `TAiBase.HaltThreads()` bzw. `ReleaseThreads()`, Speichern wartet, bis jeder KI-Thread seinen Schritt beendet hat (gemessen 3–9 ms, Abbruch nach 10 s).
+- **Offen [H]:** Beim **Laden** könnte es eine ähnliche Lücke geben, denn die alten KI-Threads laufen eventuell noch, während neue Daten eingelesen werden. Noch nicht untersucht.
+
+### BUG-001 – Gesamtstand
+- **[V]** Der Thread-Verdacht ist **bestätigt**, in zwei konkreten Formen: BUG-001a und BUG-001b. Ein früher Lauf über 120 Tage ohne Absturz war Glück, denn die Fehler treten zufällig auf.
 - **[V]** Beim Speichern/Laden entstehen zwei Speichereffekte, siehe BUG-003.
 
 ### BUG-002a – Serienfolge wird mit ungültigem Besitzer entfernt → KORRIGIERT
@@ -64,6 +74,7 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
-2. BUG-003: Herausfinden, welche Objekte nach dem Laden hängen bleiben (Objektzählung vor/nach Laden).
-3. Längere Läufe (300+ Tage) mit mehreren Seeds, idealerweise auf Fabians Windows-PC über Nacht.
-4. Fabians Spielversion klären (32/64 Bit, Version).
+2. Ladevorgang auf dieselbe Thread-Lücke prüfen (BUG-001b, offen).
+3. BUG-003: Herausfinden, welche Objekte nach dem Laden hängen bleiben (Objektzählung vor/nach Laden).
+4. Längere Läufe (300+ Tage) mit mehreren Seeds, idealerweise auf Fabians Windows-PC über Nacht.
+5. Fabians Spielversion klären (32/64 Bit, Version).

@@ -27,13 +27,19 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [x] Stresstest-Modus gebaut (Branch `experiment/stresstest`, siehe `TEST_PROTOCOL.md`)
 - [x] Erste Langzeitläufe: 120 Spieltage ohne Absturz; Speicherleck beim Laden gefunden (BUG-003)
 - [x] BUG-002a Ursache gefunden + korrigiert (Branch `fix/series-script-removal-order`)
+- [x] BUG-001a (Grafik-Freigabe im KI-Thread) Ursache per gdb gefunden + korrigiert (`fix/gc-finalizers-main-thread`)
+- [x] BUG-001b (KI ändert Daten beim Speichern) gefunden + korrigiert (`fix/ai-halt-during-save`)
+- [ ] Windows-Test der Korrekturen
+- [ ] Ladevorgang auf Thread-Lücke prüfen
 - [ ] BUG-003 Ursache eingrenzen
 - [ ] Fabian: welche TVTower-Version / 32- oder 64-Bit spielt er?
 - [ ] Problematische Spielstände von Fabian, falls doch vorhanden (`%APPDATA%`/Spielordner → `savegames`)
 
 ## Nächster Schritt
-BUG-003 (Speicherleck beim Laden) eingrenzen. Parallel: Windows-Einrichtung bei Fabian, damit lange Stresstests über Nacht auf seinem PC laufen können.
+1. Windows-Einrichtung bei Fabian (BlitzMax NG, Build von `experiment/stresstest`) → Korrekturen unter Windows/DirectX prüfen, Stresstest über Nacht.
+2. Ladevorgang auf Thread-Lücke prüfen, danach BUG-003.
+3. Nach erfolgreichem Windows-Test: Korrektur-Branches in `master` übernehmen (Freigabe durch Fabian).
 
 ## Sitzungsübergabe
-- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus), `fix/series-script-removal-order` (BUG-002a).
+- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus + **alle Korrekturen**, Projektakte aktuell), `fix/series-script-removal-order` (BUG-002a), `fix/gc-finalizers-main-thread` (BUG-001a), `fix/ai-halt-during-save` (BUG-001b). `master` enthält noch keine Korrekturen.
 - Linux-Build brauchte zusätzliche Systempakete (Liste in `BUILD_SETUP.md`).
