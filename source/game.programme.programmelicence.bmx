@@ -7,6 +7,7 @@ SuperStrict
 Import "Dig/base.gfx.bitmapfont.bmx"
 Import "Dig/base.util.registry.spriteloader.bmx"
 Import "game.gameobject.bmx"
+Import "game.gamestatelock.bmx"
 Import "game.broadcastmaterial.base.bmx"
 Import "game.programme.programmedata.bmx"
 Import "game.programme.programmedata.specials.bmx"
@@ -462,7 +463,10 @@ Type TProgrammeLicenceCollection
 			'was not properly initialized
 			'TODO overhaul: suggestion - initialize Underscore-Caches on loading the game
 			'so the AI-Threads will not be the first to try to access them
-			If CurrentThread() <> MainThread()
+			'Personal Edition (BUG-001c): with the game state lock active the
+			'main thread cannot run now, so the AI thread may build the cache
+			'itself (waiting for the main thread would be a deadlock)
+			If CurrentThread() <> MainThread() And Not TGameStateLock.AIThreadMayBuildCaches()
 				Local logged:Int = False
 				Repeat
 					Delay(1)

@@ -578,7 +578,7 @@ Type TApp
 	Method ApplyAppArguments:Int()
 		'Personal Edition (BUG-001c)
 		For Local arg:String = EachIn AppArgs
-			If arg.ToLower() = "-noaigamestatelock" Then TAIBase._gameStateLockEnabled = False
+			If arg.ToLower() = "-noaigamestatelock" Then TGameStateLock.enabled = False
 		Next
 		Local argNumber:Int = 0
 		For Local arg:String = EachIn AppArgs

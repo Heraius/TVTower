@@ -2,6 +2,7 @@ SuperStrict
 Import Brl.Threads
 Import "Dig/base.util.time.bmx"
 Import "Dig/base.util.luaengine.bmx"
+Import "game.gamestatelock.bmx"
 
 Const THREADED_AI_DISABLED:int = False
 
@@ -15,9 +16,12 @@ Type TAiBase
 	'The main thread releases the lock whenever it waits for the AI
 	'(see WaitForAI()). Command line "-noaigamestatelock" disables it.
 	Global _gameStateMutex:TMutex = CreateMutex()
-	Global _gameStateLockEnabled:Int = True
 	Global _mainThreadLockDepth:Int = 0
 	Global _gameStateLockWaitMillis:Long = 0
+	Global _gameStateLockMaxWaitMillis:Long = 0
+	Global _gameStateLockWaits:Int = 0
+	'number of AI threads currently waiting for the lock (fairness)
+	Global _aiThreadsWaitingForLock:Int = 0
 
 	Field playerID:int
 	Field scriptFileName:String
@@ -325,8 +329,12 @@ endrem
 			Local startStop:Long = Time.GetTimeGone()
 			Repeat
 				If _updateThreads[playerID-1] and ThreadRunning(_updateThreads[playerID-1])
-					If Time.GetTimeGone() - startStop > 500
-						TLogger.Log("TAiBase #" + playerID, "Thread did not stop within 500ms. Detaching thread!", LOG_DEBUG)
+					'Personal Edition (BUG-001c): a single AI step may take longer
+					'than 500ms (measured up to ~0.7s). Detaching a still running
+					'thread leaves a "ghost" AI working on data which gets
+					'replaced (eg. while loading) - so wait much longer.
+					If Time.GetTimeGone() - startStop > 10000
+						TLogger.Log("TAiBase #" + playerID, "Thread did not stop within 10s. Detaching thread!", LOG_WARNING)
 						
 						'reset
 						_updateThreadExit = False
@@ -438,8 +446,10 @@ endrem
 
 			'Personal Edition (BUG-001c): no AI step while the main thread
 			'runs game logic or renders
-			If _gameStateLockEnabled
+			If TGameStateLock.enabled
+				AtomicAdd(_aiThreadsWaitingForLock, 1)
 				LockMutex(_gameStateMutex)
+				AtomicAdd(_aiThreadsWaitingForLock, -1)
 				aiBase.Update()
 				UnlockMutex(_gameStateMutex)
 			Else
@@ -465,11 +475,17 @@ endrem
 	'Personal Edition (BUG-001c): called by the main thread around its
 	'update and render calls
 	Function LockGameState()
-		If THREADED_AI_DISABLED Or Not _gameStateLockEnabled Then Return
+		If THREADED_AI_DISABLED Or Not TGameStateLock.enabled Then Return
+		'fairness: let waiting AI threads do their step first (otherwise
+		'the main thread re-acquires the lock instantly after releasing it)
+		If _mainThreadLockDepth = 0 And _aiThreadsWaitingForLock > 0 Then Delay(1)
 		If _mainThreadLockDepth = 0 And Not TryLockMutex(_gameStateMutex)
 			Local t:Long = Millisecs()
 			LockMutex(_gameStateMutex)
-			_gameStateLockWaitMillis :+ Millisecs() - t
+			Local w:Long = Millisecs() - t
+			_gameStateLockWaitMillis :+ w
+			_gameStateLockWaits :+ 1
+			If w > _gameStateLockMaxWaitMillis Then _gameStateLockMaxWaitMillis = w
 		ElseIf _mainThreadLockDepth > 0
 			LockMutex(_gameStateMutex)
 		EndIf
