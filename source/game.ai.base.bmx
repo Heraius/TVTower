@@ -42,11 +42,16 @@ Type TAiBase
 	Field _eventQueueMutex:TMutex = CreateMutex() {nosave}
 	Field _updateThreadExit:int = False {nosave}
 	Field paused:int = False
+	'Personal Edition (BUG-001b): thread acknowledged a halt request
+	Field _updateThreadHalted:int = False {nosave}
 
 	'easier access from outside
 	Global _updateThreads:TThread[4] {nosave}
 
 	Global AiRunning:Int = true
+	'Personal Edition (BUG-001b): all AI update threads stop working while
+	'this is set (eg. while the game is serialized into a savegame)
+	Global _haltThreadsRequested:Int = False {nosave}
 
 
 	Method Create:TAiBase(playerID:Int, luaScriptFileName:String)
@@ -410,6 +415,16 @@ endrem
 		local aiBase:TAiBase = TAiBase(data)
 
 		Repeat
+			'Personal Edition (BUG-001b): halt requested - do nothing until
+			'released, but report that this thread is idle now
+			If _haltThreadsRequested
+				aiBase._updateThreadHalted = True
+				Delay(1)
+				if aiBase._updateThreadExit then exit
+				Continue
+			EndIf
+			aiBase._updateThreadHalted = False
+
 			aiBase.Update()
 			'wait up to 5 ms
 			If Not aiBase.IsActive() 
@@ -426,6 +441,28 @@ endrem
 			if aiBase._updateThreadExit then exit
 		Forever
 	End Function
+
+
+	'Personal Edition (BUG-001b)
+	'Request all AI update threads to pause after their current step.
+	Function HaltThreads()
+		_haltThreadsRequested = True
+	End Function
+
+
+	Function ReleaseThreads()
+		_haltThreadsRequested = False
+	End Function
+
+
+	'True if this AI does currently not run code in its own thread
+	Method IsThreadIdle:Int()
+		If THREADED_AI_DISABLED Then Return True
+		If playerID <= 0 or _updateThreads.length < playerID Then Return True
+		Local t:TThread = _updateThreads[playerID-1]
+		If Not t Or Not ThreadRunning(t) Then Return True
+		Return _haltThreadsRequested And _updateThreadHalted
+	End Method
 
 
 	Method Update()
