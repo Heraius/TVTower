@@ -1870,6 +1870,18 @@ Type TNewsEventSportMatch Extends TGameObject
 	
 	
 	Method FillScoresFromString:Int(s:String)
+		'Personal Edition (BUG-005): a match without any score (eg. 0:0)
+		'is stored as an empty string. This is valid and means "no scores".
+		'Before, "".split("|") returned [""] which was treated as invalid
+		'and GetMatchScore() threw an exception -> the game stopped (eg. when
+		'creating a report containing the half time score of a 0:0 match).
+		If s.Trim() = ""
+			_scoresTime = New Int[0]
+			_scoresTeam = New Int[0]
+			_scoresScore = New Int[0]
+			Return True
+		EndIf
+
 		Local entries:String[] = s.split("|")
 		local totalPoints:int = entries.length
 
