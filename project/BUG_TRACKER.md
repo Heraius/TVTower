@@ -62,6 +62,23 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **Korrektur:** Branch `fix/series-script-removal-order`: erst die Folge, dann die Serie entfernen. **[V]** `IsProduced()` der Serie bleibt dabei unverändert, weil `usedInProgrammeID` beim Zurückgeben nicht zurückgesetzt wird.
 - Test: T-08.
 
+### BUG-002b – Spielabbruch „No free slot“ bei Serien mit mehr als 8 Folgen → KORRIGIERT
+- **[V] Reproduziert mit Fabians Spielstand** „Universal Studio“ (v0.8.3.2, 03.09.2025): Serie „Ein Mammutwerk – Die Trümmerfrauen von Kassel 1942-1955“ mit 11 Folgen, 8 Konzepte vorhanden (Maximum `maxProductionConceptsPerScript` = 8). Folge 9 → `Throw "No free slot"` in `RoomHandler_Studio.CreateProductionConcept` → Spielende.
+- **[V] Ursache:** `CanCreateProductionConcept()` zählt bei einer Folge nur deren eigene Konzepte, die Studio-Plätze teilen sich aber alle Folgen der Serie (`GetNextStudioSlotByScript`). Die KI (`game.ai.bmx` ≈ Z. 1775) legt für **jede** Folge ein Konzept an, solange die Prüfung „erlaubt“ sagt.
+- **[V]** Der Weg des menschlichen Spielers ist abgesichert, denn der Studio-Dialog prüft mit dem Serien-Drehbuch. **Jeder Computergegner mit einer Serie von mehr als 8 Folgen konnte aber das ganze Spiel beenden.**
+- **Korrektur:** Branch `fix/series-concept-limit`: `CanCreateProductionConcept()` verlangt zusätzlich `GetNextStudioSlotByScript() >= 0`. Damit stimmen beide Prüfungen immer überein.
+- Test T-16: Fabians Spielstand läuft danach 71 statt 6 Spieltage, ohne „No free slot“.
+
+### BUG-001c – weitere Speicherbeschädigung (OFFEN)
+- **[V]** T-16, Spieltag 90 (kurz nach dem 8. Laden): SIGSEGV im Hauptthread in `SetRenderImage`. Der Klassenzeiger des globalen Objekts `TMax2DGraphics.currentGraphics` ist überschrieben. Das ist **Speicherbeschädigung aus einer noch unbekannten Quelle**, seltener als BUG-001a.
+- **[H] Kandidaten:** (1) Laden, während alte KI-Threads noch laufen (vgl. BUG-001b „Laden“); (2) Grafikoperationen (Bilder/Texte erzeugen) direkt in KI-Threads; (3) Kompatibilitätsmodus beim Laden eines 0.8.3.2-Spielstands.
+
+### Fabians Spielinstallation v0.8.3.2 (geprüft 12.12.2026)
+- **[V]** Geänderte Datenbank (`database_people.xml`, `database_programmes.xml`, `database_roles.xml`): XML gültig, UTF-8, **alle Kennungen, Verweise und Werte identisch** mit dem Original, nur Namen/Titel getauscht (Originalnamen → Hauptfeld, Fantasienamen → `…_fake`, vom Spiel ignoriert). **Keine Absturzursache.**
+- **[V]** `config/DEV.xml`: `DEV_KEYS` auf FALSE, harmlos.
+- **[V]** Keine Absturzberichte vorhanden: Das Spiel überschreibt `logfiles/` bei jedem Start, und das letzte Log (08.11.2025) zeigt eine normale Sitzung.
+- **[V]** Fabians Spielstand lädt in der aktuellen Version (Kompatibilitätsmodus).
+
 ### BUG-003 – Speicherleck beim Laden eines Spielstands (NEU)
 - **[V]** Jedes Laden lässt ca. 10–30 MB Spielobjekte zurück, der Prozessspeicher wächst dauerhaft. Nach 11 Ladevorgängen: +220 MB Spielobjekte, +0,8 GB Prozessspeicher gegenüber einem frisch gestarteten Prozess mit identischem Spielstand.
 - **[V]** Speichern allein: Spielobjekte stabil, der Prozessspeicher springt einmalig um ca. 0,7 GB (Arbeitspuffer) und bleibt so hoch.
@@ -81,7 +98,7 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
-2. Ladevorgang auf dieselbe Thread-Lücke prüfen (BUG-001b, offen).
+2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.
 3. BUG-003: Herausfinden, welche Objekte nach dem Laden hängen bleiben (Objektzählung vor/nach Laden).
 4. Längere Läufe (300+ Tage) mit mehreren Seeds, idealerweise auf Fabians Windows-PC über Nacht.
 5. Fabians Spielversion klären (32/64 Bit, Version).

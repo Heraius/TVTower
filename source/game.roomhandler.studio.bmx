@@ -823,6 +823,18 @@ Type RoomHandler_Studio Extends TRoomHandler
 		'fetch next free studio slot (for series header or single element)
 		Local nextSlot:Int = GetProductionConceptCollection().GetNextStudioSlotByScript(useScript)
 		if nextSlot < 0 
+			'Personal Edition: diagnostics for BUG-002b
+			Local pcc:TProductionConceptCollection = GetProductionConceptCollection()
+			Local slotScript:TScript = useScript
+			If slotScript.IsEpisode() and slotScript.HasParentScript() Then slotScript = slotScript.GetParentScript()
+			Local info:String = "script=~q" + slotScript.GetTitle() + "~q useScript=~q" + useScript.GetTitle() + "~q"
+			info :+ " subScripts=" + slotScript.GetSubScriptCount() + " limitMax=" + slotScript.GetProductionLimitMax() + " productions=" + slotScript.GetProductionsCount()
+			info :+ " inclPreProd=" + pcc.getProductionsIncludingPreProductionsCount(slotScript) + " minSlots=" + pcc.GetProductionConceptsMinSlotCountByScript(slotScript)
+			info :+ " maxPerScript=" + GameRules.maxProductionConceptsPerScript + " canCreate=" + pcc.CanCreateProductionConcept(useScript)
+			For Local c:TProductionConcept = EachIn pcc.GetProductionConceptsByScript(slotScript, True)
+				info :+ " | concept slot=" + c.studioSlot + " started=" + c.IsProductionStarted() + " script=~q" + c.script.GetTitle() + "~q"
+			Next
+			TLogger.Log("Studio.CreateProductionConcept", "No free slot: " + info, LOG_ERROR)
 			Throw("No free slot")
 			Return False
 		endif

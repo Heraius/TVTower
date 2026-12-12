@@ -29,6 +29,9 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [x] BUG-002a Ursache gefunden + korrigiert (Branch `fix/series-script-removal-order`)
 - [x] BUG-001a (Grafik-Freigabe im KI-Thread) Ursache per gdb gefunden + korrigiert (`fix/gc-finalizers-main-thread`)
 - [x] BUG-001b (KI ändert Daten beim Speichern) gefunden + korrigiert (`fix/ai-halt-during-save`)
+- [x] BUG-002b (Serien > 8 Folgen, „No free slot“) mit Fabians Spielstand reproduziert + korrigiert (`fix/series-concept-limit`)
+- [x] Fabians Installation v0.8.3.2 geprüft: Datenbank-Änderungen sauber
+- [ ] BUG-001c (seltene Speicherbeschädigung, u. a. nach Laden) eingrenzen
 - [ ] Windows-Test der Korrekturen
 - [ ] Ladevorgang auf Thread-Lücke prüfen
 - [ ] BUG-003 Ursache eingrenzen
@@ -41,5 +44,5 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 3. Nach erfolgreichem Windows-Test: Korrektur-Branches in `master` übernehmen (Freigabe durch Fabian).
 
 ## Sitzungsübergabe
-- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus + **alle Korrekturen**, Projektakte aktuell), `fix/series-script-removal-order` (BUG-002a), `fix/gc-finalizers-main-thread` (BUG-001a), `fix/ai-halt-during-save` (BUG-001b). `master` enthält noch keine Korrekturen.
+- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus + **alle Korrekturen**, Projektakte aktuell), `fix/series-script-removal-order` (BUG-002a), `fix/gc-finalizers-main-thread` (BUG-001a), `fix/ai-halt-during-save` (BUG-001b), `fix/series-concept-limit` (BUG-002b). `master` enthält noch keine Korrekturen.
 - Linux-Build brauchte zusätzliche Systempakete (Liste in `BUILD_SETUP.md`).

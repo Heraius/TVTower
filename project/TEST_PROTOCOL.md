@@ -58,3 +58,10 @@ In allen Läufen T-01 bis T-06 trat die Meldung „REMOVESCRIPT(): Trying to rem
 **Abdeckung [V]:** Die KI-Spieler durchlaufen Produktionskonzept, automatische Besetzung (`TProgrammeProducer.ChooseCast` → `SetCast`), Kostenberechnung, Vorproduktion, Dreh, Live-Dreh (auch mit Unterbrechung laufender Produktionen), Produktionsabschluss, Erfahrungsgewinn und Laien-Aufstieg (`UpgradeInsignificantToCelebrity`).
 
 **Nicht abgedeckt [V]:** die **Besetzungsoberfläche** des menschlichen Spielers (`game.screen.supermarket.production.bmx`: Auswahlliste, Filter, Drag & Drop, Tauschen, Rechtsklick-Entfernen, Datenblatt beim Überfahren, Wechsel zwischen Konzepten mit Übernahme der Besetzung). Die KI benutzt diese Oberfläche nie.
+
+## Ergebnisse 12.12.2026 (spät) – Fabians Spielstand „Universal Studio“ (v0.8.3.2, Spieltag 19, 08/1986)
+
+| ID | Lauf | Ergebnis |
+|---|---|---|
+| T-15 | Alle bisherigen Korrekturen, Fabians Spielstand, Spieler 1 als KI | Abbruch Tag 25: `No free slot` → BUG-002b |
+| T-16 | + Korrektur BUG-002b, gdb, 100 Tage, alle 10 Tage speichern+laden | kein „No free slot“ mehr. 71 Spieltage, 207 Drehs, 6 Live-Drehs, 8 Ladezyklen. Dann SIGSEGV in `SetRenderImage` (Tag 90, nach dem Laden) → BUG-001c |
