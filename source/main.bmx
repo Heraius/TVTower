@@ -62,6 +62,7 @@ Import "game.toastmessage.bmx"
 Import "game.gameinformation.bmx"
 Import "game.registry.loaders.bmx"
 Import "game.exceptions.bmx"
+Import "game.gc.mainthreadfinalizers.bmx"	'Personal Edition: BUG-001
 
 'Import "game.gamerules.bmx"
 
@@ -933,6 +934,9 @@ Type TApp
 
 
 		UpdateDebugControls()
+
+		'Personal Edition (BUG-001): execute pending GC finalizers here (main thread)
+		TMainThreadFinalizers.Process()
 
 
 		'=== UPDATE INGAME HELP ===
@@ -7788,6 +7792,9 @@ End Function
 ?
 
 Function StartTVTower(start:Int=True)
+	'Personal Edition (BUG-001): run GC finalizers only in the main thread
+	TMainThreadFinalizers.Enable()
+
 	'for now we ignore a lot of types to keep the OCM stuff small
 	OCM.AddIgnoreTypes("TObjectCountDumpEntry, TObjectCountDump, TRamStream")
 rem	
@@ -7859,6 +7866,7 @@ TProfiler.Enter("InitialLoading")
 		If RURC.FinishedLoading() Then InitialResourceLoadingDone = True
 
 		EventManager.update()
+		TMainThreadFinalizers.Process()
 		'If RandRange(0,20) = 20 Then GCCollect()
 	Until AppTerminate() Or TApp.ExitApp Or InitialResourceLoadingDone
 TProfiler.Leave("InitialLoading")
