@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md
 
-**Stand:** 12.12.2026 · **Phase:** 0/1 (Initialisierung / technische Grundlage)
+**Stand:** 12.12.2026 (abends) · **Phase:** 2/3 (Stabilisierung / Qualitätssicherung)
 
 ## Referenzversion (Ausgangsbasis)
 | Feld | Wert |
@@ -24,12 +24,16 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [x] Fork https://github.com/Heraius/TVTower angelegt, Claude-GitHub-App mit Schreibzugriff freigegeben (12.12.2026)
 - [x] Projektakte unter `project/` eingecheckt, Referenz-Branch gesetzt
 - [ ] Windows-Build auf Fabians PC (noch **nicht** getestet)
-- [ ] Automatischer KI-Langzeitlauf (4 KI-Spieler, hohe Geschwindigkeit, mehrere Spieljahre) als Stresstest – existiert noch nicht, muss gebaut werden
+- [x] Stresstest-Modus gebaut (Branch `experiment/stresstest`, siehe `TEST_PROTOCOL.md`)
+- [x] Erste Langzeitläufe: 120 Spieltage ohne Absturz; Speicherleck beim Laden gefunden (BUG-003)
+- [x] BUG-002a Ursache gefunden + korrigiert (Branch `fix/series-script-removal-order`)
+- [ ] BUG-003 Ursache eingrenzen
+- [ ] Fabian: welche TVTower-Version / 32- oder 64-Bit spielt er?
 - [ ] Problematische Spielstände von Fabian, falls doch vorhanden (`%APPDATA%`/Spielordner → `savegames`)
 
 ## Nächster Schritt
-Claude baut Stresstest-Modus im Branch `experiment/stresstest` und startet erste Langzeitläufe.
+BUG-003 (Speicherleck beim Laden) eingrenzen. Parallel: Windows-Einrichtung bei Fabian, damit lange Stresstests über Nacht auf seinem PC laufen können.
 
 ## Sitzungsübergabe
-- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), künftig `fix/*`, `feature/*`, `experiment/*`.
+- Maßgeblich ist der Fork `Heraius/TVTower`. Branches: `master` (Original + Projektakte), `reference/f54ce66` (unverändert), `experiment/stresstest` (Testmodus), `fix/series-script-removal-order` (BUG-002a).
 - Linux-Build brauchte zusätzliche Systempakete (Liste in `BUILD_SETUP.md`).

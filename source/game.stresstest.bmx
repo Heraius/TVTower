@@ -8,6 +8,9 @@
 '  -stresstest-days=N       quit after N game days (default 365)
 '  -stresstest-reload=N     save and reload the game every N days (0 = never, default 10)
 '  -stresstest-seed=N       randomizer base for the new game (default 1)
+'  -stresstest-load=FILE    load this savegame instead of starting a new game
+'                          (-stresstest-days then counts from the loaded day)
+'  -stresstest-saveonly     only save every N days (no reload), like autosave
 '  -stresstest-speed=N      world time factor (default: DEV_AI_GAME_SPEED from DEV.xml)
 '  -noaithreads             run AI without threads (diagnostics, see BUG-001)
 '
@@ -20,6 +23,8 @@ Type TStressTest
 	Global reloadEveryDays:Int = 10
 	Global seed:Int = 1
 	Global speed:Int = -1
+	Global loadFile:String = ""
+	Global saveOnly:Int = False
 
 	Const PHASE_WAIT_MENU:Int = 0
 	Const PHASE_WAIT_RUNNING:Int = 1
@@ -30,6 +35,7 @@ Type TStressTest
 
 	Global menuReadyMillis:Long = 0
 	Global lastLoggedDay:Int = -1
+	Global startDay:Int = 0
 	Global startMillis:Long
 	Global lastDayMillis:Long
 	Global saveURI:String
@@ -44,6 +50,8 @@ Type TStressTest
 			Local a:String = arg.ToLower()
 			If a = "-stresstest"
 				enabled = True
+			ElseIf a = "-stresstest-saveonly"
+				saveOnly = True
 			ElseIf a = "-noaithreads"
 				THREADED_AI_DISABLED = True
 			ElseIf a.StartsWith("-stresstest-days=")
@@ -52,6 +60,8 @@ Type TStressTest
 				reloadEveryDays = Max(0, Int(a[19..]))
 			ElseIf a.StartsWith("-stresstest-seed=")
 				seed = Int(a[17..])
+			ElseIf a.StartsWith("-stresstest-load=")
+				loadFile = arg[17..]
 			ElseIf a.StartsWith("-stresstest-speed=")
 				speed = Max(1, Int(a[18..]))
 			EndIf
@@ -67,7 +77,7 @@ Type TStressTest
 			CreateDir("logfiles")
 			logStream = WriteStream("utf8::logfiles/stresstest.csv")
 			If Not logStream Then Return
-			logStream.WriteLine("realSeconds;dayRun;gameDate;event;gcMemKB;processRssKB;secondsForDay;saves;loads;lastSaveKB;note")
+			logStream.WriteLine("realSeconds;dayRun;gameDate;event;gcMemKB;processRssKB;peakRssKB;secondsForDay;saves;loads;lastSaveKB;note")
 		EndIf
 
 		Local now:Long = MilliSecs()
@@ -77,6 +87,7 @@ Type TStressTest
 		line :+ phaseText + ";"
 		line :+ (GCMemAlloced() / 1024) + ";"
 		line :+ GetProcessRssKB() + ";"
+		line :+ GetProcessPeakRssKB() + ";"
 		line :+ ((now - lastDayMillis) / 1000.0) + ";"
 		line :+ saveCount + ";" + loadCount + ";" + (lastSaveSize / 1024) + ";"
 		line :+ note
@@ -94,6 +105,26 @@ Type TStressTest
 			Local parts:String[] = f.ReadLine().Split(" ")
 			f.Close()
 			If parts.length > 1 Then Return Long(parts[1]) * 4 'pages of 4 KB
+		EndIf
+		?
+		Return -1
+	End Function
+
+
+	'highest memory use of the process so far (Linux: VmHWM)
+	Function GetProcessPeakRssKB:Long()
+		?linux
+		Local f:TStream = ReadFile("/proc/self/status")
+		If f
+			'/proc files report size 0, so Eof() is unreliable - read a fixed number of lines
+			For Local i:Int = 0 Until 80
+				Local l:String = f.ReadLine()
+				If l.StartsWith("VmHWM:")
+					f.Close()
+					Return Long(l[6..].Replace("kB","").Trim())
+				EndIf
+			Next
+			f.Close()
 		EndIf
 		?
 		Return -1
@@ -135,19 +166,28 @@ Type TStressTest
 				If MilliSecs() - menuReadyMillis > 3000
 					startMillis = MilliSecs()
 					lastDayMillis = startMillis
-					ScreenMainMenu.PrepareGameObject()
-					'same as the "start game" button in the settings screen
-					GetGame().mission = Null
-					GameRules.devConfig = GameRules.devConfigBackup.Copy()
-					GetGame().SetRandomizerBase(seed)
-					GetGame().SetGamestate(TGame.STATE_PREPAREGAMESTART)
+					If loadFile
+						ScreenMainMenu.PrepareGameObject()
+						If Not TSaveGame.Load(loadFile, "", False, False)
+							TLogger.Log("StressTest", "Could not load savegame ~q" + loadFile + "~q", LOG_ERROR)
+							TApp.ExitApp = True
+						EndIf
+					Else
+						ScreenMainMenu.PrepareGameObject()
+						'same as the "start game" button in the settings screen
+						GetGame().mission = Null
+						GameRules.devConfig = GameRules.devConfigBackup.Copy()
+						GetGame().SetRandomizerBase(seed)
+						GetGame().SetGamestate(TGame.STATE_PREPAREGAMESTART)
+					EndIf
 					phase = PHASE_WAIT_RUNNING
 				EndIf
 
 			Case PHASE_WAIT_RUNNING
 				If GetGame().gamestate = TGame.STATE_RUNNING
 					EnsureTestConditions()
-					Log("start", "seed=" + seed + " aiThreads=" + (Not THREADED_AI_DISABLED))
+					startDay = GetWorldTime().GetDaysRun()
+					Log("start", "seed=" + seed + " aiThreads=" + (Not THREADED_AI_DISABLED) + " loaded=" + loadFile)
 					lastLoggedDay = GetWorldTime().GetDaysRun()
 					lastDayMillis = MilliSecs()
 					phase = PHASE_RUNNING
@@ -168,7 +208,7 @@ Type TStressTest
 					Log("day")
 					lastDayMillis = MilliSecs()
 
-					If day >= targetDays
+					If day - startDay >= targetDays
 						Log("finished", "target of " + targetDays + " days reached")
 						phase = PHASE_FINISHED
 						TApp.ExitApp = True
@@ -185,7 +225,9 @@ Type TStressTest
 					saveCount :+ 1
 					lastSaveSize = FileSize(saveURI)
 					Log("saved", saveURI)
-					If TSaveGame.Load(saveURI, "", False, False)
+					If saveOnly
+						'nothing more to do
+					ElseIf TSaveGame.Load(saveURI, "", False, False)
 						loadCount :+ 1
 						EnsureTestConditions()
 						Log("loaded", saveURI)

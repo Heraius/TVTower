@@ -592,16 +592,23 @@ Type TProduction Extends TOwnedGameObject
 		'if the script does not allow further productions, it is finished
 		'and should be removed from the player
 		If owner And GetPlayerProgrammeCollection(owner)
+			'Personal Edition (BUG-002): remove the episode BEFORE its parent.
+			'Removing the parent gives it back to the script pool, which sets
+			'owner = OWNER_NOBODY for all its sub scripts too. Removing the
+			'episode afterwards then happened with an already reset owner
+			'("Trying to remove script not in player possession anymore",
+			'see upstream issue #1330).
+
+			'single scripts? done all allowed?
+			If Not productionConcept.script.CanGetProducedCount()
+				GetPlayerProgrammeCollection(owner).RemoveScript(productionConcept.script, False)
+			EndIf
 			'series: remove parent if it is finished now
 			If productionConcept.script.HasParentScript()
 				Local parentScript:TScript = productionConcept.script.GetParentScript()
 				If parentScript And parentScript.IsProduced()
 					GetPlayerProgrammeCollection(owner).RemoveScript(parentscript, False)
 				EndIf
-			EndIf
-			'single scripts? done all allowed?
-			If Not productionConcept.script.CanGetProducedCount()
-				GetPlayerProgrammeCollection(owner).RemoveScript(productionConcept.script, False)
 			EndIf
 		EndIf
 		

@@ -1,0 +1,40 @@
+# TEST_PROTOCOL.md
+
+## Stresstest-Modus (Branch `experiment/stresstest`)
+
+Start über die Kommandozeile, unter Windows per `TVTower_Stresstest.bat`:
+
+| Option | Bedeutung |
+|---|---|
+| `-stresstest` | neues Spiel automatisch starten, alle 4 Spieler KI |
+| `-stresstest-days=N` | nach N Spieltagen beenden (Standard 365) |
+| `-stresstest-reload=N` | alle N Tage speichern + neu laden (0 = nie, Standard 10) |
+| `-stresstest-saveonly` | nur speichern, nicht neu laden (wie Autosave) |
+| `-stresstest-seed=N` | Zufallsstartwert der Spielwelt (Standard 1) |
+| `-stresstest-speed=N` | Spieltempo (Standard: `DEV_AI_GAME_SPEED` = 1000) |
+| `-stresstest-load=DATEI` | Spielstand laden statt neu starten |
+| `-noaithreads` | KI ohne Threads (nur Diagnose, siehe T-02) |
+
+Ausgabe: `logfiles/stresstest.csv`, eine Zeile pro Spieltag und Speicher-/Ladevorgang. Gemessen werden: Echtzeit, Spieltag, Datum, Spielobjekt-Speicher (GC), Prozessspeicher (RSS), Spitzenwert (nur Linux) und Spielstandgröße.
+
+**Einschränkung [V]:** Die KI rechnet in Echtzeit-Sekunden. Bei Tempo 8000 trifft sie pro Spieltag etwa halb so viele Entscheidungen wie bei Tempo 1000, gemessen an den KI-Logzeilen. Für die Absturzsuche ist das akzeptabel, für Balancing-Aussagen nicht.
+
+Zeitmaßstab: 1 Spieltag ≈ 11 s Echtzeit bei Tempo 8000; 120 Spieltage ≈ 10 Spieljahre (1985 → 1995).
+
+## Testumgebung
+Claude-Cloud, Linux x64, 2 Kerne, BlitzMax NG 1.03.4.11, virtueller Bildschirm (Xvfb, Software-OpenGL). Windows ist noch nicht getestet.
+
+## Ergebnisse 12.12.2026
+
+| ID | Lauf | Ergebnis |
+|---|---|---|
+| T-01 | Seed 1, KI-Threads an, 120 Tage, alle 10 Tage speichern+laden | **kein Absturz**, 11 Zyklen. Speicher 1,35 → 1,98 GB |
+| T-02 | wie T-01, `-noaithreads` | Absturz Tag 50 beim Laden: „FindEngine(): engine not found“ → siehe BUG-004 |
+| T-03 | Spielstand Tag 110 aus T-01 in frischem Prozess | GC 251–269 MB statt 486–492 MB, RSS 1,22 statt 2,00 GB bei gleichem Spielstand → **Speicherleck nachgewiesen** |
+| T-04 | Seed 1, 60 Tage, ohne Neuladen | GC 215 → 266 MB, RSS 0,57 → 0,67 GB, normales Wachstum |
+| T-05 | Seed 1, 20 Tage, alle 2 Tage speichern+laden | GC 216 → 415 MB, RSS 0,57 → 1,66 GB, Zuwachs mit jedem Laden |
+| T-06 | Seed 1, 20 Tage, alle 2 Tage nur speichern | GC stabil (~286 MB); RSS springt beim 1. Speichern um +0,7 GB, danach ca. +5 MB je Speichern |
+| T-07 | Spitze beim Speichern: Tag 2 vs. Tag 110 | 1,25 GB vs. 1,29 GB, wächst kaum mit dem Spielstand |
+| T-08 | Seed 1 + 2, 60 Tage, mit BUG-002-Korrektur | siehe unten |
+
+In allen Läufen T-01 bis T-06 trat die Meldung „REMOVESCRIPT(): Trying to remove script not in player possession anymore“ auf, 7–17 Mal je Lauf. Das ist BUG-002a.

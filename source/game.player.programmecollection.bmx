@@ -819,7 +819,12 @@ Type TPlayerProgrammeCollection extends TOwnedGameObject {_exposeToLua="selected
 
 		'a series becomes tradeable only if it is completely produced (or the script is thrown away)
 		if Not GetPlayerProgrammeCollection(currentOwner)
-			TLogger.Log("RemoveScript()", "Trying to remove script not in player possession anymore - "+script.GetTitle(), LOG_ERROR)
+			'Personal Edition: more context for BUG-002 analysis
+			Local parentInfo:String = "none"
+			If script.HasParentScript() And script.GetParentScript()
+				parentInfo = script.GetParentScript().GetTitle() + " (owner=" + script.GetParentScript().owner + ", produced=" + script.GetParentScript().IsProduced() + ")"
+			EndIf
+			TLogger.Log("RemoveScript()", "Trying to remove script not in player possession anymore - "+script.GetTitle() + " [id=" + script.GetID() + " owner=" + currentOwner + " collectionOwner=" + owner + " sell=" + sell + " subScripts=" + script.GetSubScriptCount() + " parent=" + parentInfo + "]", LOG_ERROR)
 		elseif script.isSeries() And script.usedInProgrammeID
 			local licence:TProgrammeLicence = GetPlayerProgrammeCollection(currentOwner).GetProgrammeLicence(script.usedInProgrammeID)
 			If licence

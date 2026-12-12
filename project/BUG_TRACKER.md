@@ -40,7 +40,30 @@ Legende: **[V]** am Code/Issue verifiziert · **[H]** Hypothese, unbewiesen
 ## Gemeinsame Ursache BUG-001/002?
 Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien – ein Thread-Konflikt während einer KI-Produktion würde in beiden Kategorien auftauchen.
 
+## Ergebnisse Stresstest 12.12.2026 (Details: `TEST_PROTOCOL.md`)
+
+### BUG-001 – neuer Stand
+- **[V]** 120 Spieltage (10 Spieljahre) mit KI-Threads und 11 Speicher-/Ladezyklen liefen **ohne Absturz** (Linux, Seed 1). Der Thread-Verdacht ist damit weder bestätigt noch widerlegt; ein Lauf reicht dafür nicht.
+- **[V]** Beim Speichern/Laden entstehen zwei Speichereffekte, siehe BUG-003.
+
+### BUG-002a – Serienfolge wird mit ungültigem Besitzer entfernt → KORRIGIERT
+- **[V] Ursache:** In `TProduction` (Abschluss der Produktion, `game.production.bmx` ≈ Z. 592) wurde zuerst das Serien-Drehbuch entfernt. `GiveBackToScriptPool()` setzt dabei den Besitzer **aller Folgen** auf `OWNER_NOBODY` (`TScriptBase.SetOwner` vererbt an Unterdrehbücher). Das anschließende Entfernen der letzten Folge lief daher mit Besitzer -1.
+- **[V] Folge heute:** Fehlermeldung im Log, 7–17× je Lauf. Ein Absturz bleibt aus, weil eine Sicherheitsabfrage greift. Dieselbe Konstellation war früher der Absturz #1330.
+- **Korrektur:** Branch `fix/series-script-removal-order`: erst die Folge, dann die Serie entfernen. **[V]** `IsProduced()` der Serie bleibt dabei unverändert, weil `usedInProgrammeID` beim Zurückgeben nicht zurückgesetzt wird.
+- Test: T-08.
+
+### BUG-003 – Speicherleck beim Laden eines Spielstands (NEU)
+- **[V]** Jedes Laden lässt ca. 10–30 MB Spielobjekte zurück, der Prozessspeicher wächst dauerhaft. Nach 11 Ladevorgängen: +220 MB Spielobjekte, +0,8 GB Prozessspeicher gegenüber einem frisch gestarteten Prozess mit identischem Spielstand.
+- **[V]** Speichern allein: Spielobjekte stabil, der Prozessspeicher springt einmalig um ca. 0,7 GB (Arbeitspuffer) und bleibt so hoch.
+- **[H]** Wer im Late Game oft lädt (z. B. nach Fehlentscheidungen), sammelt über eine Sitzung Speicher an. Eine **32-Bit-Version** (Win32-Startdateien existieren) wäre auf rund 2 GB begrenzt und würde dadurch deutlich früher abstürzen. → Bei Fabian klären, welche Version er spielt.
+- **[H]** Mögliche Ursache: Alte Spielobjekte bleiben nach dem Laden über Ereignis-Listener oder Registries erreichbar. Noch nicht untersucht.
+
+### BUG-004 – Absturz beim Laden im Diagnosemodus `-noaithreads` (NEU, niedrige Priorität)
+- **[V]** „FindEngine(): engine not found“ direkt nach dem Laden, nur mit `-noaithreads`.
+- **[H]** Ein Problem des Diagnosemodus: Ohne Threads werden KI-Ereignisse sofort ausgeführt, und ein Aufruf erreicht danach noch die alte, bereits entfernte Lua-Engine. Im normalen Spiel (Threads an) ist der Fehler bisher nicht aufgetreten. Für Vergleichsläufe ohne Threads vorerst `-stresstest-reload=0` verwenden.
+
 ## Nächste Prüfschritte
-1. Stresstest-Modus bauen (4 KI-Spieler, max. Tempo, automatisches Speichern/Laden, Log von Speicher und Objektanzahl).
-2. Mehrjährige Läufe mit festen Zufallswerten, mit und ohne `THREADED_AI_DISABLED`.
-3. Gefundene Abstürze einzeln reproduzieren und Ursache beheben.
+1. ~~Stresstest-Modus bauen~~ erledigt.
+2. BUG-003: Herausfinden, welche Objekte nach dem Laden hängen bleiben (Objektzählung vor/nach Laden).
+3. Längere Läufe (300+ Tage) mit mehreren Seeds, idealerweise auf Fabians Windows-PC über Nacht.
+4. Fabians Spielversion klären (32/64 Bit, Version).
