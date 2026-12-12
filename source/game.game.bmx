@@ -1739,6 +1739,36 @@ endrem
 			Until allDone
 		EndIf
 		
+		'Personal Edition (BUG-001b): an empty event queue does not mean the
+		'AI is idle - it pops an event first and handles it afterwards. So
+		'halt all AI threads and wait until each finished its current step.
+		'Otherwise AI threads modify game data while it gets serialized
+		'(verified crash in TPersist.SerializeObject, cf. upstream #1320).
+		'Threads get released again by TSaveGame._SaveURI().
+		TAIBase.HaltThreads()
+		Local haltStart:Int = Millisecs()
+		Local allIdle:Int
+		Repeat
+			allIdle = True
+			For Local player:TPlayer = EachIn GetPlayerCollection().players
+				If player.isLocalAI() And player.PlayerAI And Not player.PlayerAI.IsThreadIdle()
+					allIdle = False
+					Exit
+				EndIf
+			Next
+			If Not allIdle
+				If Millisecs() - haltStart > 10000
+					TLogger.Log("TGame", "Saving: AI threads did not halt within 10s.", LOG_ERROR | LOG_SAVELOAD)
+					TAIBase.ReleaseThreads()
+					triggerEvent.SetVeto(True)
+					triggerEvent.GetData().AddString("vetoReason", "AI did not pause quick enough.")
+					Return False
+				EndIf
+				Delay(1)
+			EndIf
+		Until allIdle
+		TLogger.Log("TGame", "Saving: AI threads halted after " + (Millisecs() - haltStart) + "ms.", LOG_DEBUG | LOG_SAVELOAD)
+
 		'inform player AI that we are saving now
 		For Local player:TPlayer = EachIn GetPlayerCollection().players
 			If player.isLocalAI() Then player.PlayerAI.CallOnSave()

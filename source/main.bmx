@@ -3587,6 +3587,8 @@ endrem
 		Local event:TEventBase = TEventBase.Create(GameEventKeys.SaveGame_OnBeginSave, New TData.addString("saveName", saveURI))
 		event.Trigger()
 		if event.IsVeto()
+			'Personal Edition (BUG-001b): let AI threads continue
+			TAIBase.ReleaseThreads()
 			CloseProgressWindow()
 
 			Local reason:String = event.GetData().GetString("vetoReason")
@@ -3652,6 +3654,9 @@ endrem
 		TriggerBaseEvent(GameEventKeys.SaveGame_OnSave, New TData.addString("saveName", saveURI).add("saveGame", saveGame))
 
 		TLogger.Log("Savegame.SaveURI()", "Savegame file ~q"+saveURI+"~q saved in " + (MilliSecs() - t)+"ms.", LOG_SAVELOAD | LOG_DEBUG)
+
+		'Personal Edition (BUG-001b): saving done, let AI threads continue
+		TAIBase.ReleaseThreads()
 
 		'close message window
 		CloseProgressWindow()
