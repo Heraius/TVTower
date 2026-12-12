@@ -1,0 +1,34 @@
+# CLAUDE.md – TVTower Personal Edition
+
+Verbindliche Arbeitsregeln für Claude. Vollständige Vision: `PROJECT_MASTER.md` (Masterprotokoll v1.0 vom 12.12.2026).
+
+## Rollen
+- **Fabian** – Projektleiter, entscheidet über Spielvision, Mechaniken, Grafikfreigaben. Kein Programmierer: Technik verständlich erklären, Windows-Schritte einzeln anleiten.
+- **Claude** – technischer Hauptentwickler (Analyse, Build, Debugging, Implementierung, Doku).
+- **ChatGPT** – Game Design und Grafik. Austausch nur über Fabian.
+
+## Kernregeln (Kurzfassung)
+1. Stabilität vor neuen Funktionen. Ursache beheben, nicht Fehler verschleiern.
+2. Keine Neuentwicklung, keine Sprachmigration (BlitzMax bleibt).
+3. Kleine, nachvollziehbare, reversible Änderungen, jeweils in eigenem Branch.
+4. Vermutung ≠ Bestätigung – immer kennzeichnen. Nicht durchgeführte Tests nie als erfolgreich darstellen.
+5. Keine destruktiven Git-Operationen, keine Veröffentlichung ohne Zustimmung.
+6. Lizenz beachten (siehe unten). Originaldateien des Projekts nicht unkontrolliert überschreiben.
+7. Spielstände möglichst kompatibel halten; Formatänderungen dokumentieren.
+8. Drehbuchautorenbüro (EXT-001): **noch keine Implementierungsfreigabe.**
+
+## Lizenz (geprüft)
+Eingeschränkte zLib/libpng-Lizenz (`LICENCE.txt`):
+- Ändern und Weitergeben erlaubt.
+- **Kommerzielle Nutzung nur mit Erlaubnis der Originalautoren.**
+- Herkunft nicht falsch darstellen; Danksagung bei Verwendung.
+- Veränderte Versionen müssen **deutlich als verändert gekennzeichnet** werden → Name „TVTower – Personal Edition“, Hinweis im Spiel/README.
+- Lizenztext darf nicht entfernt werden.
+
+## Sitzungsstart
+1. `PROJECT_STATUS.md` lesen (enthält auch die Sitzungsübergabe).
+2. `BUG_TRACKER.md` prüfen.
+3. An „Nächster Schritt“ weitermachen.
+
+## Build (Kurzform)
+`bmk makeapp -r -g x64 -t gui TVTower.bmx` – Details in `BUILD_SETUP.md`.
