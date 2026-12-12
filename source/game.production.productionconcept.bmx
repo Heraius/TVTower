@@ -274,7 +274,16 @@ Type TProductionConceptCollection Extends TGameObjectCollection
 		If currentConceptCount >= GameRules.maxProductionConceptsPerScript Then Return False
 		'do not allow more concepts than produceable with the script
 		If currentConceptCount >= GetProductionConceptMax(script) Then Return False
-	
+
+		'Personal Edition (BUG-002b): only allow a new concept if a studio
+		'slot is actually free. Episodes share the slots of their series
+		'header (see GetNextStudioSlotByScript()), but the checks above only
+		'count concepts of the episode itself. The AI therefore created a
+		'concept for episode 9 of a series with more episodes than
+		'"maxProductionConceptsPerScript" and the game stopped with
+		'"No free slot" (RoomHandler_Studio.CreateProductionConcept).
+		If GetNextStudioSlotByScript(script) < 0 Then Return False
+
 		Return True
 	End Method
 
