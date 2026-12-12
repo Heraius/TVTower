@@ -331,8 +331,12 @@ endrem
 			Local startStop:Long = Time.GetTimeGone()
 			Repeat
 				If _updateThreads[playerID-1] and ThreadRunning(_updateThreads[playerID-1])
-					If Time.GetTimeGone() - startStop > 500
-						TLogger.Log("TAiBase #" + playerID, "Thread did not stop within 500ms. Detaching thread!", LOG_DEBUG)
+					'Personal Edition (BUG-001c): a single AI step may take longer
+					'than 500ms (measured up to ~0.7s). Detaching a still running
+					'thread leaves a "ghost" AI working on data which gets
+					'replaced (eg. while loading) - so wait much longer.
+					If Time.GetTimeGone() - startStop > 10000
+						TLogger.Log("TAiBase #" + playerID, "Thread did not stop within 10s. Detaching thread!", LOG_WARNING)
 						
 						'reset
 						_updateThreadExit = False
