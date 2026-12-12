@@ -12,6 +12,7 @@
 '                          (-stresstest-days then counts from the loaded day)
 '  -stresstest-saveonly     only save every N days (no reload), like autosave
 '  -stresstest-speed=N      world time factor (default: DEV_AI_GAME_SPEED from DEV.xml)
+'  -stresstest-objcount     write live object counts per type after start/each load
 '  -noaithreads             run AI without threads (diagnostics, see BUG-001)
 '
 'Writes one CSV line per game day to "logfiles/stresstest.csv".
@@ -25,6 +26,7 @@ Type TStressTest
 	Global speed:Int = -1
 	Global loadFile:String = ""
 	Global saveOnly:Int = False
+	Global objCount:Int = False
 
 	Const PHASE_WAIT_MENU:Int = 0
 	Const PHASE_WAIT_RUNNING:Int = 1
@@ -50,6 +52,10 @@ Type TStressTest
 			Local a:String = arg.ToLower()
 			If a = "-stresstest"
 				enabled = True
+			ElseIf a = "-stresstest-objcount"
+				objCount = True
+				'must be enabled before objects get created
+				CountObjectInstances = True
 			ElseIf a = "-stresstest-saveonly"
 				saveOnly = True
 			ElseIf a = "-noaithreads"
@@ -137,6 +143,26 @@ Type TStressTest
 	End Function
 
 
+	'BUG-003 analysis: count live objects per type (after a full collection)
+	Function WriteObjectCounts(tag:String)
+		If Not objCount Then Return
+		For Local i:Int = 0 Until 3
+			GCCollect()
+			TMainThreadFinalizers.Process()
+		Next
+		Local size:Int = 4096 * 256
+		Local buf:Byte Ptr = MemAlloc(Size_T(size))
+		.DumpObjectCounts(buf, size, 0)
+		Local txt:String = String.FromCString(buf)
+		MemFree(buf)
+		Local f:TStream = WriteStream("utf8::logfiles/objcount_" + StringHelper.RSetChar(GetWorldTime().GetDaysRun(), 4, "0") + "_" + tag + ".txt")
+		If f
+			f.WriteString(txt)
+			f.Close()
+		EndIf
+	End Function
+
+
 	Function EnsureTestConditions()
 		'no ingame help windows (they pause the game)
 		IngameHelpWindowCollection.showHelp = False
@@ -194,6 +220,7 @@ Type TStressTest
 					EnsureTestConditions()
 					startDay = GetWorldTime().GetDaysRun()
 					Log("start", "seed=" + seed + " aiThreads=" + (Not THREADED_AI_DISABLED) + " loaded=" + loadFile)
+					WriteObjectCounts("start")
 					lastLoggedDay = GetWorldTime().GetDaysRun()
 					lastDayMillis = MilliSecs()
 					phase = PHASE_RUNNING
@@ -237,6 +264,7 @@ Type TStressTest
 						loadCount :+ 1
 						EnsureTestConditions()
 						Log("loaded", saveURI)
+						WriteObjectCounts("loaded")
 					Else
 						Log("loadfailed", saveURI)
 					EndIf
