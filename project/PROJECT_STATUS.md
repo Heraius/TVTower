@@ -34,7 +34,7 @@ Dieser Commit ist die unveränderte Referenz. Gesichert als Branch `reference/f5
 - [x] BUG-001c: zentrale Spielzustands-Sperre zwischen Hauptthread und KI (`fix/ai-gamestate-lock`)
 - [x] BUG-005: Spielabbruch bei 0:0-Sportspielen (`fix/sports-zero-score`)
 - [x] Windows-Version per Cross-Kompilierung gebaut, Paket `TVTower_PersonalEdition_2026-12-13.zip` an Fabian
-- [ ] Windows-Test der Korrekturen (durch Fabian)
+- [~] Windows-Test (Fabian, 15.12.2026): Start mit `TVTower_Win64_DirectX11.bat` funktioniert, alter Spielstand geladen, bisher kein Absturz. Läuft weiter.
 - [ ] Ladevorgang auf Thread-Lücke prüfen
 - [ ] BUG-003 Ursache eingrenzen
 - [ ] Fabian: welche TVTower-Version / 32- oder 64-Bit spielt er?
