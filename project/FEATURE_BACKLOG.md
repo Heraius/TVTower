@@ -22,6 +22,14 @@ Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfre
 - Grafikbedarf je Figur: Spritesheet mit Leerlauf-, Ess-, Einschlaf- und Schlafphasen → Asset-Spezifikation für ChatGPT erstellen (Maße, Rahmenanzahl, Ankerpunkt aus den vorhandenen Bildern ableiten).
 
 ## EXT-003 – Knopf „Kommt noch ;-)“ im Programmplaner
-**Befund [V]:** Der 6. Knopf (`ProgrammePlannerButtons[5]`, `source/game.screen.programmeplanner.bmx`) wird mit der Beschriftung „Mitteilungen“ (`PLANNER_MESSAGES`) erzeugt und öffnet beim Klick das **bereits fertige Mitteilungsarchiv** (`screen_office_archivedmessages`, 646 Zeilen; im Büro auch über einen eigenen Bereich erreichbar). `SetLanguage()` überschreibt die Beschriftung aber mit „Kommt noch“ (`PLANNER_UNKNOWN`), das Symbol heißt `gfx_programmeplanner_btn_unknown`.
-- Im offiziellen Issue-Tracker ist kein weiterer Plan für diesen Platz zu finden.
-- Optionen: (a) Beschriftung/Symbol auf „Mitteilungen“ korrigieren (sehr kleine Änderung); (b) den Platz für eine eigene neue Funktion nutzen (z. B. Zugang zum Drehbuchautorenbüro oder eine Senderübersicht).
+**Befund [V im Code]:** Der 6. Knopf (`ProgrammePlannerButtons[5]`, `source/game.screen.programmeplanner.bmx`) hat einen Klick-Handler mit Sprung zu `screen_office_archivedmessages`. Die Beschriftung wird aber mit „Kommt noch“ (`PLANNER_UNKNOWN`) überschrieben.
+**Test Fabian (15.12.2026, Windows):** Der Knopf leuchtet beim Überfahren orange und klickt grafisch, **sonst passiert nichts**. Warum der Sprung wirkungslos ist, ist noch nicht untersucht [H: der Bildschirm hat dasselbe Hintergrundbild wie das Büro, oder der Sprung wird verworfen].
+**Entscheidung Fabian:** Mitteilungen **nicht** auf diesen Knopf (die liegen schon auf dem Bürotisch). Ein Durchgang zu einem anderen Raum wäre eine „Schummelabkürzung“, also auch nicht. Der Knopf soll eine **echte Senderfunktion** bekommen → siehe EXT-004.
+- Im offiziellen Issue-Tracker ist kein Plan für diesen Platz zu finden.
+
+## EXT-004 – Pay-TV und Video-on-Demand (Idee Fabian, 15.12.2026)
+- Zeitlich gestaffelt: zuerst Pay-TV (historisch Premiere ab 1991), später VoD (historisch ab ca. 2003/2006).
+- Neuer Raum im Hochhaus für den Erwerb zusätzlicher Pay-TV/VoD-Lizenzen, eventuell als Miete.
+- Bedienung minimalistisch, Inhalt umfangreich; Balancing-Risiko (Miete + Abo-Erlöse).
+- Möglicher Platz für den 6. Knopf im Programmplaner (EXT-003).
+- **Briefing für ChatGPT:** `EXT-004_PayTV_VoD_Briefing.md`. Status: Fabian brainstormt mit ChatGPT, keine Umsetzungsfreigabe.
