@@ -112,6 +112,15 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **[H]** Fabians frühe Abstürze beim Besetzen könnten (a) aus einer älteren Spielversion vor diesen Upstream-Korrekturen stammen und/oder (b) Folgen von BUG-001a sein: Die Besetzungsoberfläche erzeugt und verwirft viele Grafikobjekte, deren Freigabe im KI-Thread den Speicher beschädigt, und der Absturz zeigt sich dann im Supermarkt. Nicht belegt.
 - **Offen:** Die Besetzungsoberfläche selbst ist ungetestet → Test mit Debug-Build auf Fabians PC (Besetzung gezielt durchspielen) oder automatischer Oberflächentest.
 
+### OBS-001 – „Quote fühlt sich schlechter an“ (Fabian, 16.12.2026) → KEIN FEHLER, Balancing der Originalentwickler
+- **[V]** Keine eigene Änderung betrifft die Quoten- oder Zuschauerberechnung (geänderte Dateien geprüft).
+- **[V] Ursache:** Fabian spielte zuvor v0.8.3.2 (02/2025); unser Stand enthält 20 Monate Upstream-Balancing:
+  - `de3ec09` (09/2025, #1350) **Alterswertung von Filmen**: Faktor alt `0.015 × (100 − Alter)` (10 J. = 1,35; 17 J. = 1,25), neu `1 + 0.05 × (10 − Alter)`, mindestens 1 (10 J. = 1,0). → Filme mit **5–30 Jahren** sind 13–26 % weniger attraktiv, sehr alte Filme etwas attraktiver.
+  - `07c3bd5` (12/2025) **Wettbewerbsfaktor** zur Hauptsendezeit 0,70 → 0,65 (bei 4 Sendern), tagsüber bei wenig Zuschauern bis +0,15. → Privatsender bekommen abends insgesamt weniger Zuschauer.
+  - KI-Anpassungen `d39cfa0`, `b640d73`, `15f5688` (KI kauft gezielter, Auktionsgrenzen) → stärkere Konkurrenz.
+- **[H]** Zusätzlich gilt für den alten Spielstand: Die Werbeverträge wurden noch mit den Erwartungswerten von 0.8.3.2 abgeschlossen und sind deshalb unter den neuen Regeln schwerer zu erfüllen. Neue Verträge sollten passend kalkuliert sein.
+- **Entscheidung offen (Fabian):** Upstream-Balancing übernehmen, oder für die Personal Edition anpassen (z. B. Alterswertung abmildern).
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.
