@@ -33,3 +33,34 @@ Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfre
 - Bedienung minimalistisch, Inhalt umfangreich; Balancing-Risiko (Miete + Abo-Erlöse).
 - Möglicher Platz für den 6. Knopf im Programmplaner (EXT-003).
 - **Briefing für ChatGPT:** `EXT-004_PayTV_VoD_Briefing.md`. Status: Fabian brainstormt mit ChatGPT, keine Umsetzungsfreigabe.
+
+## EXT-005 – Balancing: Alterswertung und Kultstatus (Fabian, 16.12.2026)
+**Ziel:** Balancing für die Personal Edition anpassen (siehe OBS-001). Filme altern, können aber Kult werden und sind dann zeitloser. Kult soll die Wirkung der Aktualität **abmildern, nicht aufheben** (alte Filme haben trotzdem kein besseres Bild oder besseren Ton).
+
+### Ist-Zustand im Code [V] (`source/game.programme.programmedata.bmx`)
+- **Zwei Aktualitätswerte** (der Balken im Datenblatt):
+  - **Maximale Aktualität** `GetMaxTopicality()` (heller Balkenteil): sinkt dauerhaft mit dem **Alter** (Jahre seit Erscheinen) und der **Anzahl der Ausstrahlungen** (1×: 5, 2×: 12, … 10×: 98 Punkte, gewichtet).
+  - **Aktuelle Aktualität** `GetTopicality()` (dunkler Balkenteil): wird bei **jeder Ausstrahlung gekürzt** (`CutTopicality`) und erholt sich danach Tag für Tag (`RefreshTopicality`), höchstens bis zur maximalen Aktualität.
+- **Wirkung auf die Qualität** (`GetQuality()`): `Qualität = Altersbonus × Rohqualität × (0,10 + 0,90 × Aktualität²)`
+  - Aktualität 100 % → Faktor 1,00 · 75 % → 0,61 · 50 % → 0,33 · 25 % → 0,16 · 0 % → 0,10 (Untergrenze)
+  - Die Aktualität wirkt **quadratisch**, schon mittlere Werte kosten also viel.
+- **Kult existiert bereits** als Programm-Eigenschaft `TVTProgrammeDataFlag.CULT` (Wert 8). **905 von 5.527** Programmen der Datenbank tragen sie. Wirkung heute:
+  - maximale Aktualität: Alterseinfluss ×0,75, Ausstrahlungseinfluss ×0,50
+  - Kürzung pro Ausstrahlung ×0,85 (geringer)
+  - schnellere Erholung (Faktor 1,2 im Mittel mit dem Genre)
+  - Preis +5 %
+  - **kein** Einfluss auf den Altersbonus (`GetQuality`)
+- Fabians Beispiele: Familie Feuerstein, Monty Python, Shining und Kampfstern Galactica sind derzeit **nicht** als Kult markiert, Transformers schon.
+
+### Vorschlag Fabian
+- Kult hebt die **maximale Aktualität** um **50 % des Abstands zum Höchstwert** an: `neu = max + 0,5 × (1 − max)`.
+  - Beispiele: 50 % → 75 % · 25 % → 62,5 % · 90 % → 95 % · 100 % → 100 %.
+- Die **vorübergehende Kürzung durch Ausstrahlung** (aktuelle Aktualität) bleibt davon unberührt. Sie erholt sich aber bis zur höheren Obergrenze.
+
+### Offene Entscheidungen
+1. Kommt die neue Regel **zusätzlich** zu den vorhandenen Kult-Effekten (Alter ×0,75, Ausstrahlungen ×0,5), oder **ersetzt** sie diese bei der maximalen Aktualität? (Vorschlag Claude: ersetzen, sonst wirkt Kult doppelt.)
+2. Welche Programme sind Kult? Datenbank ergänzen (z. B. Feuerstein, Monty Python, Shining).
+3. Kann ein Film im Spielverlauf Kult **werden** (Trend, Jubiläum, häufig gute Quoten)? Fabian: „Filme können in Trend kommen oder Kultstatus bekommen.“
+4. Zusätzlich die Alterswertung (`de3ec09`) abmildern, oder reicht Kult?
+
+**Status:** notiert, Umsetzung später nach Abschluss der Stabilisierung und Freigabe durch Fabian.
