@@ -32,7 +32,7 @@ Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfre
 - Neuer Raum im Hochhaus für den Erwerb zusätzlicher Pay-TV/VoD-Lizenzen, eventuell als Miete.
 - Bedienung minimalistisch, Inhalt umfangreich; Balancing-Risiko (Miete + Abo-Erlöse).
 - Möglicher Platz für den 6. Knopf im Programmplaner (EXT-003).
-- **Briefing für ChatGPT:** `EXT-004_PayTV_VoD_Briefing.md`. Status: Fabian brainstormt mit ChatGPT, keine Umsetzungsfreigabe.
+- **Briefing für ChatGPT:** `EXT-004_PayTV_VoD_Briefing.md`. Kult/Anlass: `EXT-005-006_Kult_Anlass_Briefing.md`. Status: Fabian brainstormt mit ChatGPT, keine Umsetzungsfreigabe.
 
 ## EXT-005 – Balancing: Alterswertung und Kultstatus (Fabian, 16.12.2026)
 **Ziel:** Balancing für die Personal Edition anpassen (siehe OBS-001). Filme altern, können aber Kult werden und sind dann zeitloser. Kult soll die Wirkung der Aktualität **abmildern, nicht aufheben** (alte Filme haben trotzdem kein besseres Bild oder besseren Ton).
