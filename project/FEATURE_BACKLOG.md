@@ -64,3 +64,15 @@ Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfre
 4. Zusätzlich die Alterswertung (`de3ec09`) abmildern, oder reicht Kult?
 
 **Status:** notiert, Umsetzung später nach Abschluss der Stabilisierung und Freigabe durch Fabian.
+
+### Vergleich (berechnet 16.12.2026, Qualitätsfaktor bei voll erholter Aktualität)
+| Film | ohne Kult | Kult heute | Vorschlag Fabian (50 %) |
+|---|---|---|---|
+| 5 J., 0× gesendet | 82 % | 86 % | 91 % |
+| 17 J., 0× | 48 % | 58 % | 71 % |
+| 17 J., 3× | 33 % | 47 % | 61 % |
+| 17 J., 6× | 18 % | 33 % | 48 % |
+| 30 J., 8× | 12 % | 20 % | 39 % |
+| 50 J., 10× | 10 % | 13 % | 33 % |
+
+**Empfehlung Claude:** Fabians Formel übernehmen (verständlich, ein Regler) und den bisherigen Kult-Effekt auf die maximale Aktualität ersetzen. Anteil einstellbar machen, Start bei ca. **35 %**, weil bei 50 % Kultfilme nie unter 50 % maximale Aktualität fallen und 905 Programme (jedes sechste) Kult sind. Kult-Preisaufschlag von +5 % auf ca. +20–25 % erhöhen. Danach per Stresstest prüfen. **Entscheidung: Fabian.**
