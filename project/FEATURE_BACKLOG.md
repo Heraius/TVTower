@@ -88,3 +88,15 @@ Fabian verwirft den pauschalen 50-%-Bonus. Neue Richtung:
    - Voraussetzungen im Spiel z. B.: Alter ≥ 5 Jahre, gute Kritik, mehrfach mit guter Quote gesendet.
 3. **Idee Fabian:** Raum im Hochhaus, in dem man Kultstatus **erkaufen** kann, wenn die Voraussetzungen erfüllt sind (z. B. Fanclub-/Werbeagentur: Retro-Nacht, Fanclub, Kino-Wiederaufführung). Nach Fabians Idee nur für den Spieler; Claude empfiehlt, die Benachteiligung der KI später zu prüfen.
    - Möglicher gemeinsamer Raum mit EXT-004 („Rechte & Vermarktung“) → Thema für ChatGPT.
+
+### Entscheidung Fabian (16.12.2026): „Je öfter gesendet, desto kultiger“ – aber „oft“ ist relativ
+Beispiel „Dinner for One“: jedes Jahr zu Silvester, dadurch Kult. Nicht die Menge macht Kult, sondern die Regelmäßigkeit.
+- **[V] Ist-Zustand:** Das Spiel zählt nur die Gesamtzahl der Ausstrahlungen (`GetTimesBroadcasted`), nicht deren Zeitpunkt. Es gibt keine Jahreszeit- oder Anlass-Mechanik (Weihnachtsfilme stehen in der Datenbank, wirken aber ganzjährig gleich). Jedes Programm existiert nur einmal und gehört immer nur einem Sender.
+- **Vorschlag Claude A – Kult durch gut verteilte Ausstrahlungen:** Eine Ausstrahlung zählt für den Kultaufbau nur, wenn seit der letzten zählenden Ausstrahlung genug Zeit vergangen ist (z. B. 1 Spieljahr) und die Quote gut war. Ständiges Senden nutzt weiterhin ab (aktuelle Aktualität). Benötigt neu: Speicherung des letzten zählenden Sendezeitpunkts je Programm (Spielstandformat → dokumentieren).
+
+## EXT-006 – Anlass-/Saisonprogramme (Idee aus EXT-005, 16.12.2026)
+- Neue Datenbank-Kennzeichnung „Anlass“: Silvester, Weihnachten, Ostern, Sommer, …
+- Zur passenden Zeit stärkere Wirkung und kaum Abnutzung, außerhalb schwächer.
+- Jährliche Ausstrahlung zum Anlass baut **Tradition** auf → natürlichster Weg zu Kultstatus.
+- Weil jedes Programm nur einem Sender gehört, werden Anlass-Klassiker zu begehrten Rechten (Konkurrenz um z. B. den Silvester-Klassiker).
+- Status: Idee, Umsetzung später zusammen mit EXT-005.
