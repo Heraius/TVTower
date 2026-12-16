@@ -76,3 +76,15 @@ Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfre
 | 50 J., 10× | 10 % | 13 % | 33 % |
 
 **Empfehlung Claude:** Fabians Formel übernehmen (verständlich, ein Regler) und den bisherigen Kult-Effekt auf die maximale Aktualität ersetzen. Anteil einstellbar machen, Start bei ca. **35 %**, weil bei 50 % Kultfilme nie unter 50 % maximale Aktualität fallen und 905 Programme (jedes sechste) Kult sind. Kult-Preisaufschlag von +5 % auf ca. +20–25 % erhöhen. Danach per Stresstest prüfen. **Entscheidung: Fabian.**
+
+### Überarbeitung (Fabian, 16.12.2026 nachmittags) – ersetzt den 50-%-Vorschlag
+Fabian verwirft den pauschalen 50-%-Bonus. Neue Richtung:
+1. **Vorhandenen Kult-Effekt behalten** und gezielt nachbessern:
+   - **Untergrenze:** Die maximale Aktualität eines Kultfilms fällt nie unter **25 %**.
+   - **Blütezeit 5–25 Jahre:** In diesem Alter hat Kult den größten Vorteil. Vorschlag Claude: In diesem Fenster verliert ein Kultfilm durch Alter kaum oder keine maximale Aktualität; davor normal, danach langsam altern (Kurve mit Höhepunkt).
+   - **Offen:** Soll häufiges Senden bei Kult sogar **positiv** wirken („je öfter, desto kultiger“) oder nur weniger schaden als bisher?
+2. **Kult grundsätzlich vorgegeben**, aber auch **erwerbbar** – ohne Unsinn („Talk um 10 Spezial“ nie Kult, „Zugeinfahrt in den Bahnhof“ schon):
+   - Vorschlag Claude: neue Datenbank-Kennzeichnung **Kult-Potenzial** (kann Kult werden ja/nein). Talkshows, Nachrichten, Dauerwerbung, Live grundsätzlich nein; die 905 vorhandenen Kult-Titel als Ausgangspunkt.
+   - Voraussetzungen im Spiel z. B.: Alter ≥ 5 Jahre, gute Kritik, mehrfach mit guter Quote gesendet.
+3. **Idee Fabian:** Raum im Hochhaus, in dem man Kultstatus **erkaufen** kann, wenn die Voraussetzungen erfüllt sind (z. B. Fanclub-/Werbeagentur: Retro-Nacht, Fanclub, Kino-Wiederaufführung). Nach Fabians Idee nur für den Spieler; Claude empfiehlt, die Benachteiligung der KI später zu prüfen.
+   - Möglicher gemeinsamer Raum mit EXT-004 („Rechte & Vermarktung“) → Thema für ChatGPT.
