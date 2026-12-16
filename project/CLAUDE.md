@@ -18,6 +18,7 @@ Verbindliche Arbeitsregeln für Claude. Vollständige Vision: `PROJECT_MASTER.md
 8. Drehbuchautorenbüro (EXT-001): **noch keine Implementierungsfreigabe.**
 9. **Code nur ändern, wenn es das Spiel verbessert** (Vorgabe Fabian, 16.12.2026). Vor jeder Änderung prüfen und dokumentieren, welche anderen Codestellen betroffen sind (Aufrufer, gemeinsame Daten, Spielstände, KI).
 10. **Stil der Originalentwickler beibehalten:** Tabulator-Einrückung, LF-Zeilenenden, Aufbau und Benennung wie im umgebenden Code (Type/Method/Function-Struktur, `TName`-Typen, `GetXxx()`-Zugriffe), Kommentare mit `'` auf Englisch. Neue Dateien nur, wenn ein Baustein eigenständig ist. Jede eigene Änderung mit `'Personal Edition (BUG-/EXT-Nummer): …` markieren.
+12. **Hauptziel:** keine Abstürze im Late Game, **insbesondere bei Studio-Eigenproduktionen** (Filme, Serien, Live, Besetzung). Erweiterungen erst danach.
 11. **Kein Balancing-Eingriff ohne Freigabe.** Änderungen an Quote, Preisen, Qualität usw. sind Spielgestaltung und werden von Fabian entschieden.
 
 ## Lizenz (geprüft)
@@ -29,6 +30,7 @@ Eingeschränkte zLib/libpng-Lizenz (`LICENCE.txt`):
 - Lizenztext darf nicht entfernt werden.
 
 ## Sitzungsstart
+0. **`PROTOKOLL.md` zuerst lesen** (Hauptziel, Stand, Verlauf) und **am Ende jeder Sitzung ergänzen** (Vorgabe Fabian, 16.12.2026).
 1. `PROJECT_STATUS.md` lesen (enthält auch die Sitzungsübergabe).
 2. `BUG_TRACKER.md` prüfen.
 3. An „Nächster Schritt“ weitermachen.
