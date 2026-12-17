@@ -84,6 +84,7 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
   - Qualität = verborgene Grundqualität (zufällig 1–100 %) × Aktualität (0,75·t + 0,25·t²). Erste Ausstrahlung +10 %.
   - Preis = 7500 × Qualität × Preisfaktor der Meldung. Der Preisfaktor steht in der Datenbank (0,1 bis 1,4) und wird pro Meldung zufällig um ±25 % verändert. Der Preis ist also nur ein **grober** Hinweis auf die Qualität.
   - Thema (Farbe) wirkt über Zielgruppen-Vorlieben (z. B. Politik: Kinder −1,2, Manager +0,4; Kultur: Rentnerinnen +0,5; Showbiz: Teenager/Hausfrauen +). Dazu kommt die schwankende Beliebtheit des Themas und je Meldung eigene Zielgruppenwerte. Keine Uhrzeit-Faktoren für Nachrichtenthemen in der Konfiguration.
+- Wünsche Fabian aufgenommen: **EXT-007** Tooltip der Themenknöpfe zeigt „Mögen / Mögen nicht“; **EXT-008** Ingame-Hilfe Nachrichtenstudio erklärt Preis, Qualität, Aktualität, Thema, Positionen (Textentwurf in FEATURE_BACKLOG.md, Freigabe offen).
 - Einordnung: **kein Fehler**, sondern Spielmechanik/Balancing. Mögliche spätere Ideen (nur mit Fabians Freigabe): Genre-Mix-Bonus wieder einschalten; Sequenz-Grenze für Nachrichten nach einem starken Film anheben.
 
 ---

@@ -100,3 +100,40 @@ Beispiel „Dinner for One“: jedes Jahr zu Silvester, dadurch Kult. Nicht die 
 - Jährliche Ausstrahlung zum Anlass baut **Tradition** auf → natürlichster Weg zu Kultstatus.
 - Weil jedes Programm nur einem Sender gehört, werden Anlass-Klassiker zu begehrten Rechten (Konkurrenz um z. B. den Silvester-Klassiker).
 - Status: Idee, Umsetzung später zusammen mit EXT-005.
+
+## EXT-007 – Tooltip Nachrichtenthemen: Zielgruppen anzeigen (Wunsch Fabian, 17.12.2026)
+Beim Überfahren der farbigen Themenknöpfe im Nachrichtenstudio soll der Tooltip zusätzlich zeigen, wer das Thema mag:
+```
+Showbiz - nicht abonniert
+Genre abonnieren Level 1:   10.000 €/Tag
+Mögen: Teenager, Hausfrauen, Arbeitslose
+Mögen nicht: Manager
+```
+- **[V] Ort:** Tooltip in `source/game.roomhandler.news.bmx` (ca. Zeile 470–490, `NewsGenreTooltip`); Texte in `res/lang/news/news_de.txt` / `news_en.txt`.
+- **Vorschlag Claude:** Die Werte nicht von Hand eintragen, sondern aus `config/newsgenres.xml` lesen (`TNewsGenreDefinition`, audienceAttraction). Dann stimmt der Tooltip auch nach einer späteren Balancing-Änderung. Männer/Frauen gemittelt; „mögen“ ab Wert > +0,1, „mögen nicht“ ab < −0,1. Mit dieser Grenze ergibt Showbiz genau Fabians Beispiel.
+- Ergebnis mit dieser Regel (aus der aktuellen Konfiguration berechnet):
+  - Politik/Wirtschaft – mögen: Manager · mögen nicht: Kinder, Teenager, Hausfrauen, Arbeitslose
+  - Showbiz – mögen: Teenager, Hausfrauen, Arbeitslose · mögen nicht: Manager
+  - Sport – mögen: Teenager · mögen nicht: Manager
+  - Technik/Medien – mögen: Teenager · mögen nicht: Hausfrauen, Rentner
+  - Tagesgeschehen – mögen: Hausfrauen, Rentner · mögen nicht: Kinder, Teenager, Arbeitslose, Manager
+  - Kultur – mögen: Manager, Rentner · mögen nicht: Kinder, Teenager, Hausfrauen, Arbeitslose
+- Reine Anzeige, kein Balancing, Spielstände unberührt. Status: aufgenommen, Umsetzung nach Freigabe.
+
+## EXT-008 – Ingame-Hilfe Nachrichtenstudio erweitern (Wunsch Fabian, 17.12.2026)
+Die Hilfe (F1 / Fragezeichen) erklärt bisher nur Abos und Pinnwand. Ergänzen: Preis, Qualität, Aktualität, Thema, Positionen, Wirkung.
+- **[V] Ort:** `INGAME_HELP_TEXT_SCREEN_NEWSSTUDIO` in `res/lang/rooms/rooms_de.txt` (Zeile 139) und `rooms_en.txt`. Nur Text, kein Code.
+- **Entwurf (zur Abstimmung mit Fabian):**
+
+> Ausgangspunkt für die Planung der Nachrichtensendung sind die abonnierten Nachrichtenkategorien. Mit den farbigen Knöpfen auf der linken Seite wählst Du das Abo-Level verschiedener Kategorien. Je höher es ist, desto schneller stehen die Nachrichten der jeweiligen Kategorie zur Ausstrahlung zur Verfügung.
+>
+> Ein Klick auf die Pinnwand bringt Dich auf die Seite zum Planen der Nachrichtensendung.
+>
+> So wirken Deine Nachrichten:
+> - Qualität: Jede Meldung hat eine verborgene Qualität. Der Preis verrät sie ungefähr – teurer ist meist besser, aber nicht immer.
+> - Aktualität (Balken unter der Meldung): Frische Meldungen wirken am stärksten. Mit der Zeit und mit jeder Ausstrahlung sinkt der Balken. Bei halbem Balken bleibt nur noch knapp die Hälfte der Wirkung. Die erste Ausstrahlung bringt einen kleinen Bonus.
+> - Thema (Farbe): Jedes Thema mögen andere Zielgruppen. Fahre mit der Maus über die farbigen Knöpfe, um zu sehen, wer es mag. Passt das Thema zu den Zuschauern Deines Programms davor, bleiben mehr dran.
+> - Position: Die oberste Meldung zählt am meisten (45 %), die zweite 35 %, die dritte 20 %. Ein leerer Platz zählt nichts – fülle immer alle drei.
+> - Wirkung: Nachrichten haben eigene Zuschauer und sind die Brücke zwischen zwei Programmen. Schwache Nachrichten lassen Zuschauer abspringen – auch nach einem guten Film.
+
+- Hinweis: Der Satz zum Tooltip passt erst, wenn EXT-007 umgesetzt ist. Status: aufgenommen, Text-Freigabe durch Fabian offen.
