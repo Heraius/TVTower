@@ -121,6 +121,14 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **[H]** Zusätzlich gilt für den alten Spielstand: Die Werbeverträge wurden noch mit den Erwartungswerten von 0.8.3.2 abgeschlossen und sind deshalb unter den neuen Regeln schwerer zu erfüllen. Neue Verträge sollten passend kalkuliert sein.
 - **Entscheidung offen (Fabian):** Upstream-Balancing übernehmen, oder für die Personal Edition anpassen (z. B. Alterswertung abmildern).
 
+### BUG-006 – Nachrichten: Werte der Zielgruppe Hausfrauen werden nicht geladen (NEU 17.12.2026, Original-Fehler)
+- **[V]** `config/newsgenres.xml` schreibt die Zielgruppe `HouseWifes`, der Code sucht `housewives` (`TVTTargetGroup.GetAsString`, game.gameconstants.bmx). Die Werte werden deshalb nicht gefunden, und es gilt der Ersatzwert 0,5 (`TGenreDefinitionBase.InitBasic`, game.broadcast.genredefinition.base.bmx).
+- **[V] Laufzeit-Test (EXT-007-Testausgabe):** Hausfrauen erscheinen bei **allen sechs** Nachrichtenthemen unter „Mögen“, z. B. bei Politik (vorgesehen −0,2/−0,5) und Kultur (−0,6/−0,3).
+- **Wirkung:** Für Hausfrauen gilt bei jedem Nachrichtenthema der Faktor 1,25 statt der vorgesehenen 0,65–1,2. Nachrichten wirken bei Hausfrauen also stärker als von den Entwicklern geplant, und das Thema spielt für sie keine Rolle.
+- Nur `newsgenres.xml` betroffen (andere Konfigurationen schreiben `HouseWives`, Groß-/Kleinschreibung ist egal).
+- **Korrektur (1 Wort, 6 Stellen):** `HouseWifes` → `HouseWives` in `config/newsgenres.xml`. Ändert die Zuschauerzahlen bei Nachrichten (Hausfrauen) → **Balancing-Wirkung, Freigabe durch Fabian nötig** (Regel 11). Spielstände unberührt (Konfiguration wird bei jedem Start neu geladen).
+- Status: gemeldet an Fabian, Entscheidung offen. Ob der Fehler im Upstream bekannt ist: nicht geprüft.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.

@@ -87,6 +87,10 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Wünsche Fabian aufgenommen: **EXT-007** Tooltip der Themenknöpfe zeigt „Mögen / Mögen nicht“; **EXT-008** Ingame-Hilfe Nachrichtenstudio erklärt Preis, Qualität, Aktualität, Thema, Positionen (Textentwurf in FEATURE_BACKLOG.md, Freigabe offen).
 - Einordnung: **kein Fehler**, sondern Spielmechanik/Balancing. Mögliche spätere Ideen (nur mit Fabians Freigabe): Genre-Mix-Bonus wieder einschalten; Sequenz-Grenze für Nachrichten nach einem starken Film anheben.
 
+### 17.12.2026 mittags – EXT-007 und EXT-008 umgesetzt, BUG-006 gefunden
+- Fabian gibt Tooltip und Hilfetext frei. Umgesetzt im Branch `ext/news-tooltip-help`, übernommen in `experiment/stresstest`. Linux-Build fehlerfrei, Laufzeit-Ausgabe geprüft. Optik im Spiel noch ungetestet (Fabian, Windows).
+- Dabei gefunden: **BUG-006** – in `config/newsgenres.xml` steht `HouseWifes` statt `HouseWives`. Die Hausfrauen-Werte aller Nachrichtenthemen werden nie geladen (Ersatzwert, Faktor 1,25 für jedes Thema). Zur Laufzeit bestätigt. Korrektur trivial, wirkt aber aufs Balancing → Entscheidung Fabian.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)

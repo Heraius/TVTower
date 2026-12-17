@@ -118,7 +118,10 @@ Mögen nicht: Manager
   - Technik/Medien – mögen: Teenager · mögen nicht: Hausfrauen, Rentner
   - Tagesgeschehen – mögen: Hausfrauen, Rentner · mögen nicht: Kinder, Teenager, Arbeitslose, Manager
   - Kultur – mögen: Manager, Rentner · mögen nicht: Kinder, Teenager, Hausfrauen, Arbeitslose
-- Reine Anzeige, kein Balancing, Spielstände unberührt. Status: aufgenommen, Umsetzung nach Freigabe.
+- Reine Anzeige, kein Balancing, Spielstände unberührt.
+- **Status 17.12.2026: freigegeben und umgesetzt** (Branch `ext/news-tooltip-help`, Funktion `RoomHandler_News.GetNewsGenreAudienceInfo`, Texte `NEWSSTUDIO_GENRE_LIKED_BY/DISLIKED_BY` in news_de/en). Grenze ±0,11. Das Spiel nennt Teenager „Jugendliche“.
+- **[V]** Laufzeit-Ausgabe geprüft. Wegen BUG-006 stehen Hausfrauen derzeit bei jedem Thema unter „Mögen“ – das entspricht dem, was das Spiel wirklich rechnet. Nach einer Korrektur von BUG-006 passt sich der Tooltip automatisch an.
+- **Offen:** Optik im Spiel (Tooltip-Größe) von Fabian unter Windows prüfen.
 
 ## EXT-008 – Ingame-Hilfe Nachrichtenstudio erweitern (Wunsch Fabian, 17.12.2026)
 Die Hilfe (F1 / Fragezeichen) erklärt bisher nur Abos und Pinnwand. Ergänzen: Preis, Qualität, Aktualität, Thema, Positionen, Wirkung.
@@ -136,4 +139,5 @@ Die Hilfe (F1 / Fragezeichen) erklärt bisher nur Abos und Pinnwand. Ergänzen: 
 > - Position: Die oberste Meldung zählt am meisten (45 %), die zweite 35 %, die dritte 20 %. Ein leerer Platz zählt nichts – fülle immer alle drei.
 > - Wirkung: Nachrichten haben eigene Zuschauer und sind die Brücke zwischen zwei Programmen. Schwache Nachrichten lassen Zuschauer abspringen – auch nach einem guten Film.
 
-- Hinweis: Der Satz zum Tooltip passt erst, wenn EXT-007 umgesetzt ist. Status: aufgenommen, Text-Freigabe durch Fabian offen.
+- **Status 17.12.2026: Text von Fabian freigegeben und eingebaut** (rooms_de.txt, rooms_en.txt; andere Sprachen unverändert). Fettdruck der Stichworte mit `|b|…|/b|` wie in anderen Hilfetexten.
+- **[V]** Text wird vollständig geladen (Laufzeit-Ausgabe). **Offen:** Darstellung im Hilfefenster von Fabian prüfen (Textfeld mit Bildlauf, ähnlich lang wie die Programmplaner-Hilfe).
