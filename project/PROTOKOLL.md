@@ -90,6 +90,7 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 ### 17.12.2026 mittags – EXT-007 und EXT-008 umgesetzt, BUG-006 gefunden
 - Fabian gibt Tooltip und Hilfetext frei. Umgesetzt im Branch `ext/news-tooltip-help`, übernommen in `experiment/stresstest`. Linux-Build fehlerfrei, Laufzeit-Ausgabe geprüft. Optik im Spiel noch ungetestet (Fabian, Windows).
 - Dabei gefunden: **BUG-006** – in `config/newsgenres.xml` steht `HouseWifes` statt `HouseWives`. Die Hausfrauen-Werte aller Nachrichtenthemen werden nie geladen (Ersatzwert, Faktor 1,25 für jedes Thema). Zur Laufzeit bestätigt. Korrektur trivial, wirkt aber aufs Balancing → Entscheidung Fabian.
+- Windows-Update-Paket `TVTower_Update_2026-12-17.zip` an Fabian (exe + 4 Sprachdateien; exe ohne Debug-Symbole, Code identisch aufgebaut).
 
 ---
 
