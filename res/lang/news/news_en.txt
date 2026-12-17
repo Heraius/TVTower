@@ -21,6 +21,8 @@ NEWSSTUDIO_DONT_SUBSCRIBE_GENRE_ANY_LONGER         = Stop subscribing to this ge
 NEWSSTUDIO_NEXT_SUBSCRIPTION_LEVEL                 = Next subscription level
 NEWSSTUDIO_CURRENT_SUBSCRIPTION_LEVEL              = Current subscription level
 NEWSSTUDIO_YOU_ALREADY_USED_LEVEL_AND_THEREFOR_PAY = You have already used the subscription level %MAXLEVEL% today and have to pay %TOPAY% at the end of the day.
+NEWSSTUDIO_GENRE_LIKED_BY                          = Liked by
+NEWSSTUDIO_GENRE_DISLIKED_BY                       = Disliked by
 
 RIGHT_CLICK_TO_DELETE = Right click to delete
 

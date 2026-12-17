@@ -21,6 +21,8 @@ NEWSSTUDIO_DONT_SUBSCRIBE_GENRE_ANY_LONGER         = Genre nicht länger abonnie
 NEWSSTUDIO_NEXT_SUBSCRIPTION_LEVEL                 = nächste Abo-Stufe
 NEWSSTUDIO_CURRENT_SUBSCRIPTION_LEVEL              = aktuelle Abo-Stufe
 NEWSSTUDIO_YOU_ALREADY_USED_LEVEL_AND_THEREFOR_PAY = Du hast heute bereits die Abostufe %MAXLEVEL% genutzt und musst am Tagesende %TOPAY% zahlen.
+NEWSSTUDIO_GENRE_LIKED_BY                          = Mögen
+NEWSSTUDIO_GENRE_DISLIKED_BY                       = Mögen nicht
 
 RIGHT_CLICK_TO_DELETE = Löschen mit Rechtsklick
 

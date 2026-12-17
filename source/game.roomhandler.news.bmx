@@ -497,6 +497,47 @@ Type RoomHandler_News extends TRoomHandler
 				NewsGenreTooltip.content :+ getLocale("HINT")+": " + tip
 			endif
 		endif
+
+		'Personal Edition (EXT-007): show which target groups like or dislike this genre
+		local audienceInfo:String = GetNewsGenreAudienceInfo(genre)
+		if audienceInfo
+			if NewsGenreTooltip.content then NewsGenreTooltip.content :+ "~n~n"
+			NewsGenreTooltip.content :+ audienceInfo
+		endif
+	End Function
+
+
+	'Personal Edition (EXT-007): list the target groups liking/disliking a news genre
+	'values are read from the genre definition (config/newsgenres.xml), so the
+	'tooltip always reflects the values really used for the audience calculation
+	Function GetNewsGenreAudienceInfo:String(genre:int)
+		local definition:TNewsGenreDefinition = GetNewsGenreDefinitionCollection().Get(genre)
+		if not definition or not definition.AudienceAttraction then return ""
+
+		local liked:String
+		local disliked:String
+		For local targetGroupID:int = EachIn TVTTargetGroup.GetBaseGroupIDs()
+			'average of men and women
+			local value:Float = 0.5 * (definition.AudienceAttraction.GetGenderValue(targetGroupID, TVTPersonGender.MALE) + definition.AudienceAttraction.GetGenderValue(targetGroupID, TVTPersonGender.FEMALE))
+			local name:String = GetLocale("TARGETGROUP_" + TVTTargetGroup.GetAsString(targetGroupID))
+
+			'ignore small values (up to about +/- 0.1)
+			if value > 0.11
+				if liked then liked :+ ", "
+				liked :+ name
+			elseif value < -0.11
+				if disliked then disliked :+ ", "
+				disliked :+ name
+			endif
+		Next
+
+		local result:String
+		if liked then result = GetLocale("NEWSSTUDIO_GENRE_LIKED_BY") + ": " + liked
+		if disliked
+			if result then result :+ "~n"
+			result :+ GetLocale("NEWSSTUDIO_GENRE_DISLIKED_BY") + ": " + disliked
+		endif
+		return result
 	End Function
 
 
