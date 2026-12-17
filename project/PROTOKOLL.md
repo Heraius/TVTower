@@ -80,6 +80,10 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Der Fluss wirkt vor allem, wenn das nächste Programm **schwächer** ist als der Vorgänger (fällt die Quote, werden 75 % der Differenz gehalten; steigt sie, nur 5 %). Passende Genres verstärken ihn (Faktor 0,1–1), ein gutes Folgeprogramm auch (0,6–1,2). Gesamtgrenze 10–35 %.
 - Die Boni der Entwickler für einen **Genre-Mix** (+5 %/+10 %) und der Abzug für **leere Plätze** sind im Code **auskommentiert** (also aus).
 - Kein Einfluss der Nachrichten aufs Senderimage gefunden.
+- Nachfrage Fabian: Was ist eine „starke“ Meldung? (game.programme.newsevent.bmx, config/newsgenres.xml)
+  - Qualität = verborgene Grundqualität (zufällig 1–100 %) × Aktualität (0,75·t + 0,25·t²). Erste Ausstrahlung +10 %.
+  - Preis = 7500 × Qualität × Preisfaktor der Meldung. Der Preisfaktor steht in der Datenbank (0,1 bis 1,4) und wird pro Meldung zufällig um ±25 % verändert. Der Preis ist also nur ein **grober** Hinweis auf die Qualität.
+  - Thema (Farbe) wirkt über Zielgruppen-Vorlieben (z. B. Politik: Kinder −1,2, Manager +0,4; Kultur: Rentnerinnen +0,5; Showbiz: Teenager/Hausfrauen +). Dazu kommt die schwankende Beliebtheit des Themas und je Meldung eigene Zielgruppenwerte. Keine Uhrzeit-Faktoren für Nachrichtenthemen in der Konfiguration.
 - Einordnung: **kein Fehler**, sondern Spielmechanik/Balancing. Mögliche spätere Ideen (nur mit Fabians Freigabe): Genre-Mix-Bonus wieder einschalten; Sequenz-Grenze für Nachrichten nach einem starken Film anheben.
 
 ---
