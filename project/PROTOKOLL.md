@@ -71,6 +71,17 @@ Ausführliche Details stehen in `BUG_TRACKER.md`, `TEST_PROTOCOL.md`, `FEATURE_B
 - Vorgeschlagen: Windows-Stresstest über Nacht (`TVTower_Stresstest.bat`).
 - Fabian wünscht dieses fortlaufende Protokoll.
 
+### 17.12.2026 – Analyse: Wozu dienen die Nachrichten? (nur gelesen, kein Code geändert)
+Fabians Beobachtung: Film 500.000 Zuschauer → Nachrichten nur ca. 250.000, obwohl die Nachrichten aktuell sind.
+Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen):
+- **Nachrichten haben eine eigene Zuschauerzahl.** Sie wird aus den Nachrichten selbst berechnet (Qualität, Aktualität, Interesse der Zielgruppen, Uhrzeit, Konkurrenz). Die Plätze zählen unterschiedlich: Platz 1 = 45 %, Platz 2 = 35 %, Platz 3 = 20 % (`GetNewsSlotWeight`, game.broadcastmaterial.news.bmx). Ein **leerer Platz zählt 0** – mit nur einer Meldung erreicht die Sendung höchstens 45 % ihrer möglichen Anziehung.
+- **Der Film davor hilft den Nachrichten nur wenig** („Sequenz-Effekt“, `GetSequenceEffect`, game.broadcastmaterial.base.bmx): Ist die Nachrichtensendung schwächer als der Film, „rettet“ der Film nur einen gedeckelten Anteil (Grenze ca. +10 bis +20 Prozentpunkte Anziehung). Ein Abfall von 500k auf 250k ist deshalb laut Code **normal**, wenn die Nachrichten deutlich weniger anziehend sind als der Film.
+- **Hauptzweck der Nachrichten: Brücke zum nächsten Programm.** Beim 1. Block des nächsten Programms (`GetAudienceFlowBonusIntern`, game.broadcastmaterial.programme.bmx) zählt als Vorgänger der **schwächere** Wert von „letzter Film“ und „Nachrichten“. Zusätzlich ist der Bonus durch die halbe Nachrichten-Anziehung gedeckelt (Kommentar der Entwickler: „Die letzte News-Show gibt an, wie viel überhaupt noch dran sind“). **Schwache Nachrichten unterbrechen also den Zuschauerfluss**, gute halten ihn. Danach sind die Nachrichten auch der direkte Vorgänger für den Sequenz-Effekt des nächsten Programms.
+- Der Fluss wirkt vor allem, wenn das nächste Programm **schwächer** ist als der Vorgänger (fällt die Quote, werden 75 % der Differenz gehalten; steigt sie, nur 5 %). Passende Genres verstärken ihn (Faktor 0,1–1), ein gutes Folgeprogramm auch (0,6–1,2). Gesamtgrenze 10–35 %.
+- Die Boni der Entwickler für einen **Genre-Mix** (+5 %/+10 %) und der Abzug für **leere Plätze** sind im Code **auskommentiert** (also aus).
+- Kein Einfluss der Nachrichten aufs Senderimage gefunden.
+- Einordnung: **kein Fehler**, sondern Spielmechanik/Balancing. Mögliche spätere Ideen (nur mit Fabians Freigabe): Genre-Mix-Bonus wieder einschalten; Sequenz-Grenze für Nachrichten nach einem starken Film anheben.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)
