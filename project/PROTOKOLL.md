@@ -96,6 +96,9 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Fabian fragt nach der Bedeutung der Werte im Produktionsfenster und in den Personen-Tooltips. Code gelesen (game.production*.bmx, game.person.bmx, game.screen.supermarket.production.bmx) und kurz erklärt.
 - Dabei gefunden: **OBS-002** – der Bonus für die Gesamtzahl der Produktionspunkte ist seit Upstream-Commit 58c1af2 praktisch 0. Unklar, ob Absicht. Entscheidung Fabian.
 
+### 21.12.2026 – BUG-007 Programmliste Seite 2 nach Genrewechsel
+- Fabian meldet: nach Genrewechsel bleibt man auf leerer Seite 2 ohne Blätter-Knöpfe. Ursache im Code gefunden (Seitennummer wird beim Genrewechsel nicht zurückgesetzt). Betrifft Programmplaner und Archiv. Korrekturvorschlag im BUG_TRACKER, Freigabe offen.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)

@@ -135,6 +135,18 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - Upstream-Master (f54ce66, 28.10.2026) unverändert. Ob Absicht oder Tippfehler (z. B. `p^0.099` o. ä.), ist **nicht geklärt** [H].
 - Folge: Mehr Punkte verbessern die Qualität nur über die **Verteilung** passend zum Genre, nicht über die Menge. Balancing → keine Änderung ohne Fabian. Kein Absturzrisiko.
 
+### BUG-007 – Programmliste: nach Genrewechsel auf leerer Seite 2 ohne Blätter-Knöpfe (NEU 21.12.2026, Original, gemeldet von Fabian)
+- **Ablauf (Fabian, Screenshots):** Genre mit 2 Seiten öffnen (z. B. Komödie 17) → auf Seite 2 blättern → anderes Genre mit nur 1 Seite wählen (z. B. Liebesfilm 5, Monumental 6) → Liste leer, keine Knöpfe „<“/„>“. Zurück geht es nur über ein Genre mit 2 Seiten.
+- **Ursache [V] (Code gelesen):** `source/common.misc.plannerlist.programmelist.bmx`
+  - Beim Klick auf ein Genre (`Update`, ca. Zeile 1050) wird `SetOpen(2)` aufgerufen. `SetOpen` setzt `entriesPage = 1` aber nur bei Zustand ≤ 1 (Zeile ~1103). Die Seitennummer bleibt also auf 2.
+  - Das neue Genre hat nur 1 Seite (`SetEntriesPages(1)`), deshalb werden die Blätter-Knöpfe nicht gezeichnet (`if entriesPages > 1`). Es werden Einträge 16–30 gesucht, die es nicht gibt → leere Liste.
+- Betrifft beide Stellen, die diese Liste nutzen: **Programmplaner** und **Archiv**. Gleicher Effekt vermutlich auch, wenn auf Seite 2 so viele Lizenzen wegfallen (verkauft/abgelaufen), dass nur noch 1 Seite übrig ist [H].
+- Kein Absturz, keine Spielstandwirkung, kein Balancing. Bei den Serien-Folgen (`subEntriesPage`) haben die Entwickler den gleichen Fall bereits abgefangen.
+- **Vorschlag Korrektur (klein):**
+  1. Beim Wechsel auf ein **anderes** Genre `entriesPage = 1` setzen.
+  2. Zusätzlich in `SetEntriesPages` die aktuelle Seite auf die neue Seitenzahl begrenzen (deckt auch den Fall „Lizenzen fallen weg“ ab).
+- Status: aufgenommen, Umsetzung nach Freigabe durch Fabian.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.
