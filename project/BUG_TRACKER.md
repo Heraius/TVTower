@@ -129,6 +129,12 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **Korrektur (1 Wort, 6 Stellen):** `HouseWifes` → `HouseWives` in `config/newsgenres.xml`. Ändert die Zuschauerzahlen bei Nachrichten (Hausfrauen) → **Balancing-Wirkung, Freigabe durch Fabian nötig** (Regel 11). Spielstände unberührt (Konfiguration wird bei jedem Start neu geladen).
 - Status: gemeldet an Fabian, Entscheidung offen. Ob der Fehler im Upstream bekannt ist: nicht geprüft.
 
+### OBS-002 – Produktion: Bonus für die Gesamtzahl der Produktionspunkte wirkt praktisch nicht (NEU 20.12.2026, Original)
+- **[V]** `TProduction.GetProductionValueMod` (game.production.bmx, Zeile ~237): `value :+ p * 0.099^p` (p = gewichtete Produktionspunkte). Bei p = 5 ergibt das 0,00005, ab p = 10 praktisch 0. Der Kommentar sagt: „more spent focus points always leads to a better product“.
+- Vorher (bis Commit 58c1af2, 06.02.2025, Upstream #1289): `0.01 * p` → bei 20 Punkten +0,2.
+- Upstream-Master (f54ce66, 28.10.2026) unverändert. Ob Absicht oder Tippfehler (z. B. `p^0.099` o. ä.), ist **nicht geklärt** [H].
+- Folge: Mehr Punkte verbessern die Qualität nur über die **Verteilung** passend zum Genre, nicht über die Menge. Balancing → keine Änderung ohne Fabian. Kein Absturzrisiko.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.

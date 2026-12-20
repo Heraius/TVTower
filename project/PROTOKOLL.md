@@ -92,6 +92,10 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Dabei gefunden: **BUG-006** – in `config/newsgenres.xml` steht `HouseWifes` statt `HouseWives`. Die Hausfrauen-Werte aller Nachrichtenthemen werden nie geladen (Ersatzwert, Faktor 1,25 für jedes Thema). Zur Laufzeit bestätigt. Korrektur trivial, wirkt aber aufs Balancing → Entscheidung Fabian.
 - Windows-Update-Paket `TVTower_Update_2026-12-17.zip` an Fabian (exe + 4 Sprachdateien; exe ohne Debug-Symbole, Code identisch aufgebaut).
 
+### 20.12.2026 – Erklärung Produktionsschwerpunkte und Personenwerte (nur gelesen)
+- Fabian fragt nach der Bedeutung der Werte im Produktionsfenster und in den Personen-Tooltips. Code gelesen (game.production*.bmx, game.person.bmx, game.screen.supermarket.production.bmx) und kurz erklärt.
+- Dabei gefunden: **OBS-002** – der Bonus für die Gesamtzahl der Produktionspunkte ist seit Upstream-Commit 58c1af2 praktisch 0. Unklar, ob Absicht. Entscheidung Fabian.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)
