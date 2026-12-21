@@ -147,6 +147,13 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
   2. Zusätzlich in `SetEntriesPages` die aktuelle Seite auf die neue Seitenzahl begrenzen (deckt auch den Fall „Lizenzen fallen weg“ ab).
 - Status: aufgenommen, Umsetzung nach Freigabe durch Fabian.
 
+### BUG-008 – Personen: „Top-Genre“ im Profil wird falsch berechnet (NEU 21.12.2026, Original, Hinweis von Fabian)
+- **Beobachtung Fabian:** Das Genre im Profil („Dokumentation“-Regisseur) springt nach jedem Einsatz auf das Genre der letzten Produktion.
+- **Ursache [V] (Code gelesen, Logik nachgerechnet):** `TPersonProductionData.GetTopGenre` (game.person.bmx, Zeile ~372–395) vergleicht die **Anzahl** der Produktionen eines Genres mit der **Nummer** des bisher besten Genres (`If genres[i] > bestGenre Then bestGenre = i`). Die Liste beginnt mit der neuesten Produktion. Ergebnis: Meist gewinnt das Genre der letzten Produktion. Beispiel: 5× Krimi, zuletzt 1× Doku → „Doku“.
+- **Wirkung:** falsche Anzeige **und** falscher Bonus: Wer im Top-Genre besetzt wird, bekommt +0,20 Genre-Eignung (`CalculateCastFit`, „GENRE FIT #2“). Die eigentliche **Genre-Erfahrung** je Genre (Balken „Genreerfahrung“) bleibt dagegen richtig erhalten, sie wird nicht überschrieben.
+- **Korrektur (klein):** zusätzlich die beste Anzahl merken und vergleichen. Wirkt auf die Besetzungs-Eignung → Balancing-relevant, Freigabe Fabian.
+- Nebenbefund [V]: Kommentar der Entwickler in `GainExperienceForProgramme`: Laien bekommen erst nach der 3. Produktion Erfahrung („Jonas Becker no job experience after producing a series“), als TODO markiert.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.

@@ -161,3 +161,16 @@ Problem (Fabian): Wenn alles geplant und produziert ist, passiert wenig. Ideen, 
 6. **Kleine Entscheidungs-Ereignisse** (Star will mehr Gage, Presseanfrage, Skandal) mit Auswahl. **Wirkt auf das Spiel → Balancing, nur mit Freigabe.**
 - Empfehlung Claude: zuerst 1 und 2 (rein optisch bzw. nur Anzeige, wenig Risiko), danach 3. Alles erst nach dem Hauptziel (Stabilität).
 - Status: Ideensammlung, Entscheidung Fabian.
+
+## EXT-011 – Besetzung: Erfahrung, Ränge, Schulung (Wunsch Fabian, 21.12.2026)
+Problem (Fabian): Das Angebot an Darstellern, Moderatoren, Reportern, Regisseuren usw. ist sehr schwach; kaum jemand hat Genre-Erfahrung; Aufleveln dauert viel zu lange.
+- **[V] Ist-Stand Code:** Erfahrung pro Produktion = 2000 × Rohqualität (Maximum 10.000). Eine Eigenproduktion mit 30 % Rohqualität bringt also ca. 6 %, eine Serienfolge die Hälfte. Ab 5 %, 10 %, 25 %, 50 % Erfahrung wird der Zuwachs kleiner (×0,8/0,6/0,4, danach Affinität). Laien bekommen erst ab ihrer 3. Produktion Erfahrung und werden dann feste Personen (`UpgradeInsignificantOnProductionJobsCount = 3`).
+- **Vorschläge (alle Balancing → Entscheidung Fabian):**
+  1. **Mehr Erfahrung pro Dreh** – einfachste Lösung, z. B. Mindestzuwachs auch bei schwachen Produktionen oder höherer Grundwert. Gilt für alle Sender gleich (fair gegenüber KI).
+  2. **Feste Verpflichtung + Schulungsraum** (Fabians Idee): Personen an den Sender binden und im Trainingsraum schulen; bezahlt wird weiterhin nur der Dreh. Großes Feature (neuer Raum, Spielstand-Daten, KI muss es nicht nutzen). Fabian lehnt allgemeines Training für alle ab, weil die KI es ausnutzen könnte.
+  3. **Sortier-/Filterliste nach Rang:** Laie, Amateur, Erfahren, Profi – nach Berufserfahrung (und Gage). Reine Anzeige, wenig Risiko.
+  4. **Genre im Profil**: BUG-008 beheben; zusätzlich im Tooltip die 2–3 Genres mit der meisten Erfahrung zeigen statt nur eines.
+- Status: aufgenommen, Entscheidung Fabian.
+
+## EXT-012 – Ingame-Hilfe Produktion erweitern (Wunsch Fabian, 21.12.2026)
+Hilfe (F1/?) im Studio/Produktionsfenster soll erklären, was die Werte bewirken: Berufserfahrung, Genreerfahrung, Affinität, Bekanntheit, Kraft/Humor/Charisma/Aussehen (grün = hilft, rot = schadet, blass = egal), Sympathie, sowie Produktionsfirma (Level → Punkte und Qualität) und die Produktionsschwerpunkte. Grundlage: Erklärung vom 20.12.2026 (PROTOKOLL). Gleiches Vorgehen wie EXT-008 (Text in rooms_de/en). Status: aufgenommen, Textentwurf folgt.

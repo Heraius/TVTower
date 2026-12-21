@@ -102,6 +102,11 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 ### 21.12.2026 abends – Ideen gegen Leerlauf
 - Fabian: im Leerlauf ist das Spiel öde; Wunsch nach mehr TV-Bildern (statt einem Bild pro Genre), evtl. animiert. Aufgenommen als **EXT-009** (TV-Bilder, Lizenzhinweis!) und **EXT-010** (Ideensammlung Leerlauf). Nichts umgesetzt.
 
+### 21.12.2026 abends – Besetzung: schwaches Personal, Genre im Profil
+- Fabian: Personal zu schwach, Aufleveln zu langsam; Ideen: mehr Erfahrung, Verpflichtung + Schulungsraum, Rang-Sortierung (Laie/Amateur/Erfahren/Profi), Hilfe ausführlicher. Aufgenommen als **EXT-011** und **EXT-012**.
+- Genre im Profil springt: Ursache gefunden, **BUG-008** (Top-Genre-Berechnung vergleicht Anzahl mit Genre-Nummer). Genre-Erfahrung selbst bleibt korrekt.
+- Produktionsfirma: Fabian findet den Erfahrungsgrad ok; Claude stimmt zu (siehe Antwort).
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)
