@@ -141,3 +141,23 @@ Die Hilfe (F1 / Fragezeichen) erklärt bisher nur Abos und Pinnwand. Ergänzen: 
 
 - **Status 17.12.2026: Text von Fabian freigegeben und eingebaut** (rooms_de.txt, rooms_en.txt; andere Sprachen unverändert). Fettdruck der Stichworte mit `|b|…|/b|` wie in anderen Hilfetexten.
 - **[V]** Text wird vollständig geladen (Laufzeit-Ausgabe). **Offen:** Darstellung im Hilfefenster von Fabian prüfen (Textfeld mit Bildlauf, ähnlich lang wie die Programmplaner-Hilfe).
+
+## EXT-009 – Mehr und lebendigere Bilder im kleinen Fernseher (Wunsch Fabian, 21.12.2026)
+Heute gibt es **ein festes Bild pro Genre** (z. B. Popeye für Familie & Trickfilm), egal welche Sendung läuft.
+- **[V] Ort:** Bilder in einem gemeinsamen Bildbogen `res/gfx/interface/tv_programme.png` (512×1024, je Bild 110×85 Pixel), Zuordnung in `config/interface.xml` (`gfx_interface_tv_programme_genre_<genre>`), Auswahl im Code `source/game.ingameinterface.bmx` (Zeile ~400 und ~428).
+- **Stufe 1 – mehrere Bilder je Genre:** zusätzliche Bilder `..._genre_<genre>_2`, `_3` …; das Spiel wählt pro Sendung fest eines aus (z. B. über die Sendung, damit es beim gleichen Film gleich bleibt). Kleiner Code-Eingriff mit Rückfall auf das bisherige Bild.
+- **Stufe 2 – kleine Animationen:** 2–4 Einzelbilder je Motiv, die sich abwechseln (Daumenkino), keine Videos. Technisch machbar mit vorhandenen Sprite-Funktionen.
+- Auch denkbar: eigene Bilder für Nachrichten je Thema und für Werbung.
+- **Wichtig – Lizenzen [V]:** Die vorhandenen Bilder sind gemeinfreie oder frei lizenzierte Fotos/Filmbilder, jede Quelle ist in `res/gfx/interface/Lizenzen.txt` vermerkt. Neue Bilder brauchen ebenfalls eine klare Lizenz. Keine Standbilder aus geschützten Filmen/Serien, keine bekannten Figuren. Selbst gezeichnete/generierte eigene Motive (ChatGPT) sind die sichere Wahl, im Format 110×85 und im schwarz-weißen Röhrenfernseher-Stil.
+- Status: aufgenommen, Gestaltung durch ChatGPT, Umsetzung nach Freigabe.
+
+## EXT-010 – Unterhaltung im Leerlauf (Ideensammlung 21.12.2026)
+Problem (Fabian): Wenn alles geplant und produziert ist, passiert wenig. Ideen, die auf Vorhandenem aufbauen (Bewertung grob, nichts freigegeben):
+1. **Sofa-Zuschauer reagieren aufs Genre** (Erweiterung der animierten Zuschauer): lachen bei Komödie, verstecken sich bei Horror, jubeln bei Sport. Rein optisch.
+2. **Zuschauerpost / Anrufe** nach Sendungen: kurze Lob- oder Beschwerdezettel auf Grundlage echter Werte (Quote, Zielgruppe, Genre). Unterhaltsam und gleichzeitig nützliche Rückmeldung. Kein Balancing.
+3. **Morgenzeitung**: am nächsten Morgen Schlagzeilen und Kritiken zu den eigenen Sendungen und Produktionen, z. B. „Kult-Klassiker begeistert erneut“ (passt zu EXT-005/006 Kult).
+4. **Dreharbeiten ansehen**: während einer laufenden Produktion im Studio eine kleine animierte Drehszene (Kamera, Darsteller, Regisseur).
+5. **Mehr Leben im Haus**: zusätzliche zufällige Figuren und Ereignisse im Gebäude (Besucher, Handwerker, Stars, die durchs Haus laufen). Vorhanden sind bereits UFO, Hausmeister u. a.
+6. **Kleine Entscheidungs-Ereignisse** (Star will mehr Gage, Presseanfrage, Skandal) mit Auswahl. **Wirkt auf das Spiel → Balancing, nur mit Freigabe.**
+- Empfehlung Claude: zuerst 1 und 2 (rein optisch bzw. nur Anzeige, wenig Risiko), danach 3. Alles erst nach dem Hauptziel (Stabilität).
+- Status: Ideensammlung, Entscheidung Fabian.

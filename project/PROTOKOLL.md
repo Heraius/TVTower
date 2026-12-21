@@ -99,6 +99,9 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 ### 21.12.2026 – BUG-007 Programmliste Seite 2 nach Genrewechsel
 - Fabian meldet: nach Genrewechsel bleibt man auf leerer Seite 2 ohne Blätter-Knöpfe. Ursache im Code gefunden (Seitennummer wird beim Genrewechsel nicht zurückgesetzt). Betrifft Programmplaner und Archiv. Korrekturvorschlag im BUG_TRACKER, Freigabe offen.
 
+### 21.12.2026 abends – Ideen gegen Leerlauf
+- Fabian: im Leerlauf ist das Spiel öde; Wunsch nach mehr TV-Bildern (statt einem Bild pro Genre), evtl. animiert. Aufgenommen als **EXT-009** (TV-Bilder, Lizenzhinweis!) und **EXT-010** (Ideensammlung Leerlauf). Nichts umgesetzt.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)
