@@ -7,6 +7,7 @@
 - Diese Datei ist eine **Gesamtübersicht** aller geplanten Erweiterungen, damit du das große Ganze kennst. **Gearbeitet wird pro Chat immer nur an einem Thema**, das Fabian dir nennt.
 - Ausführliche **Briefings bzw. Konzepte** mit Aufgaben stehen im Anhang: **A** EXT-004 (Pay-TV/VoD), **B** EXT-005/006 (Kult und Anlass-Programme), **C** EXT-013 (Prime-Tage), **D** EXT-014 bis 016 (Charakterlevel, Senderlevel, Forschung).
 - Technische Angaben (Dateinamen, Code-Stellen, Kürzel wie **[V]** = von Claude im Code geprüft, **[H]** = Vermutung) sind Notizen für Claude. Du kannst sie überspringen.
+- **Vorhandene Oberfläche nutzen:** Neue Fenster baut Claude aus den vorhandenen GUI-Bausteinen des Spiels (Fensterrahmen, Knöpfe, Listen, Regler, Tabs, Tooltips). Rahmen und Farben musst du also **nicht neu zeichnen**. Neu gestaltet werden nur Inhalte wie Symbole, Hintergrundbilder oder Illustrationen. Vorlagen: `res/gfx/gui/gui.png` (Standard-Bausteine), `res/gfx/misc/datasheet_general.png` (Datenblätter/Tooltips), `res/gfx/<raum>/screen_<raum>_elements.png` (Raumelemente).
 - Grundregeln des Projekts: Stabilität geht vor neuen Funktionen. Änderungen am Balancing (Quoten, Preise, Qualität) entscheidet Fabian. Kein Programmcode von dir, Claude setzt um. Neue Grafiken brauchen eine klare Lizenz (eigene Motive, keine geschützten Figuren oder Filmbilder).
 
 ## Übersicht

@@ -37,3 +37,9 @@ Stand Referenz-Commit `f54ce66`. Alles hier ist am Code geprüft, sofern nicht a
 - Figuren: Rentner, Kind, Teenager, Arbeitsloser (+ „bored“-Variante), Hausfrau, Manager – je **ein Einzelbild** (60–80 × 150 px)
 - Couch-Hintergrund aus/an: je 249 × 150 px
 - **Befund:** Figuren sind derzeit statisch. Das Sprite-System unterstützt aber bereits Mehrbild-Sprites (`f="5"` bei den Kanal-Buttons) → Animation technisch ohne neues System machbar.
+
+## Oberfläche (GUI) – Grafiken und Bausteine (geprüft 26.12.2026)
+- **Grafikbogen der Standard-GUI:** `res/gfx/gui/gui.png` (512×512, mehrere Elemente auf einem Bild). Ausschnitte/Namen in `config/gui.xml` (74 Elemente: `gfx_gui_window`, `gfx_gui_modalWindow`, `gfx_gui_panel`, `gfx_gui_button.*`, `gfx_gui_tabgroup.*`, `gfx_gui_input.*`, `gfx_gui_slider.*`, `gfx_gui_tooltip`, Pfeil-/Haken-Icons). Rahmen sind dehnbar (9-Teile-Prinzip), also für jede Fenstergröße nutzbar.
+- **Datenblätter/Tooltips** (z. B. Personen-Tooltip in der Besetzung): `res/gfx/misc/datasheet_general.png`, Kopfzeile `res/gfx/misc/tooltipheader.png`, Ausschnitte in `config/gfx.xml`.
+- **Raumspezifische Elemente:** `res/gfx/<raum>/screen_<raum>_elements.png` (z. B. newsstudio, studio, movieagency, office), Ausschnitte in `config/screen_elements.xml`.
+- **Code-Bausteine:** `source/Dig/base.gfx.gui.*.bmx` (Fenster `window.base`/`window.modal`, Button, Dropdown, Liste, Slider, Tabs, Textfeld, Tooltip …). Neue Fenster (z. B. Forschung EXT-016, Fähigkeiten EXT-014/015) sollen diese Bausteine nutzen → gleiche Optik, Mausbedienung und Skalierung.
