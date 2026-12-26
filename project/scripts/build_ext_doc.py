@@ -23,7 +23,7 @@ status={
 'EXT-006':'Idee, später mit EXT-005 (Briefing im Anhang B)','EXT-007':'**eingebaut**','EXT-008':'**eingebaut**',
 'EXT-009':'Gestaltung durch ChatGPT','EXT-010':'Ideensammlung, Entscheidung Fabian','EXT-011':'Entscheidung Fabian',
 'EXT-012':'Textentwurf durch Claude','EXT-013':'Fabian arbeitet Details mit ChatGPT aus (Briefing im Anhang C)',
-'EXT-014':'Konzeptidee (Konzept im Anhang D)','EXT-015':'Konzeptidee (Konzept im Anhang D)','EXT-016':'Konzeptidee (Konzept im Anhang D)'}
+'EXT-014':'Konzeptidee (Konzept im Anhang D)','EXT-015':'Konzeptidee (Konzept im Anhang D)','EXT-016':'Konzeptidee (Konzept im Anhang D)','EXT-017':'aufgenommen, Umsetzung nach Freigabe'}
 rows=[]
 for e in entries:
     head=e.split('\n',1)[0][3:]

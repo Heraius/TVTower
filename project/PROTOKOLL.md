@@ -115,6 +115,7 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 
 ### 26.12.2026 abends – Neue Konzepte EXT-014 bis EXT-016
 - Fabian bringt eine Ideensammlung aus der Arbeit mit ChatGPT: **EXT-014** Charakterlevel, **EXT-015** Senderlevel, **EXT-016** Forschung im Archiv. Nur dokumentiert (Datei `EXT-014-016_Level_Forschung_Briefing.md`, Einträge im FEATURE_BACKLOG). Nummern waren frei. Keine Code-Änderung, keine Freigabe.
+- Wunsch versteckter Schalter fiktive/echte Namen → **EXT-017**. Befund: Original hat eine Namens-Ebene (`lang`) und einen ungenutzten Ordner `lang_original`; Fabians Datenbank mit echten Namen eignet sich als Quelle für eine automatisch erzeugte private Namensdatei.
 
 ---
 

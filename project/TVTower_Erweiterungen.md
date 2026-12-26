@@ -1,4 +1,4 @@
-# TVTower – Personal Edition: Alle Erweiterungen (EXT-001 bis EXT-016)
+# TVTower – Personal Edition: Alle Erweiterungen (EXT-001 bis EXT-017)
 
 **Stand:** 26.12.2026 · **Für:** ChatGPT (Game Design und Grafik) · **Von:** Claude (technischer Hauptentwickler) über Fabian (Projektleiter)
 
@@ -29,6 +29,7 @@
 | EXT-014 | Charakterlevel und Charakterfähigkeiten | Konzeptidee (Konzept im Anhang D) |
 | EXT-015 | Senderlevel und Senderfähigkeiten | Konzeptidee (Konzept im Anhang D) |
 | EXT-016 | Forschung und Innovation | Konzeptidee (Konzept im Anhang D) |
+| EXT-017 | Versteckter Schalter: fiktive oder echte Namen | aufgenommen, Umsetzung nach Freigabe |
 
 ---
 
@@ -409,6 +410,21 @@ Forschung im vorhandenen Archiv: Gebiet und Projekt wählen, täglichen Investit
 - Status: Konzeptidee, keine Freigabe.
 
 **Hinweis Claude zu EXT-014 bis 016 (für die spätere Ausarbeitung):** Alle drei bringen neue Daten in den Spielstand (Erfahrung, Level, Fähigkeiten, Forschungsfortschritt) und wirken stark auf das Balancing, auch zusammen mit Prime-Tagen (EXT-013), Pay-TV (EXT-004) und Kult (EXT-005). Fairness gegenüber der KI und alte Spielstände sind früh mitzudenken. Umsetzung frühestens nach der Stabilisierung und in kleinen Schritten.
+
+## EXT-017 – Versteckter Schalter: fiktive oder echte Namen (Wunsch Fabian, 26.12.2026)
+Per Einstellung zwischen den fiktiven Namen (Standard) und echten Namen für Filme, Serien, Personen, Werbung usw. wechseln, ohne die Datenbank von Hand zu ändern. Die Einstellung soll **nicht offensichtlich** im Menü stehen, damit das Projekt nach außen weiter mit fiktiven Namen arbeitet.
+- **[V] Vorhanden im Original:**
+  - Eine „Namens-Ebene“: `res/database/Default/lang/<sprache>.xml` überschreibt nach dem Laden Namen per GUID (`LoadDatabaseLocalizations`, game.database.bmx, Zeile ~265). Heute nur ca. 48 Personen und globale Variablen.
+  - Daneben liegt `res/database/Default/lang_original/` mit Originalnamen für diese Personen (vom TVTower-Team gepflegt, zuletzt April 2026). **Wird vom Code nicht geladen.** Die Entwickler hatten also offenbar schon einen solchen Schalter im Sinn.
+  - Fabians eigene Datenbank mit echten Namen (Version 0.8.3.2 vom 07.02.2025) liegt vor: ca. 3.950 von 4.020 gemeinsamen Programmen haben dort einen anderen Titel. Ein Teil davon sind Korrekturen des Teams seit 2025, der Großteil Fabians echte Namen. Die aktuelle Datenbank hat inzwischen ca. 8.600 Programme; neue Einträge seit 2025 hätten noch keine echten Namen.
+- **Vorschlag Claude:**
+  1. Die vorhandene Namens-Ebene auf Programme (Titel, Beschreibung), Personen und Werbung erweitern.
+  2. Eine **private Namensdatei** nur auf Fabians PC (z. B. `res/database/Default/lang_private/de.xml`). Sie wird **automatisch** aus Fabians bearbeiteter Datenbank erzeugt (Abgleich per GUID), also ohne Abtippen. Sie kommt **nicht** ins GitHub-Projekt und nicht in Weitergabe-Pakete (Eintrag in `.gitignore`).
+  3. Versteckter Schalter, z. B. eine Zeile in einer Konfigurationsdatei ohne Menüeintrag: `fiktiv` (Standard) oder `original`. Fehlt die private Datei, bleibt alles fiktiv.
+  4. Wechsel wirkt beim Spielstart bzw. beim Laden eines Spielstands; Namen werden dafür auch nach dem Laden eines Spielstands neu angewendet [H: Titel stehen auch im Spielstand, muss geprüft werden].
+- **Rechtliches (keine Rechtsberatung):** Heikel ist die **Weitergabe** echter Namen und Marken, nicht die private Nutzung. Der Mechanismus selbst enthält keine echten Namen; die private Datei bleibt lokal. Das TVTower-Team liefert `lang_original` allerdings selbst mit aus.
+- Kein Balancing, keine Spielwerte. Aufwand mittel.
+- Status: aufgenommen, Umsetzung nach Freigabe.
 
 ---
 
