@@ -122,6 +122,11 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Antwort-Handout zu allen Fragen A1–A6, B1–B3 aus Code und Daten (keine Änderungen). Wichtigste Befunde: `potential` wird genutzt; `outcome` nicht im Datenblatt; „optionale“ Rollen sind nur beim Erzeugen zufällig; `slope` nicht linear; zwei verschiedene Drehzeit-Formeln; Qualitätsverlauf über Blöcke abgeschaltet.
 - Neue Befunde OBS-004 bis OBS-008 im BUG_TRACKER. Nachtrag EXT-017: `title_original` in der Datenbank.
 
+### 26.12.2026 spät – EXT-001 Handout 02 beantwortet, EXT-017 Vorgabe
+- EXT-017: Originalnamen in den Daten hinterlegen, Schalter standardmäßig aus, mit einem Klick umkehrbar umschalten (Vorgabe Fabian).
+- Handout 02 + Konzeptprotokoll 02 abgelegt in `project/EXT-001/`; Antwort `EXT-001_Handout-02_Antwort_Claude.md` (nur Analyse).
+- Wichtigste Befunde: Premieren-Bewertung `outcomeTV` existiert (einmalig, 0,4×Gesamtmarkt-Quote + 0,6×Ergebnis); Franchise-Felder vorbereitet, aber ungenutzt; „Blockbuster“ nur Achievement; höheres Drehbuch-Ergebnis wirkt kaum (Rechenbeispiele); Zielgruppen-Staffelung über vorhandenes `targetGroupAttractivityMod` abbildbar; Live-Abbruch bei verpasstem Termin im Code auskommentiert (TODO).
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)
