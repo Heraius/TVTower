@@ -113,6 +113,9 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Fabian schlägt 7 Tage/Jahreszeit und konkrete Prime-Tage vor (8–24 Uhr Primezeit). Claude: Jahreszeiten wirken nur übers Wetter; Jahreslänge schon über DEV.xml einstellbar; Gegenvorschlag 6 Tage/Jahreszeit (2 Tage = 1 Monat) und abgestufte Feiertagskurve. Details EXT-013.
 - Fabian entscheidet: 6 Tage/Jahreszeit, 4 Prime-Tage (Ostermontag, Pfingsten/Himmelfahrt, Weihnachten, Silvester). Briefing für ChatGPT erstellt (`EXT-013_PrimeTage_Briefing.md`).
 
+### 26.12.2026 abends – Neue Konzepte EXT-014 bis EXT-016
+- Fabian bringt eine Ideensammlung aus der Arbeit mit ChatGPT: **EXT-014** Charakterlevel, **EXT-015** Senderlevel, **EXT-016** Forschung im Archiv. Nur dokumentiert (Datei `EXT-014-016_Level_Forschung_Briefing.md`, Einträge im FEATURE_BACKLOG). Nummern waren frei. Keine Code-Änderung, keine Freigabe.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)

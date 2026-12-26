@@ -203,3 +203,22 @@ Besondere Tage, an denen mehr Menschen fernsehen und bestimmte Programme besonde
 - **Anzeige (Fabian 26.12.):** Primetime-Markierung im Planer an Prime-Tagen ab 8 Uhr; Datumsfeld oben rechts zeigt den Namen des Tages statt des Wochentags. **[V] Ort:** `source/game.screen.programmeplanner.bmx` – Datumsfeld Zeile ~1166 (Feld 56×26 Pixel, Schrift 9 → ca. 11 Zeichen), Markierungen Zeile ~2076–2095 (heute fest 19–23 Uhr). Nicht `GetFormattedDayLong` ändern (wird auch von der KI benutzt), sondern nur die Anzeige im Planer. Uhr-Tooltip („Tag des Jahres“) bekommt den Langtext.
 - **Briefing:** `EXT-013_PrimeTage_Briefing.md` (Zuschauerkurve, Aufgaben, Antwortformat).
 - Status: Fabian arbeitet Details mit ChatGPT aus, danach Umsetzung durch Claude nach Freigabe.
+
+## EXT-014 – Charakterlevel und Charakterfähigkeiten (Fabian + ChatGPT, 26.12.2026)
+Der Senderchef (Spielfigur) sammelt eigene Erfahrung durch Tätigkeiten (kaufen, einplanen, Werbeaufträge erfüllen, produzieren, Nachrichten, Geschenke für Betty, Sammy gewinnen) und lernt Fähigkeiten (z. B. schneller laufen, Feilschen, günstigere/schnellere Drehs, Charmeur, PR-Liebling, Gesicht des Senders, Fahrstuhl-VIP). Höchstlevel 30 (Vorschlag). Betrifft nur den Senderchef, nicht die Besetzung (dafür EXT-011).
+- **[V] Vorhanden im Spiel:** Betty mit Geschenken (`game.betty.bmx`, Geschenke im Supermarkt `game.screen.supermarket.presents.bmx`) und der Sammy-Preis (`game.award.*.bmx`). Daran kann später angeknüpft werden.
+- Vollständiges Konzept: `EXT-014-016_Level_Forschung_Briefing.md`.
+- Status: Konzeptidee, wird mit ChatGPT ausgearbeitet; keine Implementierungs- oder Balancingfreigabe.
+
+## EXT-015 – Senderlevel und Senderfähigkeiten (Fabian + ChatGPT, 26.12.2026)
+Der Sender sammelt eigene Erfahrung durch vollständige Ausstrahlungen (Basis + Quotenbonus), erfüllte Werbeverträge, Nachrichten und Sammys. Fähigkeiten: Beliebter Sender, Trendy, International bekannt, Nachrichtensender, Live-Spezialist, Werbegenie, Notfallplan. Höchstlevel 30 (Vorschlag).
+- **[V] Verwandt:** Die Produktionsfirmen haben schon ein Erfahrungs-/Levelsystem (20 Level, `game.production.productioncompany.base.bmx`), Vorbild für Speicherung und Anzeige.
+- Vollständiges Konzept: `EXT-014-016_Level_Forschung_Briefing.md`.
+- Status: Konzeptidee, keine Freigabe.
+
+## EXT-016 – Forschung und Innovation (Fabian + ChatGPT, 26.12.2026)
+Forschung im vorhandenen Archiv: Gebiet und Projekt wählen, täglichen Investitionsgrad festlegen, daraus Innovationspunkte (IP); Zufallsereignisse (Durchbruch/Rückschlag) bezogen auf das Gesamtziel. Forschungsinhalte noch offen; Ideenpool u. a. Sendetechnik, Produktion, Marktforschung, Pay-TV.
+- Vollständiges Konzept: `EXT-014-016_Level_Forschung_Briefing.md`.
+- Status: Konzeptidee, keine Freigabe.
+
+**Hinweis Claude zu EXT-014 bis 016 (für die spätere Ausarbeitung):** Alle drei bringen neue Daten in den Spielstand (Erfahrung, Level, Fähigkeiten, Forschungsfortschritt) und wirken stark auf das Balancing, auch zusammen mit Prime-Tagen (EXT-013), Pay-TV (EXT-004) und Kult (EXT-005). Fairness gegenüber der KI und alte Spielstände sind früh mitzudenken. Umsetzung frühestens nach der Stabilisierung und in kleinen Schritten.
