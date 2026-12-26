@@ -16,6 +16,21 @@ Bitte unterscheide klar:
 - **Kann** (spätere Ausbaustufen)
 - **Offene Fragen**, die Fabian entscheiden muss
 
+### Arbeitsteilung
+
+**Deine Aufgabe (ChatGPT, mit Fabian):** Spielregeln, Zahlen und Texte, also *was* passieren soll (Aufgaben in Abschnitt 5).
+
+**Claudes Aufgabe (danach, nach Fabians Freigabe), damit du dich darum nicht kümmern musst:**
+- **Kalender umstellen:** Spieljahr auf 24 Tage (6 pro Jahreszeit). Die Einstellung gibt es im Spiel schon. Claude prüft, was sich dadurch mit ändert (neue Filme pro Spieltag, Alterung von Programmen und Personen, Jahres-Ereignisse, Spielstände).
+- **Prime-Tage im Code festlegen:** welcher Spieltag welcher Prime-Tag bzw. stille Tag ist.
+- **Zuschauerberechnung einbauen:** deine Feiertagskurven und Genre-Faktoren in die bestehende Berechnung einfügen und dabei Grenzen einhalten (kein Wert über 100 %).
+- **Anzeige:** Primetime-Markierung im Programmplaner ab 8 Uhr, Name des Tages im Datumsfeld, Langtext im Tooltip der Uhr, Hilfetext, ggf. Ankündigung am Vortag.
+- **Texte einbauen:** deine deutschen und englischen Texte in die Sprachdateien des Spiels.
+- **KI anpassen:** deine KI-Regeln in das Verhalten der 3 Computer-Sender übersetzen.
+- **Prüfen:** Testläufe über viele Spieltage (Absturz-Stresstest), Zahlen im Spiel nachmessen, Ergebnis an Fabian berichten. Wo deine Zahlen im Spiel zu stark oder zu schwach wirken, schlägt Claude Fabian Anpassungen vor.
+
+Du musst also **keine technischen Details** klären und nichts zur Umsetzung schreiben. Wenn dir unklar ist, ob etwas technisch geht, schreib es einfach unter „Offene Fragen“. Claude beantwortet das dann.
+
 ## 2. Kurz zum Spiel
 
 - Wirtschaftssimulation: 4 Fernsehsender (1 Mensch, 3 KI) in einem Hochhaus, Start 1985.
