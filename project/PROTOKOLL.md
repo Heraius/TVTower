@@ -107,6 +107,10 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Genre im Profil springt: Ursache gefunden, **BUG-008** (Top-Genre-Berechnung vergleicht Anzahl mit Genre-Nummer). Genre-Erfahrung selbst bleibt korrekt.
 - Produktionsfirma: Fabian findet den Erfahrungsgrad ok; Claude stimmt zu (siehe Antwort).
 
+### 26.12.2026 – Stabilität, Prime-Tage
+- Fabian: **bisher kein Absturz mehr** registriert (Windows, Personal Edition mit allen Fixes).
+- Wunsch Prime-Tage/Feiertage → **EXT-013**. Befund: keine Feiertags-/Wochentagswirkung im Code; Spieljahr = 12 Tage (1 Tag = 1 Monat); Weihnachtsdeko nach PC-Datum (**OBS-003**).
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)

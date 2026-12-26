@@ -174,3 +174,21 @@ Problem (Fabian): Das Angebot an Darstellern, Moderatoren, Reportern, Regisseure
 
 ## EXT-012 – Ingame-Hilfe Produktion erweitern (Wunsch Fabian, 21.12.2026)
 Hilfe (F1/?) im Studio/Produktionsfenster soll erklären, was die Werte bewirken: Berufserfahrung, Genreerfahrung, Affinität, Bekanntheit, Kraft/Humor/Charisma/Aussehen (grün = hilft, rot = schadet, blass = egal), Sympathie, sowie Produktionsfirma (Level → Punkte und Qualität) und die Produktionsschwerpunkte. Grundlage: Erklärung vom 20.12.2026 (PROTOKOLL). Gleiches Vorgehen wie EXT-008 (Text in rooms_de/en). Status: aufgenommen, Textentwurf folgt.
+
+## EXT-013 – Prime-Tage / Feiertage (Wunsch Fabian, 26.12.2026)
+Besondere Tage, an denen mehr Menschen fernsehen und bestimmte Programme besonders gefragt sind. Gehört eng zu **EXT-006** (Anlass-Programme): Prime-Tage sind die Termine, Anlass-Programme der passende Inhalt.
+- **[V] Ist-Stand Code:**
+  - Keine Feiertags- oder Wochentags-Wirkung auf die Zuschauer. Das Zuschauerpotenzial hängt nur von **Uhrzeit** und **Wetter** ab (`GetPotentialAudienceModifier`, game.broadcast.base.bmx).
+  - **Ein Spieljahr hat nur 12 Tage** (3 Tage pro Jahreszeit, `_daysPerSeason = 3`, game.world.worldtime.bmx). **Ein Spieltag entspricht also einem Monat.** Einstellbar nur über die Entwickler-Konfiguration (`DEV_WORLD_DAYS_PER_SEASON`).
+  - Die Weihnachtsdeko (Bäume, Weihnachtsmann statt Terrorist) richtet sich nach dem **echten PC-Datum** (1.12.–14.1.), nicht nach dem Spieldatum (game.game.bmx, Zeile ~200) → siehe OBS-003.
+- **Kandidaten (Fabian + Claude), Zeitraum des Spiels ab 1985 beachten:**
+  - Weihnachten: Heiligabend, 1. und 2. Feiertag; Silvester; Neujahr
+  - Ostern: Karfreitag bis Ostermontag
+  - Christi Himmelfahrt, Pfingsten, 1. Mai
+  - Tag der Deutschen Einheit: **17. Juni bis 1990**, **3. Oktober ab 1990** (historisch korrekt)
+  - TV-Großereignisse statt Feiertag: Eurovision Song Contest (Mai), Fußball-WM/-EM (Sommer, im Wechsel), Olympische Spiele
+  - Regional/kleiner: Rosenmontag/Karneval, Muttertag, Valentinstag, Halloween (eher ab den 90ern), Nikolaus
+  - **„Stille Tage“** (Karfreitag, Totensonntag, Volkstrauertag): eher **gedämpft** – Komödie/Erotik/Show schwächer, Drama/Doku/Musik stärker. Spannend als Gegenstück zu den Prime-Tagen.
+- **Mögliche Wirkungen (Balancing, Entscheidung Fabian):** mehr Zuschauerpotenzial tagsüber; Genre-Vorlieben je Anlass (Familie/Märchen an Weihnachten, Silvester-Klassiker, Sport bei Großereignissen); evtl. höhere Werbepreise; Anlass-Programme (EXT-006) wirken stärker.
+- **Offene Grundsatzfrage:** Wie bilden wir Feiertage bei 1 Tag = 1 Monat ab? (a) ganzer Monatstag als Anlass (z. B. Dezember-Tag = Weihnachten, Silvester = dessen Abend), (b) mehr Tage pro Jahr (realistischer Kalender, aber Spieljahr deutlich länger), (c) nur bestimmte Stunden eines Tages.
+- Status: aufgenommen, Konzept mit Fabian/ChatGPT, keine Umsetzungsfreigabe.

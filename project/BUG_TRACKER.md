@@ -154,6 +154,10 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **Korrektur (klein):** zusätzlich die beste Anzahl merken und vergleichen. Wirkt auf die Besetzungs-Eignung → Balancing-relevant, Freigabe Fabian.
 - Nebenbefund [V]: Kommentar der Entwickler in `GainExperienceForProgramme`: Laien bekommen erst nach der 3. Produktion Erfahrung („Jonas Becker no job experience after producing a series“), als TODO markiert.
 
+### OBS-003 – Weihnachtsdeko nach PC-Datum statt Spieldatum (NEU 26.12.2026, Original)
+- **[V]** game.game.bmx (Zeile ~200): `isChristmasTime` wird beim Spielstart aus der **Systemzeit** gesetzt (1.12.–14.1.). Weihnachtsbäume im Haus und Weihnachtsmann-Figuren erscheinen also im echten Dezember, egal welcher Monat im Spiel ist.
+- Vermutlich Absicht (Gag zur echten Weihnachtszeit). Mit EXT-013 könnte man es an den Dezember im Spiel koppeln. Kein Fehler, kein Absturzrisiko.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.
