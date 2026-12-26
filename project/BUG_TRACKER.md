@@ -158,6 +158,14 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **[V]** game.game.bmx (Zeile ~200): `isChristmasTime` wird beim Spielstart aus der **Systemzeit** gesetzt (1.12.–14.1.). Weihnachtsbäume im Haus und Weihnachtsmann-Figuren erscheinen also im echten Dezember, egal welcher Monat im Spiel ist.
 - Vermutlich Absicht (Gag zur echten Weihnachtszeit). Mit EXT-013 könnte man es an den Dezember im Spiel koppeln. Kein Fehler, kein Absturzrisiko.
 
+### OBS-004 bis OBS-008 – Befunde aus der EXT-001-Analyse (NEU 26.12.2026, Original, Code gelesen)
+- **OBS-004 [V-CODE/V-DATA]:** `LoadV3TargetGroupAttractivityFromNode` (game.database.bmx ~2363) sucht nur die 7 Grundgruppen (+_male/_female). Die Schlüssel `men=`/`women=` werden ignoriert – betrifft 2.393 von 5.019 `targetgroupattractivity`-Einträgen. Balancing-relevant.
+- **OBS-005 [V-CODE]:** `createAggregatedMovieGenreDefinition` (game.broadcast.genredefinition.movie.bmx), Fall ≥4 Genres: Zielgruppen-Anteil des 4. Genres wird mit `all[2]` statt `all[3]` gerechnet. In den Daten ohne Wirkung (max. 2 Nebengenres).
+- **OBS-006 [V-CODE]:** `TScript.CalculateGenreCriteriaFit` (game.production.script.bmx ~1090): `speedGenre` wird mit dem bereits normierten `reviewGenre` normiert → Summe ≠ 1, „Genre-Passung des Drehbuchs“ (bis 25 % des Produktionswerts) verzerrt.
+- **OBS-007 [H aus Code]:** Mischgenre mit einem Genre ohne Definition (z. B. 401 NewsSpecial) → `all[i]` = Null → Absturzgefahr. Heute nicht erreichbar, relevant für EXT-001-Planer.
+- **OBS-008 [V-CODE]:** `GetQualityOverTimeEffectMod` wird berechnet, die Anwendung in `TAudienceAttraction.Recalculate` ist auskommentiert → kein Qualitätsverlauf über mehrere Blöcke.
+- Alle: kein Absturz im heutigen Spiel, Korrektur = Balancing → Entscheidung Fabian.
+
 ## Nächste Prüfschritte
 1. ~~Stresstest-Modus bauen~~ erledigt.
 2. BUG-001c: Ladevorgang auf Thread-Lücke prüfen (KI-Threads vor dem Laden sicher anhalten), Grafikaufrufe aus KI-Threads suchen.

@@ -4,6 +4,7 @@ Ideen und Erweiterungen. Umsetzung erst nach Freigabe durch Fabian und nach Absc
 
 ## EXT-001 – Drehbuchautorenbüro
 Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfreigabe.
+- **26.12.2026:** Konzeptarbeit Fabian/ChatGPT läuft (Drehbuchplaner über den vorhandenen Autor in der Drehbuchagentur). Handout-Runde 1: `EXT-001/EXT-001_Handout-01_Quellcodefragen_Drehbuchplaner.md` → Antwort `EXT-001/EXT-001_Handout-01_Antwort_Claude.md`.
 
 ## EXT-002 – Animiertes Fernsehpublikum (Sofa unten rechts)
 **Wunsch (Fabian, 15.12.2026):** wie im Original Mad TV leicht animierte Zuschauer, z. B. Popcorn essen, Kopf/Beine wackeln, bei langweiligen oder späten Sendungen einschlafen, dabei fällt die (Bier-)Dose aus der Hand; Mama strickt, Opa schläft ein.
@@ -235,5 +236,6 @@ Per Einstellung zwischen den fiktiven Namen (Standard) und echten Namen für Fil
   3. Versteckter Schalter, z. B. eine Zeile in einer Konfigurationsdatei ohne Menüeintrag: `fiktiv` (Standard) oder `original`. Fehlt die private Datei, bleibt alles fiktiv.
   4. Wechsel wirkt beim Spielstart bzw. beim Laden eines Spielstands; Namen werden dafür auch nach dem Laden eines Spielstands neu angewendet [H: Titel stehen auch im Spielstand, muss geprüft werden].
 - **Rechtliches (keine Rechtsberatung):** Heikel ist die **Weitergabe** echter Namen und Marken, nicht die private Nutzung. Der Mechanismus selbst enthält keine echten Namen; die private Datei bleibt lokal. Das TVTower-Team liefert `lang_original` allerdings selbst mit aus.
+- **[V-DATA] Nachtrag 26.12.2026:** Die aktuelle Datenbank enthält bei vielen Programmen bereits ein Feld `<title_original>` mit dem echten Titel (mehrsprachig). Damit ließe sich der Schalter für Titel teilweise **ohne** private Datei umsetzen; Personen und Werbung bräuchten weiterhin eine eigene Lösung. Umfang noch nicht ausgezählt.
 - Kein Balancing, keine Spielwerte. Aufwand mittel.
 - Status: aufgenommen, Umsetzung nach Freigabe.

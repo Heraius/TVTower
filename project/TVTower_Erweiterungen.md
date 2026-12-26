@@ -424,6 +424,7 @@ Per Einstellung zwischen den fiktiven Namen (Standard) und echten Namen für Fil
   3. Versteckter Schalter, z. B. eine Zeile in einer Konfigurationsdatei ohne Menüeintrag: `fiktiv` (Standard) oder `original`. Fehlt die private Datei, bleibt alles fiktiv.
   4. Wechsel wirkt beim Spielstart bzw. beim Laden eines Spielstands; Namen werden dafür auch nach dem Laden eines Spielstands neu angewendet [H: Titel stehen auch im Spielstand, muss geprüft werden].
 - **Rechtliches (keine Rechtsberatung):** Heikel ist die **Weitergabe** echter Namen und Marken, nicht die private Nutzung. Der Mechanismus selbst enthält keine echten Namen; die private Datei bleibt lokal. Das TVTower-Team liefert `lang_original` allerdings selbst mit aus.
+- **[V-DATA] Nachtrag 26.12.2026:** Die aktuelle Datenbank enthält bei vielen Programmen bereits ein Feld `<title_original>` mit dem echten Titel (mehrsprachig). Damit ließe sich der Schalter für Titel teilweise **ohne** private Datei umsetzen; Personen und Werbung bräuchten weiterhin eine eigene Lösung. Umfang noch nicht ausgezählt.
 - Kein Balancing, keine Spielwerte. Aufwand mittel.
 - Status: aufgenommen, Umsetzung nach Freigabe.
 

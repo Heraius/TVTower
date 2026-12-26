@@ -117,6 +117,11 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Fabian bringt eine Ideensammlung aus der Arbeit mit ChatGPT: **EXT-014** Charakterlevel, **EXT-015** Senderlevel, **EXT-016** Forschung im Archiv. Nur dokumentiert (Datei `EXT-014-016_Level_Forschung_Briefing.md`, Einträge im FEATURE_BACKLOG). Nummern waren frei. Keine Code-Änderung, keine Freigabe.
 - Wunsch versteckter Schalter fiktive/echte Namen → **EXT-017**. Befund: Original hat eine Namens-Ebene (`lang`) und einen ungenutzten Ordner `lang_original`; Fabians Datenbank mit echten Namen eignet sich als Quelle für eine automatisch erzeugte private Namensdatei.
 
+### 26.12.2026 abends – EXT-001 Fragen-Handout 01 beantwortet
+- Neue Arbeitsweise (Fragen-Handouts ChatGPT ↔ Claude) in CLAUDE.md vermerkt; Ablage `project/EXT-001/`.
+- Antwort-Handout zu allen Fragen A1–A6, B1–B3 aus Code und Daten (keine Änderungen). Wichtigste Befunde: `potential` wird genutzt; `outcome` nicht im Datenblatt; „optionale“ Rollen sind nur beim Erzeugen zufällig; `slope` nicht linear; zwei verschiedene Drehzeit-Formeln; Qualitätsverlauf über Blöcke abgeschaltet.
+- Neue Befunde OBS-004 bis OBS-008 im BUG_TRACKER. Nachtrag EXT-017: `title_original` in der Datenbank.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)

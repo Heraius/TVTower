@@ -21,6 +21,11 @@ Verbindliche Arbeitsregeln für Claude. Vollständige Vision: `PROJECT_MASTER.md
 12. **Hauptziel:** keine Abstürze im Late Game, **insbesondere bei Studio-Eigenproduktionen** (Filme, Serien, Live, Besetzung). Erweiterungen erst danach.
 11. **Kein Balancing-Eingriff ohne Freigabe.** Änderungen an Quote, Preisen, Qualität usw. sind Spielgestaltung und werden von Fabian entschieden.
 
+## Arbeitsweise mit ChatGPT: Fragen-Handouts (Vorgabe Fabian, 26.12.2026)
+- ChatGPT entwickelt mit Fabian Spielmechanik und Gestaltung. Bei Fragen zu vorhandenen Formeln, Daten, Grenzen oder Wechselwirkungen schreibt ChatGPT ein **Fragen-Handout**; Fabian gibt es Claude.
+- Claude beantwortet es **aus dem tatsächlichen Code/Daten** (Kennzeichnung [V-CODE]/[V-DATA]/[V-TEST]/[H]/[N]/[O]) in einem **Rückgabe-Handout** für ChatGPT. Keine Code-, Daten-, Grafik- oder Balancing-Änderungen in dieser Phase.
+- Ablage je Erweiterung: `project/EXT-xxx/` (Anfrage + Antwort). Programmiert wird erst nach Fabians ausdrücklicher Freigabe.
+
 ## Lizenz (geprüft)
 Eingeschränkte zLib/libpng-Lizenz (`LICENCE.txt`):
 - Ändern und Weitergeben erlaubt.
