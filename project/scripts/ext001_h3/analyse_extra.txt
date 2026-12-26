@@ -1,0 +1,31 @@
+| Reichweite | Uhrzeit | Programm | Spots | zugeordnete Prämie je Spot (Median) | Mittel |
+| Stufe 1–2 | Nacht 0–5 | Eigenprod. | 29 | 11.000 | 14.957 |
+| Stufe 1–2 | Nacht 0–5 | gekauft | 791 | 15.000 | 17.890 |
+| Stufe 1–2 | Prime 19–23 | Eigenprod. | 65 | 46.000 | 60.938 |
+| Stufe 1–2 | Prime 19–23 | gekauft | 656 | 38.000 | 48.848 |
+| Stufe 1–2 | Tag 6–18 | Eigenprod. | 26 | 29.000 | 29.365 |
+| Stufe 1–2 | Tag 6–18 | gekauft | 1867 | 21.000 | 26.403 |
+| Stufe 3–4 | Nacht 0–5 | Eigenprod. | 27 | 75.000 | 100.593 |
+| Stufe 3–4 | Nacht 0–5 | gekauft | 979 | 80.000 | 103.091 |
+| Stufe 3–4 | Prime 19–23 | Eigenprod. | 96 | 365.000 | 348.542 |
+| Stufe 3–4 | Prime 19–23 | gekauft | 763 | 250.000 | 287.299 |
+| Stufe 3–4 | Tag 6–18 | Eigenprod. | 70 | 145.000 | 169.943 |
+| Stufe 3–4 | Tag 6–18 | gekauft | 2174 | 130.000 | 148.993 |
+| Stufe 5+ | Nacht 0–5 | Eigenprod. | 70 | 235.000 | 298.000 |
+| Stufe 5+ | Nacht 0–5 | gekauft | 837 | 270.000 | 312.808 |
+| Stufe 5+ | Prime 19–23 | Eigenprod. | 162 | 775.000 | 841.975 |
+| Stufe 5+ | Prime 19–23 | gekauft | 598 | 800.000 | 855.844 |
+| Stufe 5+ | Tag 6–18 | Eigenprod. | 131 | 390.000 | 438.130 |
+| Stufe 5+ | Tag 6–18 | gekauft | 1883 | 390.000 | 442.430 |
+
+Ausstrahlungen je Eigenproduktion bis Laufende: {1: 56, 2: 63, 3: 2, 4: 8, 5: 2, 6: 23}
+Amortisation nur durch zugeordnete Werbeprämie (Variante B, ohne Gemeinkosten):
+- 1. Ausstrahlung: 73 Produktionen; Beispiel Lauf econ_sync_s1 Lizenz 82127: Kosten 127.249, zugeordnet 3.059.000, Ausstrahlungen 6
+- 2. Ausstrahlung: 34 Produktionen; Beispiel Lauf econ_sync_s1 Lizenz 93562: Kosten 179.250, zugeordnet 3.290.000, Ausstrahlungen 9
+- 3. Ausstrahlung: 10 Produktionen; Beispiel Lauf econ_sync_s1 Lizenz 49300: Kosten 107.700, zugeordnet 1.494.000, Ausstrahlungen 5
+- 4. Ausstrahlung: 8 Produktionen; Beispiel Lauf econ_sync_s1 Lizenz 43430: Kosten 114.800, zugeordnet 1.817.000, Ausstrahlungen 8
+- 5. Ausstrahlung: 1 Produktionen; Beispiel Lauf econ_sync_s2 Lizenz 53042: Kosten 162.500, zugeordnet 1.532.000, Ausstrahlungen 9
+- >5.: 2 Produktionen; Beispiel Lauf econ_sync_s2 Lizenz 44322: Kosten 112.150, zugeordnet 225.000, Ausstrahlungen 10
+- nie (bis Laufende): 26 Produktionen; Beispiel Lauf econ_sync_s1 Lizenz 43400: Kosten 127.750, zugeordnet 36.000, Ausstrahlungen 2
+
+Mit Opportunitätsabzug (Median-Prämie gekaufter Programme im selben Sendeplatz): Mehrerlös ≥ Kosten bei 21 von 154 Eigenproduktionen; Mehrerlös Median 126.500, Kosten Median 584.200, Rohzuordnung Median 1.022.500

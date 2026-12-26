@@ -257,6 +257,7 @@ Type TStressTest
 					lastDayMillis = MilliSecs()
 
 					If day - startDay >= targetDays
+						LogEconomyLicences()
 						Log("finished", "target of " + targetDays + " days reached")
 						phase = PHASE_FINISHED
 						TApp.ExitApp = True
@@ -313,6 +314,26 @@ Type TStressTest
 		EventManager.registerListenerFunction(GameEventKeys.Broadcast_Advertisement_BeginBroadcasting, onEconomyAdSpot)
 		EventManager.registerListenerFunction(GameEventKeys.Production_Finalize, onEconomyProduction)
 		EventManager.registerListenerFunction(GameEventKeys.Broadcast_Programme_FinishBroadcasting, onEconomyBroadcast)
+	End Function
+
+
+	'all licences of all players at the end of the run
+	Function LogEconomyLicences()
+		If Not economy Then Return
+		Local s:TStream = OpenEconomyCSV("stresstest_licences.csv", "day;player;receivers;licenceID;title;genre;blocks;isCustomProduction;isEpisode;subLicences;timesBroadcasted;broadcastLimit;qualityRaw;quality;topicality;maxTopicality;price;sellPrice;tradeable")
+		If Not s Then Return
+		For Local playerID:Int = 1 To 4
+			Local pc:TPlayerProgrammeCollection = GetPlayerProgrammeCollection(playerID)
+			If Not pc Then Continue
+			For Local l:TProgrammeLicence = EachIn pc.GetProgrammeLicences()
+				Local line:String = GetWorldTime().GetDay() + ";" + playerID + ";" + GetStationMap(playerID).GetReceivers() + ";"
+				line :+ l.GetID() + ";" + CSVText(l.GetTitle()) + ";" + l.GetGenre() + ";" + l.GetBlocks() + ";" + l.IsCustomProduction() + ";" + l.IsEpisode() + ";" + l.GetSubLicenceCount() + ";"
+				line :+ l.GetTimesBroadcasted(playerID) + ";" + l.GetBroadcastLimit() + ";" + l.GetQualityRaw() + ";" + l.GetQuality() + ";" + l.GetTopicality() + ";" + l.GetMaxTopicality() + ";"
+				line :+ l.GetPrice(playerID) + ";" + l.GetSellPrice(playerID) + ";" + l.IsTradeable()
+				s.WriteLine(line)
+			Next
+		Next
+		s.Close()
 	End Function
 
 
@@ -435,7 +456,7 @@ Type TStressTest
 		Local programme:TProgramme = TProgramme(triggerEvent.GetSender())
 		If Not programme Or Not programme.licence Or programme.owner <= 0 Then Return False
 		If Not broadcastStream
-			broadcastStream = OpenEconomyCSV("stresstest_broadcasts.csv", "day;hour;player;receivers;licenceID;title;genre;blocks;isCustomProduction;timesBroadcasted;broadcastLimit;quality;topicality;audience;quotePercent;wholeMarketPercent;outcomeTV")
+			broadcastStream = OpenEconomyCSV("stresstest_broadcasts.csv", "day;hour;player;receivers;licenceID;title;genre;blocks;isCustomProduction;timesBroadcasted;broadcastLimit;quality;qualityRaw;topicality;maxTopicality;sellPrice;audience;quotePercent;wholeMarketPercent;outcomeTV")
 			If Not broadcastStream Then Return False
 		EndIf
 
@@ -446,7 +467,7 @@ Type TStressTest
 
 		Local line:String = data.GetInt("day") + ";" + data.GetInt("hour") + ";" + owner + ";" + GetStationMap(owner).GetReceivers() + ";"
 		line :+ licence.GetID() + ";" + CSVText(licence.GetTitle()) + ";" + licence.GetGenre() + ";" + licence.GetBlocks() + ";" + licence.IsCustomProduction() + ";"
-		line :+ licence.GetTimesBroadcasted(owner) + ";" + licence.GetBroadcastLimit() + ";" + licence.GetQuality() + ";" + licence.GetTopicality() + ";"
+		line :+ licence.GetTimesBroadcasted(owner) + ";" + licence.GetBroadcastLimit() + ";" + licence.GetQuality() + ";" + licence.GetQualityRaw() + ";" + licence.GetTopicality() + ";" + licence.GetMaxTopicality() + ";" + licence.GetSellPrice(owner) + ";"
 		If audienceResult And audienceResult.Audience
 			line :+ Int(audienceResult.Audience.GetTotalSum()) + ";" + audienceResult.GetAudienceQuotePercentage() + ";" + audienceResult.GetWholeMarketAudienceQuotePercentage() + ";"
 		Else

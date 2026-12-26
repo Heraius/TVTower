@@ -131,6 +131,9 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Handout 03 (umfassende Wirtschaftsanalyse) abgelegt in `project/EXT-001/`. Bearbeitung: Code-Analyse plus **echte Messläufe**.
 - Messwerkzeug: Stresstest-Modus um Schalter `-stresstest-economy` erweitert (`source/game.stresstest.bmx`). Schreibt tägliche Finanzen je Sender, Werbeverträge, jeden Werbespot mit vorausgehendem Programm, Eigenproduktionen und Ausstrahlungen in `logfiles/stresstest_*.csv`. **Nur Messung, keine Spielregel geändert**; ohne Schalter inaktiv.
 - Wunsch Fabian: **Drehbuch-Import** (auch in neuer Partie, Preis 10.000 als Scherz, aber echter Import). Vorschlag im FEATURE_BACKLOG unter EXT-001. Wichtiger Befund dazu: Drehbücher werden zum vollen Preis zurückgekauft → Import-Preis = Rückkaufpreis, sonst Geldtrick.
+- **Messläufe:** 2 Läufe (Seeds 1/2), je 60 Spieltage, 4 KI-Sender, KI synchron, Schwierigkeit Normal – **beide ohne Absturz** (je ≈ 87 min). Auswertung mit Skripten in `project/scripts/ext001_h3/`.
+- **Antwort Handout 03:** `EXT-001_Handout-03_Antwort_Claude.md`, `EXT-001_Wirtschaftsformeln.md`, `EXT-001_Wirtschaftskennzahlen.csv` + 3 Begleit-CSV. Kernbefunde: Werbung ≈ 96–99 % der Einnahmen; Late Game Geldüberfluss (KI-Sender 11,8–23,6 Mio. nach 5 Jahren, kein Bankrott); Werbegeld hängt am Sendeplatz, nicht am Programm (Treppenfunktion); Eigenproduktionen: roh 128/154 „amortisiert“, mit Sendeplatz-Vergleich nur 21/154; Zuordnung Variante B exakt (Kontrollgleichung stimmt); Firmenerfahrung und Schwerpunkte größte Kostentreiber.
+- Neue Befunde **OBS-009** (Drehbuch-Rückkauf zum vollen Preis), **OBS-010** (Sponsoring immer 0), **OBS-011** (Lizenzwert-Rechenrest offen).
 
 ---
 

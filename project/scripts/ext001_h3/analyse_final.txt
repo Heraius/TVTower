@@ -1,0 +1,140 @@
+Läufe: ['econ_sync_s1', 'econ_sync_s2']
+Finanzzeilen 480 Verträge 3946 Spots 11374 Produktionen 289 Ausstrahlungen 6766 Lizenzen Ende 1013
+
+## F3-01 Phasen (Median je Sender-Tag; Startttag ausgenommen)
+| Kennzahl | 1 früh (Stufe 1, <2,5 Mio.) | 2 mittel (Stufe 2–3, 2,5–12,5 Mio.) | 3 spät (Stufe ≥4, ≥12,5 Mio.) | 4 angeschlagen (Konto im Minus) |
+|---|---|---|---|---|
+| Sender-Tage (n) | 81 | 155 | 236 | 10 |
+| money (Median) | 407.959 | 1.337.425 | 9.204.004 | 1.411.610 |
+| credit (Median) | 259.000 | 186.812 | 417.792 | 393.760 |
+| receivers (Median) | 1.733.035 | 5.778.675 | 28.900.751 | 6.605.627 |
+| income_ads (Mittel/Tag) | 437.377 | 1.965.974 | 9.626.487 | 4.391.550 |
+| income_callerRevenue (Mittel/Tag) | 0 | 0 | 0 | 0 |
+| income_sponsorshipRevenue (Mittel/Tag) | 0 | 0 | 0 | 0 |
+| income_programmeLicences (Mittel/Tag) | 5.926 | 19.176 | 33.124 | 14.200 |
+| income_scripts (Mittel/Tag) | 0 | 0 | 0 | 0 |
+| income_stations (Mittel/Tag) | 0 | 0 | -6.483 | 0 |
+| income_misc (Mittel/Tag) | 2.099 | 2.645 | 1.970 | 0 |
+| income_grantedBenefits (Mittel/Tag) | 6.173 | 42.097 | 44.492 | 50.000 |
+| income_balanceInterest (Mittel/Tag) | 2.823 | 8.054 | 46.819 | 0 |
+| income_creditTaken (Mittel/Tag) | 7.519 | 200.064 | 797.672 | 467.327 |
+| expense_programmeLicences (Mittel/Tag) | 114.753 | 433.597 | 1.304.678 | 118.900 |
+| expense_stations (Mittel/Tag) | 91.049 | 433.581 | 2.091.441 | 120.500 |
+| expense_scripts (Mittel/Tag) | 3.344 | 7.016 | 14.380 | 4.700 |
+| expense_productionstuff (Mittel/Tag) | 22.547 | 33.288 | 290.890 | 158.134 |
+| expense_penalty (Mittel/Tag) | 5.815 | 29.887 | 138.390 | 285.500 |
+| expense_rent (Mittel/Tag) | 0 | 0 | 0 | 0 |
+| expense_news (Mittel/Tag) | 55.836 | 160.123 | 698.879 | 226.470 |
+| expense_newsagencies (Mittel/Tag) | 26.173 | 59.032 | 182.606 | 79.000 |
+| expense_stationfees (Mittel/Tag) | 42.432 | 669.485 | 4.509.631 | 1.661.375 |
+| expense_misc (Mittel/Tag) | 3.086 | 6.000 | 8.771 | 0 |
+| expense_creditInterest (Mittel/Tag) | 17.042 | 19.669 | 69.431 | 33.955 |
+| expense_drawingCreditInterest (Mittel/Tag) | 71 | 726 | 941 | 34.027 |
+| expense_creditRepayed (Mittel/Tag) | 53.442 | 182.979 | 781.387 | 346.752 |
+| operativer Saldo/Tag (Mittel; ohne Kreditaufnahme/-tilgung) | 72.248 | 185.542 | 436.373 | 1.733.190 |
+
+## Verlauf je Sender (alle 12 Tage = 1 Spieljahr)
+('econ_sync_s1', '1') T0: Geld 345.500, Kredit 490.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 953.309, Kredit 181.962, Empf. 2.9 Mio., Eigenprod. 4 | T24: Geld 2.200.606, Kredit 630.000, Empf. 8.6 Mio., Eigenprod. 7 | T36: Geld 8.479.940, Kredit 449.741, Empf. 21.4 Mio., Eigenprod. 11 | T48: Geld 9.040.282, Kredit 466.617, Empf. 36.0 Mio., Eigenprod. 13 | T59: Geld 23.638.383, Kredit 272.732, Empf. 59.9 Mio., Eigenprod. 18
+('econ_sync_s1', '2') T0: Geld 448.125, Kredit 470.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 486.295, Kredit 642.250, Empf. 3.3 Mio., Eigenprod. 8 | T24: Geld 3.238.920, Kredit 0, Empf. 8.0 Mio., Eigenprod. 8 | T36: Geld 4.366.217, Kredit 0, Empf. 16.2 Mio., Eigenprod. 9 | T48: Geld 12.561.171, Kredit 787.784, Empf. 32.6 Mio., Eigenprod. 13 | T59: Geld 17.610.628, Kredit 1.835.088, Empf. 59.1 Mio., Eigenprod. 19
+('econ_sync_s1', '3') T0: Geld 359.675, Kredit 480.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 687.195, Kredit 298.290, Empf. 3.2 Mio., Eigenprod. 1 | T24: Geld 1.510.614, Kredit 369.556, Empf. 7.7 Mio., Eigenprod. 8 | T36: Geld 6.647.202, Kredit 412.877, Empf. 17.1 Mio., Eigenprod. 22 | T48: Geld 8.837.221, Kredit 0, Empf. 27.1 Mio., Eigenprod. 26 | T59: Geld 11.836.372, Kredit 687.932, Empf. 47.3 Mio., Eigenprod. 31
+('econ_sync_s1', '4') T0: Geld 375.100, Kredit 490.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 517.093, Kredit 0, Empf. 2.8 Mio., Eigenprod. 2 | T24: Geld 1.395.769, Kredit 0, Empf. 7.5 Mio., Eigenprod. 2 | T36: Geld 7.529.882, Kredit 524.288, Empf. 15.1 Mio., Eigenprod. 5 | T48: Geld 9.279.811, Kredit 0, Empf. 29.5 Mio., Eigenprod. 13 | T59: Geld 18.297.089, Kredit 1.835.088, Empf. 50.2 Mio., Eigenprod. 22
+('econ_sync_s2', '1') T0: Geld 384.850, Kredit 490.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 1.305.122, Kredit 382.800, Empf. 3.6 Mio., Eigenprod. 1 | T24: Geld 3.823.989, Kredit 0, Empf. 13.4 Mio., Eigenprod. 1 | T36: Geld 7.309.160, Kredit 265.752, Empf. 24.1 Mio., Eigenprod. 8 | T48: Geld 15.850.601, Kredit 0, Empf. 37.7 Mio., Eigenprod. 11 | T59: Geld 20.986.253, Kredit 1.415.578, Empf. 65.2 Mio., Eigenprod. 13
+('econ_sync_s2', '2') T0: Geld 399.650, Kredit 470.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 689.398, Kredit 0, Empf. 2.4 Mio., Eigenprod. 5 | T24: Geld 2.023.017, Kredit 149.763, Empf. 6.5 Mio., Eigenprod. 8 | T36: Geld 5.111.003, Kredit 0, Empf. 16.1 Mio., Eigenprod. 11 | T48: Geld 11.216.759, Kredit 1.916.329, Empf. 26.2 Mio., Eigenprod. 17 | T59: Geld 13.265.597, Kredit 0, Empf. 36.2 Mio., Eigenprod. 24
+('econ_sync_s2', '3') T0: Geld 33.850, Kredit 480.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 474.714, Kredit 94.428, Empf. 1.8 Mio., Eigenprod. 7 | T24: Geld 1.067.627, Kredit 553.320, Empf. 6.1 Mio., Eigenprod. 7 | T36: Geld 5.562.697, Kredit 0, Empf. 16.4 Mio., Eigenprod. 7 | T48: Geld 9.178.397, Kredit 3.229.410, Empf. 36.1 Mio., Eigenprod. 7 | T59: Geld 16.897.623, Kredit 565.162, Empf. 59.0 Mio., Eigenprod. 10
+('econ_sync_s2', '4') T0: Geld 313.250, Kredit 470.000, Empf. 1.3 Mio., Eigenprod. 0 | T12: Geld 498.682, Kredit 0, Empf. 2.6 Mio., Eigenprod. 6 | T24: Geld 1.169.431, Kredit 481.472, Empf. 6.6 Mio., Eigenprod. 8 | T36: Geld 4.787.130, Kredit 1.246.249, Empf. 18.1 Mio., Eigenprod. 9 | T48: Geld 13.795.521, Kredit 2.395.411, Empf. 33.7 Mio., Eigenprod. 4 | T59: Geld 20.494.617, Kredit 0, Empf. 57.3 Mio., Eigenprod. 4
+
+## F3-03 Werbeverträge (gemessen)
+| Reichweitenstufe | Verträge | davon gescheitert | Prämie/Vertrag Median | P10–P90 | Spots Median | Prämie je Spot Median | Prämie je 1000 Mindestzuschauer je Spot | Mindestzuschauer Median | Strafe Median (gescheitert, gezahlt) |
+| 1 | 742 | 11 (1 %) | 42.000 | 19.000–102.000 | 3.0 | 18.000 | 1210.5 | 14.000 | 45.000 |
+| 2 | 478 | 12 (3 %) | 105.000 | 42.500–260.000 | 3.0 | 40.000 | 1116.1 | 30.000 | 31.000 |
+| 3 | 803 | 12 (1 %) | 255.000 | 100.000–640.000 | 3.0 | 95.000 | 1066.7 | 60.000 | 71.500 |
+| 4 | 640 | 9 (1 %) | 560.000 | 230.000–1.320.000 | 3.0 | 220.000 | 931.0 | 170.000 | 600.000 |
+| 5 | 679 | 9 (1 %) | 925.000 | 380.000–2.200.000 | 3.0 | 350.000 | 877.8 | 310.000 | 1.300.000 |
+| 6 | 442 | 6 (1 %) | 1.390.000 | 545.000–2.932.500 | 3.0 | 512.500 | 765.3 | 475.000 | 1.700.000 |
+| 7 | 162 | 0 (0 %) | 1.762.500 | 775.500–4.380.000 | 3.0 | 700.000 | 676.7 | 750.000 | – |
+
+## Spots
+Spots gesamt 11374 erfolgreich(1) 11360 gescheitert(2) 14 ohne erkennbares Programm 0
+Kontrollgleichung: ausgezahlt 2.614.129.500 · zugeordnet 2.614.129.500 · nicht zuordenbar (keine Spotdaten, z. B. vor Messbeginn) 0
+
+## Eigenproduktionen (Spieler 1–4)
+Spieler-Produktionen 154  Firmen-Produktionen für den Markt 135
+| Einzel 1 Bl. Genre 3 | n=1 | Drehbuch 24.500 | Gagen 55.000 | Produktion 35.250 | gesamt 82.250 | Std. 9.0 | Qualität 0.38 | Lizenzwert bei Fertigstellung 120.000 |
+| Einzel 2 Bl. Genre 12 | n=1 | Drehbuch 11.100 | Gagen 382.500 | Produktion 327.660 | gesamt 631.690 | Std. 28.0 | Qualität 0.52 | Lizenzwert bei Fertigstellung 575.000 |
+| Einzel 2 Bl. Genre 2 | n=2 | Drehbuch 10.850 | Gagen 373.500 | Produktion 528.180 | gesamt 835.430 | Std. 47.0 | Qualität 0.43 | Lizenzwert bei Fertigstellung 690.000 |
+| Einzel 2 Bl. Genre 301 | n=1 | Drehbuch 8.500 | Gagen 65.000 | Produktion 60.000 | gesamt 117.000 | Std. 9.0 | Qualität 0.32 | Lizenzwert bei Fertigstellung 160.000 |
+| Einzel 2 Bl. Genre 7 | n=1 | Drehbuch 7.800 | Gagen 271.000 | Produktion 649.550 | gesamt 863.850 | Std. 50.0 | Qualität 0.56 | Lizenzwert bei Fertigstellung 1.200.000 |
+| Einzel 3 Bl. Genre 1 | n=1 | Drehbuch 21.800 | Gagen 113.000 | Produktion 445.829 | gesamt 508.629 | Std. 35.0 | Qualität 0.27 | Lizenzwert bei Fertigstellung 210.000 |
+| Einzel 3 Bl. Genre 16 | n=2 | Drehbuch 56.400 | Gagen 217.000 | Produktion 174.619 | gesamt 319.039 | Std. 20.0 | Qualität 0.44 | Lizenzwert bei Fertigstellung 765.000 |
+| Einzel 3 Bl. Genre 18 | n=1 | Drehbuch 11.200 | Gagen 78.500 | Produktion 80.049 | gesamt 116.049 | Std. 16.0 | Qualität 0.27 | Lizenzwert bei Fertigstellung 170.000 |
+| Einzel 4 Bl. Genre 1 | n=1 | Drehbuch 16.400 | Gagen 440.000 | Produktion 1.101.089 | gesamt 1.444.349 | Std. 64.0 | Qualität 0.41 | Lizenzwert bei Fertigstellung 1.300.000 |
+| Einzel live 1 Bl. Genre 101 | n=2 | Drehbuch 70.450 | Gagen 72.000 | Produktion 82.600 | gesamt 152.350 | Std. 0.0 | Qualität 0.04 | Lizenzwert bei Fertigstellung 39.000 |
+| Einzel live 1 Bl. Genre 104 | n=1 | Drehbuch 74.200 | Gagen 22.500 | Produktion 361.350 | gesamt 370.050 | Std. 0.0 | Qualität 0.06 | Lizenzwert bei Fertigstellung 39.000 |
+| Einzel live 1 Bl. Genre 201 | n=6 | Drehbuch 68.000 | Gagen 136.750 | Produktion 506.975 | gesamt 625.550 | Std. 0.0 | Qualität 0.05 | Lizenzwert bei Fertigstellung 48.000 |
+| Einzel live 1 Bl. Genre 204 | n=24 | Drehbuch 370.200 | Gagen 67.625 | Produktion 470.325 | gesamt 612.425 | Std. 0.0 | Qualität 0.05 | Lizenzwert bei Fertigstellung 57.500 |
+| Einzel live 1 Bl. Genre 300 | n=27 | Drehbuch 85.600 | Gagen 64.500 | Produktion 434.900 | gesamt 501.750 | Std. 0.0 | Qualität 0.06 | Lizenzwert bei Fertigstellung 41.000 |
+| Einzel live 1 Bl. Genre 301 | n=6 | Drehbuch 84.500 | Gagen 186.000 | Produktion 621.000 | gesamt 810.675 | Std. 0.0 | Qualität 0.06 | Lizenzwert bei Fertigstellung 77.500 |
+| Einzel live 2 Bl. Genre 104 | n=1 | Drehbuch 13.100 | Gagen 68.000 | Produktion 58.000 | gesamt 114.000 | Std. 1.0 | Qualität 0.04 | Lizenzwert bei Fertigstellung 28.000 |
+| Einzel live 3 Bl. Genre 104 | n=1 | Drehbuch 15.200 | Gagen 84.500 | Produktion 80.049 | gesamt 122.049 | Std. 2.0 | Qualität 0.03 | Lizenzwert bei Fertigstellung 36.000 |
+| Episode 1 Bl. Genre 100 | n=9 | Drehbuch 136.400 | Gagen 142.750 | Produktion 606.700 | gesamt 749.700 | Std. 18.0 | Qualität 0.44 | Lizenzwert bei Fertigstellung 350.000 |
+| Episode 1 Bl. Genre 2 | n=5 | Drehbuch 75.800 | Gagen 284.000 | Produktion 411.350 | gesamt 647.350 | Std. 36.0 | Qualität 0.68 | Lizenzwert bei Fertigstellung 1.400.000 |
+| Episode 1 Bl. Genre 6 | n=43 | Drehbuch 43.400 | Gagen 90.000 | Produktion 257.750 | gesamt 337.300 | Std. 35.0 | Qualität 0.71 | Lizenzwert bei Fertigstellung 170.000 |
+| Episode 2 Bl. Genre 6 | n=18 | Drehbuch 46.300 | Gagen 187.500 | Produktion 343.145 | gesamt 532.260 | Std. 34.5 | Qualität 0.68 | Lizenzwert bei Fertigstellung 250.000 |
+| Markt (Firmen, Besitzer −1) | n=135 | Drehbuch 147.300 | Gagen 266.000 | Produktion 158.010 | gesamt 372.000 | Std. 18.0 | Qualität 0.39 | Lizenzwert bei Fertigstellung 300.000 |
+
+## Eigenproduktionen: Ausstrahlungen und zugeordnete Werbeerlöse (Methode B)
+| Lauf | Sender | Titel | Bl. | Episode | Kosten inkl. Drehbuch | Ausstrahlungen | zugeordnete Werbeprämie | Verkaufswert zuletzt | Ø Zuschauer |
+| econ_sync_s2 | 2 | Architektur | 1 | 1 | 134.700 | 11 | 2.106.000 | 3.000 | 230.574 |
+| econ_sync_s1 | 4 | Der sprechende Baum | 1 | 0 | 106.750 | 10 | 1.290.000 | 13.000 | 131.340 |
+| econ_sync_s1 | 3 | Äquatorialguinea | 1 | 1 | 237.350 | 10 | 2.320.000 | 13.000 | 377.681 |
+| econ_sync_s2 | 4 | Stadien Thailands | 1 | 1 | 112.150 | 10 | 225.000 | 2.250 | 41.491 |
+| econ_sync_s1 | 2 | Arbeitgeber | 1 | 1 | 113.650 | 9 | 1.890.000 | 3.000 | 538.216 |
+| econ_sync_s1 | 1 | Wie entsteht ein Blitz? | 1 | 1 | 216.650 | 9 | 2.318.000 | 12.000 | 470.620 |
+| econ_sync_s1 | 1 | Warum klebt Honig, aber Wass | 1 | 1 | 179.250 | 9 | 3.290.000 | 12.000 | 652.238 |
+| econ_sync_s2 | 4 | Die größten Stadien Thailand | 1 | 1 | 94.300 | 9 | 232.500 | 2.000 | 41.695 |
+| econ_sync_s2 | 3 | Biere Schwedens | 1 | 1 | 162.500 | 9 | 1.532.000 | 3.750 | 310.787 |
+| econ_sync_s1 | 2 | Dänemark im Überblick | 1 | 1 | 114.800 | 8 | 1.817.000 | 2.500 | 525.610 |
+| econ_sync_s1 | 2 | Möbel | 1 | 1 | 131.900 | 8 | 1.717.000 | 3.000 | 373.316 |
+| econ_sync_s1 | 3 | Kaffeefahrt nach Reckes | 2 | 0 | 125.500 | 8 | 3.005.000 | 22.000 | 384.992 |
+| econ_sync_s2 | 2 | Schweden im Überblick | 1 | 1 | 104.600 | 8 | 1.066.000 | 2.250 | 243.383 |
+| econ_sync_s2 | 2 | Wochenmärkte | 2 | 1 | 144.900 | 8 | 2.472.000 | 4.250 | 197.582 |
+| econ_sync_s1 | 2 | Biere | 1 | 1 | 110.600 | 7 | 1.221.000 | 18.000 | 297.810 |
+| econ_sync_s1 | 2 | Das große Promi-Quiz 1985 | 2 | 0 | 127.100 | 7 | 370.750 | 24.000 | 57.802 |
+| econ_sync_s1 | 1 | Warum knackt es in den Finge | 1 | 1 | 248.950 | 7 | 2.410.000 | 12.000 | 741.731 |
+| econ_sync_s2 | 3 | Die besten Biere Schwedens | 2 | 1 | 151.800 | 7 | 3.818.000 | 5.000 | 470.945 |
+| econ_sync_s1 | 2 | Goldrausch | 3 | 0 | 127.249 | 6 | 3.059.000 | 29.000 | 297.485 |
+| econ_sync_s1 | 4 | Die lustige Politiker-Show 1 | 3 | 0 | 137.249 | 6 | 643.000 | 32.000 | 47.913 |
+| econ_sync_s1 | 3 | Fidschi | 2 | 1 | 232.600 | 6 | 3.480.000 | 28.000 | 730.517 |
+| econ_sync_s2 | 3 | Biere Nepals | 1 | 1 | 128.600 | 6 | 1.337.000 | 2.500 | 430.856 |
+| econ_sync_s2 | 2 | Weine | 2 | 1 | 210.100 | 6 | 2.655.000 | 5.500 | 421.905 |
+| econ_sync_s1 | 2 | Literatur | 1 | 1 | 107.700 | 5 | 1.494.000 | 3.250 | 814.945 |
+| econ_sync_s1 | 1 | Die Queen und das Ufo | 3 | 0 | 546.879 | 5 | 6.100.000 | 110.000 | 1.019.112 |
+| econ_sync_s1 | 1 | Abgelegene Insel | 2 | 0 | 554.010 | 4 | 4.385.000 | 30.000 | 993.081 |
+| econ_sync_s1 | 4 | Rache der Geister | 2 | 0 | 642.790 | 4 | 3.795.000 | 45.000 | 924.795 |
+| econ_sync_s2 | 3 | Biere Griechenlands | 1 | 1 | 124.750 | 4 | 1.200.000 | 3.250 | 1.088.496 |
+| econ_sync_s2 | 4 | Stadien Portugals | 1 | 1 | 125.900 | 4 | 490.000 | 27.000 | 271.075 |
+| econ_sync_s2 | 4 | Stadien Schwedens | 1 | 1 | 146.800 | 4 | 397.000 | 3.500 | 258.690 |
+| econ_sync_s2 | 4 | Stadien Kanadas | 2 | 1 | 193.600 | 4 | 804.000 | 9.000 | 252.443 |
+| econ_sync_s2 | 3 | Die besten Biere Schwedens | 1 | 1 | 134.300 | 4 | 1.244.000 | 6.000 | 1.417.166 |
+| econ_sync_s2 | 3 | Biere Polens | 1 | 1 | 137.400 | 4 | 1.466.000 | 4.000 | 1.199.187 |
+| econ_sync_s1 | 3 | Der Vulkan | 3 | 0 | 530.429 | 3 | 1.955.000 | 35.000 | 366.897 |
+| econ_sync_s2 | 1 | Die Queen und die Außerirdis | 3 | 0 | 203.999 | 3 | 935.000 | 28.000 | 218.795 |
+| econ_sync_s1 | 3 | Was ist Sache 1985 | 1 | 0 | 127.750 | 2 | 36.000 | 13.000 | 37.204 |
+| econ_sync_s1 | 1 | Warum sehen wir im Dunkeln s | 1 | 1 | 214.550 | 2 | 155.000 | 15.000 | 176.720 |
+| econ_sync_s1 | 3 | Bangladesch | 2 | 1 | 262.600 | 2 | 520.000 | 27.000 | 232.734 |
+| econ_sync_s1 | 1 | TVTower Aktuell: Die Filmsch | 1 | 0 | 633.000 | 2 | 670.000 | 14.000 | 686.240 |
+| econ_sync_s1 | 4 | TVTower Aktuell: Technologie | 1 | 0 | 366.400 | 2 | 600.000 | 15.000 | 336.998 |
+Eigenproduktionen mit ≥1 Ausstrahlung: 154; Werbeprämie ≥ Kosten: 128; Werbeprämie + Verkaufswert ≥ Kosten: 131
+
+## Lizenzen am Ende: Eigenproduktion vs. gekauft
+Eigenproduktion: n=123, Verkaufswert Median 33.000, qRaw Median 0.36, Ausstrahlungen Median 1.0, maxAktualität Median 0.83
+gekauft: n=811, Verkaufswert Median 60.000, qRaw Median 0.54, Ausstrahlungen Median 4.0, maxAktualität Median 0.52
+
+## Ausstrahlungen: Zuschauer (Median) nach Uhrzeit-Gruppe
+('Nacht 0–5', 'Eigenprod.') n 96 Median 157.565 P90 603.372
+('Nacht 0–5', 'gekauft') n 1582 Median 79.101 P90 488.307
+('Prime 19–23', 'Eigenprod.') n 234 Median 1.735.458 P90 4.476.419
+('Prime 19–23', 'gekauft') n 1227 Median 645.706 P90 3.452.919
+('Tag 6–18', 'Eigenprod.') n 171 Median 399.123 P90 1.201.737
+('Tag 6–18', 'gekauft') n 3456 Median 165.184 P90 832.824
+CSV: /home/claude/tvtower/project/EXT-001/EXT-001_Wirtschaftskennzahlen.csv

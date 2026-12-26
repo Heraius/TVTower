@@ -164,6 +164,11 @@ Nicht belegt. Mögliche Verbindung **[H]**: Die KI produziert ebenfalls Serien �
 - **OBS-006 [V-CODE]:** `TScript.CalculateGenreCriteriaFit` (game.production.script.bmx ~1090): `speedGenre` wird mit dem bereits normierten `reviewGenre` normiert → Summe ≠ 1, „Genre-Passung des Drehbuchs“ (bis 25 % des Produktionswerts) verzerrt.
 - **OBS-007 [H aus Code]:** Mischgenre mit einem Genre ohne Definition (z. B. 401 NewsSpecial) → `all[i]` = Null → Absturzgefahr. Heute nicht erreichbar, relevant für EXT-001-Planer.
 - **OBS-008 [V-CODE]:** `GetQualityOverTimeEffectMod` wird berechnet, die Anwendung in `TAudienceAttraction.Recalculate` ist auskommentiert → kein Qualitätsverlauf über mehrere Blöcke.
+
+### OBS-009 bis OBS-011 – Befunde aus EXT-001 Handout 03 (NEU 27.12.2026, Original)
+- **OBS-009 [V-CODE]:** Drehbücher werden zum vollen Kaufpreis zurückgekauft (`TScript.GetSellPrice = GetPrice`). Heute harmlos (Agenturpreis = Rückkaufpreis); für ein Drehbuchbüro/Import kritisch (Geldtrick), siehe EXT-001.
+- **OBS-010 [V-CODE]:** Sponsoring-Erlös (`EarnSponsorshipRevenue`) ist verdrahtet, liefert aber immer 0 (`GetPerViewerRevenue`: „TODO: include sponsorships“).
+- **OBS-011 [V-TEST, O]:** Gemessener Lizenzwert von Eigenproduktionen ≈ ¼ einer Handnachrechnung der Preisformel (`TProgrammeData.GetPrice`). Ursache offen; kein Absturz-Bezug.
 - Alle: kein Absturz im heutigen Spiel, Korrektur = Balancing → Entscheidung Fabian.
 
 ## Nächste Prüfschritte

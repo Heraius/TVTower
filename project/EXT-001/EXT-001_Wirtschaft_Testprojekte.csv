@@ -1,0 +1,37 @@
+scenario_id;format;variant;blocks;live;cast_cost;company_fee;focus_points;focus_cost;production_total;deposit_10pct;source
+P01;1-Block-Komödie (Film);schwach;1;0;26000;30000;6;4500;60500;6050;berechnet aus V-CODE-Formeln
+P01;1-Block-Komödie (Film);gut;1;0;99000;80000;25;79500;258500;25850;berechnet aus V-CODE-Formeln
+P01;1-Block-Komödie (Film);stark;1;0;258000;180000;42;571500;1009500;100950;berechnet aus V-CODE-Formeln
+P02;2-Block-Actionfilm;schwach;2;0;66500;51000;6;6000;123500;12350;berechnet aus V-CODE-Formeln
+P02;2-Block-Actionfilm;gut;2;0;237000;136000;25;106000;479000;47900;berechnet aus V-CODE-Formeln
+P02;2-Block-Actionfilm;stark;2;0;645000;306000;42;762000;1713000;171300;berechnet aus V-CODE-Formeln
+P03;4-Block-Monumentalfilm;schwach;4;0;172000;93000;6;7200;272200;27220;berechnet aus V-CODE-Formeln
+P03;4-Block-Monumentalfilm;gut;4;0;649000;248000;25;127200;1024200;102420;berechnet aus V-CODE-Formeln
+P03;4-Block-Monumentalfilm;stark;4;0;1700000;558000;42;914400;3172400;317240;berechnet aus V-CODE-Formeln
+P04;6-Block-Monumentalfilm;schwach;6;0;255000;135000;6;7200;397200;39720;berechnet aus V-CODE-Formeln
+P04;6-Block-Monumentalfilm;gut;6;0;990000;360000;25;127200;1477200;147720;berechnet aus V-CODE-Formeln
+P04;6-Block-Monumentalfilm;stark;6;0;2480000;810000;42;914400;4204400;420440;berechnet aus V-CODE-Formeln
+P05;Dokumentation 1 Block;schwach;1;0;8500;30000;6;4500;43000;4300;berechnet aus V-CODE-Formeln
+P05;Dokumentation 1 Block;gut;1;0;29500;80000;25;79500;189000;18900;berechnet aus V-CODE-Formeln
+P05;Dokumentation 1 Block;stark;1;0;65000;180000;42;571500;816500;81650;berechnet aus V-CODE-Formeln
+P06;Serie 1 Block, je Folge (×3);schwach;1;0;26000;30000;6;4500;60500;6050;berechnet aus V-CODE-Formeln
+P06;Serie 1 Block, je Folge (×3);gut;1;0;99000;80000;25;79500;258500;25850;berechnet aus V-CODE-Formeln
+P06;Serie 1 Block, je Folge (×3);stark;1;0;258000;180000;42;571500;1009500;100950;berechnet aus V-CODE-Formeln
+P07;Serie 3 Blöcke, je Folge (×3);schwach;3;0;66000;72000;6;6900;144900;14490;berechnet aus V-CODE-Formeln
+P07;Serie 3 Blöcke, je Folge (×3);gut;3;0;250000;192000;25;121900;563900;56390;berechnet aus V-CODE-Formeln
+P07;Serie 3 Blöcke, je Folge (×3);stark;3;0;640000;432000;42;876300;1948300;194830;berechnet aus V-CODE-Formeln
+P08;Aufgezeichnete Show 1 Block;schwach;1;0;4500;30000;6;4500;39000;3900;berechnet aus V-CODE-Formeln
+P08;Aufgezeichnete Show 1 Block;gut;1;0;27000;80000;25;79500;186500;18650;berechnet aus V-CODE-Formeln
+P08;Aufgezeichnete Show 1 Block;stark;1;0;66000;180000;42;571500;817500;81750;berechnet aus V-CODE-Formeln
+P09;Live-Show 1 Block;schwach;1;1;4500;30000;6;4500;39000;3900;berechnet aus V-CODE-Formeln
+P09;Live-Show 1 Block;gut;1;1;27000;80000;25;79500;186500;18650;berechnet aus V-CODE-Formeln
+P09;Live-Show 1 Block;stark;1;1;66000;180000;42;571500;817500;81750;berechnet aus V-CODE-Formeln
+P10;Live-Event 2 Blöcke (Ausstrahlungsgrenze 1);schwach;2;1;9000;39000;6;6000;54000;5400;berechnet aus V-CODE-Formeln
+P10;Live-Event 2 Blöcke (Ausstrahlungsgrenze 1);gut;2;1;31000;104000;25;106000;241000;24100;berechnet aus V-CODE-Formeln
+P10;Live-Event 2 Blöcke (Ausstrahlungsgrenze 1);stark;2;1;86000;234000;42;762000;1082000;108200;berechnet aus V-CODE-Formeln
+P11;Reportage 1 Block;schwach;1;0;8500;30000;6;4500;43000;4300;berechnet aus V-CODE-Formeln
+P11;Reportage 1 Block;gut;1;0;29500;80000;25;79500;189000;18900;berechnet aus V-CODE-Formeln
+P11;Reportage 1 Block;stark;1;0;65000;180000;42;571500;816500;81650;berechnet aus V-CODE-Formeln
+P12;1-Block-Call-in (PAID);schwach;1;1;2500;30000;6;4500;37000;3700;berechnet aus V-CODE-Formeln
+P12;1-Block-Call-in (PAID);gut;1;1;11000;80000;25;79500;170500;17050;berechnet aus V-CODE-Formeln
+P12;1-Block-Call-in (PAID);stark;1;1;34000;180000;42;571500;785500;78550;berechnet aus V-CODE-Formeln
