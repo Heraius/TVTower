@@ -110,6 +110,7 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 ### 26.12.2026 – Stabilität, Prime-Tage
 - Fabian: **bisher kein Absturz mehr** registriert (Windows, Personal Edition mit allen Fixes).
 - Wunsch Prime-Tage/Feiertage → **EXT-013**. Befund: keine Feiertags-/Wochentagswirkung im Code; Spieljahr = 12 Tage (1 Tag = 1 Monat); Weihnachtsdeko nach PC-Datum (**OBS-003**).
+- Fabian schlägt 7 Tage/Jahreszeit und konkrete Prime-Tage vor (8–24 Uhr Primezeit). Claude: Jahreszeiten wirken nur übers Wetter; Jahreslänge schon über DEV.xml einstellbar; Gegenvorschlag 6 Tage/Jahreszeit (2 Tage = 1 Monat) und abgestufte Feiertagskurve. Details EXT-013.
 
 ---
 
