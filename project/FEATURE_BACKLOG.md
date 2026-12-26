@@ -236,6 +236,10 @@ Per Einstellung zwischen den fiktiven Namen (Standard) und echten Namen für Fil
   3. Versteckter Schalter, z. B. eine Zeile in einer Konfigurationsdatei ohne Menüeintrag: `fiktiv` (Standard) oder `original`. Fehlt die private Datei, bleibt alles fiktiv.
   4. Wechsel wirkt beim Spielstart bzw. beim Laden eines Spielstands; Namen werden dafür auch nach dem Laden eines Spielstands neu angewendet [H: Titel stehen auch im Spielstand, muss geprüft werden].
 - **Rechtliches (keine Rechtsberatung):** Heikel ist die **Weitergabe** echter Namen und Marken, nicht die private Nutzung. Der Mechanismus selbst enthält keine echten Namen; die private Datei bleibt lokal. Das TVTower-Team liefert `lang_original` allerdings selbst mit aus.
-- **[V-DATA] Nachtrag 26.12.2026:** Die aktuelle Datenbank enthält bei vielen Programmen bereits ein Feld `<title_original>` mit dem echten Titel (mehrsprachig). Damit ließe sich der Schalter für Titel teilweise **ohne** private Datei umsetzen; Personen und Werbung bräuchten weiterhin eine eigene Lösung. Umfang noch nicht ausgezählt.
+- **[V-DATA] Nachtrag 26.12.2026 (ausgezählt):**
+  - **Programme:** In der Hauptdatenbank haben **alle** 5.576 Filme/Serien und alle 3.099 Episoden ein Feld `<title_original>` mit deutschem Originaltitel. Fiktive Programme (74) und Community-Zusatzdateien `user/` (145) haben keins – sie sind ohnehin erfunden.
+  - **Personen:** Nur 313 von 11.734 Personen haben Originalnamen (`first_name_original` usw.) in der Datenbank. Fabians Datenbank (0.8.3.2) enthält echte Namen für 5.207 der 5.208 Personen, die es dort schon gab. Rund 6.500 seitdem hinzugekommene Personen haben keinen Originalnamen (die meisten haben aber IMDb-/TMDB-Kennungen).
+  - **Marken** (Platzhalter wie `${brand_microsoft}` in Werbung, Nachrichten, Titeln): alle 604 haben ein Original in `lang_original/en.xml` (deutsche Abweichungen in `lang_original/de.xml`). Werbe-Produktnamen selbst (z. B. „ToughWhip“) sind frei erfunden, dafür gibt es kein Original.
+  - Folgerung: Für Programme und Marken liefert die Datenbank die echten Namen schon mit; für Personen Fabians Datenbank plus Lücken.
 - Kein Balancing, keine Spielwerte. Aufwand mittel.
 - Status: aufgenommen, Umsetzung nach Freigabe.
