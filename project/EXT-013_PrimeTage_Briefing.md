@@ -36,6 +36,8 @@ Bitte unterscheide klar:
 | 24 | Dezember | Silvester |
 
 - **Keine** Prime-Tage: Neujahr, Karfreitag, Allerheiligen, Buß- und Bettag, Tag der Einheit.
+- **Pfingsten** statt Himmelfahrt (Empfehlung Claude, Fabian bestätigt noch).
+- **Anzeige im Programmplaner (Fabian):** Die Markierung „Primetime – hohe Zuschauermenge“ steht heute bei 19–23 Uhr. An Prime-Tagen beginnt sie schon um **8 Uhr**. Oben rechts im Planer steht ein kleines Datumsfeld („1. Tag“ / „Sonntag“). An Prime-Tagen steht dort statt des Wochentags der **Name des Tages**. Platz: nur ca. **11 Zeichen** (z. B. „Weihnachten“, „Ostermontag“). Im Tooltip der Uhr unten ist Platz für einen längeren Text.
 - Prime-Tag: tagsüber deutlich mehr Zuschauer, die **Nacht bleibt wie gehabt**. Fabians Grundidee war „8 bis 24 Uhr Primezeit“; Claude empfiehlt eine **abgestufte Feiertagskurve** (siehe Abschnitt 5, Aufgabe 1), damit Werbeverträge nicht geschenkt sind.
 
 ## 4. Referenz: heutige Zuschauerkurve (aus dem Spielcode)
@@ -77,7 +79,10 @@ Anteil der Zielgruppe in Prozent, der zur jeweiligen Stunde fernsieht. Höchstwe
    - Kein Wert über 100 %, und die Abendwerte sollten nur moderat steigen (Claudes Vorschlag: +10–15 %).
 2. **Genre-Vorlieben je Prime-Tag:** Welche Genres wirken an welchem Tag stärker oder schwächer (Faktor, z. B. Familie ×1,3 an Weihnachten)? Genres im Spiel: Abenteuer, Action, Trickfilm, Krimi, Komödie, Dokumentation, Drama, Erotik, Familie, Fantasy, Historisch, Horror, Monumental, Mystery, Liebesfilm, SciFi, Thriller, Western, Show (Musikshow, Polittalk, Spielshow, Talkshow), Event (Politik, Sport, Showbiz, Musik und Gesang), Reportage (Boulevard).
 3. **Stille Tage (optional, Fabian entscheidet):** Karfreitag (Tag 7), Allerheiligen (Tag 21), Buß- und Bettag (Tag 22) **ohne** Zuschauerbonus, aber mit Genre-Verschiebung (Komödie, Erotik, Show schwächer; Drama, Doku, Musik stärker)? Ja/nein und wenn ja, welche Faktoren.
-4. **Ankündigung für den Spieler:** Wie erfährt man vorher davon? Vorschläge z. B. Hinweis am Vortag, Markierung im Programmplaner, Tooltip, Nachricht. Bitte **fertige kurze Texte auf Deutsch und Englisch** liefern (Name des Tages, Hinweistext, Hilfetext).
+4. **Ankündigung für den Spieler:** Planer-Markierung und Datumsfeld sind entschieden (Abschnitt 3). Zusätzlich gewünscht? z. B. Hinweis am Vortag oder eine Nachricht. Bitte **fertige Texte auf Deutsch und Englisch** liefern:
+   - **Kurzname** je Prime-Tag (höchstens 11 Zeichen, fürs Datumsfeld)
+   - **Langtext** je Prime-Tag für den Tooltip der Uhr (1 Satz, z. B. „Weihnachten – Feiertag mit hoher Zuschauermenge ab 8 Uhr“)
+   - **Hinweistext** (falls Ankündigung am Vortag) und ein kurzer **Hilfetext** (3–4 Sätze) für die Ingame-Hilfe
 5. **Fairness KI:** Die 3 KI-Sender sollen Prime-Tage ebenfalls nutzen (sonst wird es zu leicht). Bitte in einfachen Regeln beschreiben, was die KI an einem Prime-Tag anders machen soll (z. B. beste Filme aufheben, passende Genres bevorzugen).
 6. **Kann-Ideen** (kurz, nur auflisten): z. B. höhere Werbepreise an Prime-Tagen, Verbindung zu Anlass-Programmen (EXT-006), Deko im Haus passend zum Spieldatum.
 
