@@ -5,6 +5,16 @@ Ideen und Erweiterungen. Umsetzung erst nach Freigabe durch Fabian und nach Absc
 ## EXT-001 – Drehbuchautorenbüro
 Siehe `PROJECT_MASTER.md`, Kapitel 11. Status: Konzeptidee, keine Programmierfreigabe.
 - **26.12.2026:** Konzeptarbeit Fabian/ChatGPT läuft (Drehbuchplaner über den vorhandenen Autor in der Drehbuchagentur). Handout-Runde 1: `EXT-001/EXT-001_Handout-01_Quellcodefragen_Drehbuchplaner.md` → Antwort `EXT-001/EXT-001_Handout-01_Antwort_Claude.md`.
+- **26.12.2026 (Wunsch Fabian): Drehbuch-Import.** Beim Schreiben eines Drehbuchs soll man auch eine vorbereitete Drehbuch-Datei importieren können, auch in einer neuen Partie. Preis im Spiel **10.000** („kleiner Scherz für Faule“), aber ein echter Import. Claude-Vorschlag (keine Freigabe):
+  - Eigener Ordner **außerhalb** von `res/database` (z. B. `drehbuecher/` im Spielordner), sonst lädt das Spiel die Datei automatisch für alle Sender und die KI [V-CODE, Handout 02].
+  - Dateiformat = vorhandenes Drehbuch-Vorlagen-Format (`scripttemplate`-XML), damit der vorhandene Lader wiederverwendet wird; Werte fest (min = max).
+  - Ablauf: Autor im Drehbuchbüro → „Drehbuch importieren“ → Liste der Dateien → Vorschau (ohne Geld, ohne Zufall) → „Für 10.000 übernehmen“.
+  - Importierte Vorlage nur für den Spieler: als „nicht verfügbar“ markieren, damit Agentur und KI sie nie zufällig bekommen [H, prüfen].
+  - Kein Geldtrick: Drehbücher werden heute zum **vollen Preis** zurückgekauft (`TScript.GetSellPrice = GetPrice`) [V-CODE]. Der Preis des importierten Drehbuchs muss deshalb die bezahlten 10.000 sein (oder es ist unverkäuflich).
+  - Prüfung beim Import (Absturzschutz): nur definierte Genres (vgl. OBS-007), gültige Rollen, Blöcke im erlaubten Bereich; sonst klare Meldung statt Import.
+  - Spielstände: importiertes Drehbuch und seine Vorlage werden wie normale Drehbücher gespeichert; die Datei wird danach nicht mehr gebraucht [H, prüfen].
+  - Optional später: eigenes Drehbuch als Datei **exportieren** (Weitergabe zwischen Partien).
+
 
 ## EXT-002 – Animiertes Fernsehpublikum (Sofa unten rechts)
 **Wunsch (Fabian, 15.12.2026):** wie im Original Mad TV leicht animierte Zuschauer, z. B. Popcorn essen, Kopf/Beine wackeln, bei langweiligen oder späten Sendungen einschlafen, dabei fällt die (Bier-)Dose aus der Hand; Mama strickt, Opa schläft ein.

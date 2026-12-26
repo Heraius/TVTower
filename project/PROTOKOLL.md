@@ -127,6 +127,11 @@ Ergebnis aus dem Originalcode (verifiziert durch Lesen, nicht im Spiel gemessen)
 - Handout 02 + Konzeptprotokoll 02 abgelegt in `project/EXT-001/`; Antwort `EXT-001_Handout-02_Antwort_Claude.md` (nur Analyse).
 - Wichtigste Befunde: Premieren-Bewertung `outcomeTV` existiert (einmalig, 0,4×Gesamtmarkt-Quote + 0,6×Ergebnis); Franchise-Felder vorbereitet, aber ungenutzt; „Blockbuster“ nur Achievement; höheres Drehbuch-Ergebnis wirkt kaum (Rechenbeispiele); Zielgruppen-Staffelung über vorhandenes `targetGroupAttractivityMod` abbildbar; Live-Abbruch bei verpasstem Termin im Code auskommentiert (TODO).
 
+### 26.12.2026 nachts – EXT-001 Handout 03 (Wirtschaft), Drehbuch-Import
+- Handout 03 (umfassende Wirtschaftsanalyse) abgelegt in `project/EXT-001/`. Bearbeitung: Code-Analyse plus **echte Messläufe**.
+- Messwerkzeug: Stresstest-Modus um Schalter `-stresstest-economy` erweitert (`source/game.stresstest.bmx`). Schreibt tägliche Finanzen je Sender, Werbeverträge, jeden Werbespot mit vorausgehendem Programm, Eigenproduktionen und Ausstrahlungen in `logfiles/stresstest_*.csv`. **Nur Messung, keine Spielregel geändert**; ohne Schalter inaktiv.
+- Wunsch Fabian: **Drehbuch-Import** (auch in neuer Partie, Preis 10.000 als Scherz, aber echter Import). Vorschlag im FEATURE_BACKLOG unter EXT-001. Wichtiger Befund dazu: Drehbücher werden zum vollen Preis zurückgekauft → Import-Preis = Rückkaufpreis, sonst Geldtrick.
+
 ---
 
 ## Nächste Schritte (Priorität nach Hauptziel)
